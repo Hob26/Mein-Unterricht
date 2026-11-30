@@ -49,10 +49,27 @@ Fachordner: `mathe`, `deutsch`, `nt`, `gpg`, `informatik` (Feld `ordner` in `inh
   Jede Kachel hat ein eigenes Bild.
 - Keine Google Fonts oder andere extern geladene Schriften.
 
+## Leistungsnachweise und Lehrertools
+
+Beides darf hochgeladen werden. Die Lehrkraft arbeitet damit anonym, höchstens mit
+Vornamen, und wertet nur lokal im Browser ohne echte Namen aus.
+
+- Die Dateien selbst enthalten keine Schülerdaten. Eingaben und Ergebnisse werden nie
+  ins Repository geschrieben.
+- Vor dem Hochladen prüfen, ob die Datei Eingaben an einen Server oder fremden Dienst
+  sendet oder externe Skripte lädt. Falls ja: nicht hochladen, sondern erst nachfragen.
+- Leistungsnachweis: darauf hinweisen, dass Aufgaben und eingebaute Lösungen mit dem
+  Hochladen öffentlich sind, auch ohne Link auf der Homepage. Eine Sperre oder ein
+  Code in der Datei ist nur ein Sichtschutz.
+- Nachfragen, ob und wann die Datei auf der Klassenseite verlinkt werden soll.
+  Lehrertools nur verlinken, wenn die Lehrkraft das ausdrücklich möchte.
+
 ## Wichtig
 
-- Das Repository ist öffentlich. Keine Schülerdaten, Namen, Noten, Proben oder
-  vertraulichen Lösungen hochladen.
+- Das Repository ist öffentlich. Alle Dateien samt eingebauten Lösungen kann jeder lesen.
+- Keine ausgefüllten Schülerdaten ins Repository: keine Namen (auch keine Vornamen),
+  Antworten, Ergebnisse, Noten, Exporte oder Sicherungsdateien. Auch nicht als
+  Beispiel- oder Testdaten im Code.
 - Passwörter und Lehrercodes nie im Klartext in diese Datei, in Commit-Nachrichten
   oder neu in den Code schreiben.
 - Die Passwortabfrage ist nur ein Sichtschutz. `pruefwert` ist der SHA-256-Wert von
