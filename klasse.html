@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klasse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<a class="zurueck" href="index.html">← Alle Klassen</a>
+<h1 id="ueberschrift">Klasse</h1>
+<form id="schloss" class="schloss" hidden>
+<label for="passwort" id="schild">Passwort</label>
+<div><input id="passwort" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button type="submit">Öffnen</button></div>
+<p id="meldung" role="alert"></p>
+</form>
+<p id="wahl" class="hinweis" hidden>Wähle ein Fach.</p>
+<div id="raster" class="raster"></div>
+<noscript><p class="hinweis">Bitte JavaScript einschalten.</p></noscript>
+</main>
+<script src="inhalte.js"></script>
+<script src="klasse.js"></script>
+</body>
+</html>
