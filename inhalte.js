@@ -9,12 +9,12 @@
    Dateinamen: nur Kleinbuchstaben, Ziffern und Bindestriche, keine Umlaute oder Leerzeichen.
 
    NEUE KLASSE: einen ganzen Klassen-Block kopieren und anpassen
-   (Kachelbild in bilder/, Prüfwert für das Passwort, Fächer).
-   "pruefwert" ist der SHA-256-Wert von "unterricht|Klasse|Passwort", nicht das Passwort selbst. */
+   (Kachelbild in bilder/, Fächer).
+   PASSWORT (derzeit aus): Nur Klassen mit "pruefwert" fragen eines ab. Das ist der
+   SHA-256-Wert von "unterricht|Klasse|Passwort", nicht das Passwort selbst. */
 const KLASSEN = {
   "5": {
     bild: "bilder/klasse5.jpg", farbe: "#8AD8BE",
-    pruefwert: "483f2d965653309ba2e9c06514aef7c4b0fa58ff367774858ea0096c62efd40d",
     faecher: [
       { name: "Mathematik", ordner: "mathe", bild: "bilder/mathe5.jpg", farbe: "#9CC3F5", themen: [
       ] },
@@ -30,7 +30,6 @@ const KLASSEN = {
   },
   "9": {
     bild: "bilder/klasse9.jpg", farbe: "#7FB4FF",
-    pruefwert: "bc0382dfb7c529f1c834b84c35bc1b277f7527762a8be730dba045581afcd823",
     faecher: [
       { name: "Natur und Technik", ordner: "nt", bild: "bilder/nt9.jpg", farbe: "#8AD8BE", themen: [
         { titel: "Organische Rohstoffe", uebungen: [] },

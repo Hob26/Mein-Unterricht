@@ -39,7 +39,7 @@ Fachordner: `mathe`, `deutsch`, `nt`, `gpg`, `informatik` (Feld `ordner` in `inh
 - Eine Übung ändern: nur diese Datei bearbeiten, Dateiname beibehalten.
 - Themen werden in der Reihenfolge der Liste angezeigt und automatisch nummeriert.
 - Themen, Fächer und Klassen legt die Lehrkraft fest. Nichts selbst ergänzen.
-- Neue Klasse: Block in `KLASSEN` ergänzen (`bild`, `farbe`, `pruefwert`, `faecher`),
+- Neue Klasse: Block in `KLASSEN` ergänzen (`bild`, `farbe`, `faecher`),
   Kachelbild in `bilder/` ablegen und die Übungsordner anlegen.
 
 ## Gestaltung
@@ -72,7 +72,8 @@ Vornamen, und wertet nur lokal im Browser ohne echte Namen aus.
   Beispiel- oder Testdaten im Code.
 - Passwörter und Lehrercodes nie im Klartext in diese Datei, in Commit-Nachrichten
   oder neu in den Code schreiben.
-- Die Passwortabfrage ist nur ein Sichtschutz. `pruefwert` ist der SHA-256-Wert von
-  `unterricht|Klasse|Passwort`.
+- Die Passwortabfrage der Klassen ist derzeit ausgeschaltet. Nur auf Wunsch der Lehrkraft
+  wieder einschalten: bei der Klasse in `inhalte.js` `pruefwert` ergänzen (SHA-256-Wert von
+  `unterricht|Klasse|Passwort`). Sie ist nur ein Sichtschutz.
 - Nur hochladen (commit und push auf `main`), wenn die Lehrkraft darum bittet.
 - Nach Änderungen prüfen, dass `inhalte.js` fehlerfrei lädt und die Pfade stimmen.

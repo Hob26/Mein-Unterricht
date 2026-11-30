@@ -59,6 +59,8 @@ function zeigeFaecher(nummer, klasse) {
     const roh = await crypto.subtle.digest("SHA-256", daten);
     return Array.from(new Uint8Array(roh), (b) => b.toString(16).padStart(2, "0")).join("");
   };
+  /* Ohne "pruefwert" in inhalte.js ist die Klasse offen. */
+  if (!klasse.pruefwert) return oeffnen();
   /* Gemerkt wird nur, bis der Tab geschlossen wird. */
   try { if (sessionStorage.getItem(merker) === klasse.pruefwert) return oeffnen(); } catch (e) {}
   form.hidden = false;
