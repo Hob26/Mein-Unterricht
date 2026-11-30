@@ -2835,4 +2835,4 @@ T.draw=function(q){
 
 function route(){const h=decodeURIComponent(location.hash.slice(1));const i=S.findIndex(s=>s.num===h);if(i>=0){if(!isOpen(i)){SI=0;menu('🔒 Die Übung '+S[i].num+' ist noch gesperrt. Deine Lehrkraft schaltet sie frei.');return}if(i!==SI)run(i)}else if(SI>=0||!document.querySelector('.menu'))menu()}
 window.addEventListener('hashchange',route);$('#homebtn').onclick=()=>menu();route();
-</script></body></html>
+</script><script src="../../zurueck.js"></script></body></html>

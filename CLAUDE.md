@@ -28,8 +28,11 @@ Fachordner: `mathe`, `deutsch`, `nt`, `gpg`, `informatik` (Feld `ordner` in `inh
 4. In `inhalte.js` beim passenden Thema eintragen:
    `{ titel: "Kunststoffe", uebungen: [ ["Name des Links", "dateiname.html"], ] }`
    Vorhandene Einträge bleiben erhalten. Im Eintrag steht nur der Dateiname, kein Pfad.
-5. Fehlt das Thema oder ist die Zuordnung unklar: nachfragen.
-6. `LIESMICH.txt` ist nur ein Platzhalter für leere Ordner.
+5. Vor `</body>` der Übung diese Zeile einfügen, damit die Knöpfe zurück zum Fach und
+   zur Startseite erscheinen (`uebungen/zurueck.js`):
+   `<script src="../../zurueck.js"></script>`
+6. Fehlt das Thema oder ist die Zuordnung unklar: nachfragen.
+7. `LIESMICH.txt` ist nur ein Platzhalter für leere Ordner.
 
 ## Ändern
 

@@ -29,6 +29,8 @@ function zeigeFaecher(nummer, klasse) {
       alle.forEach(([k, l]) => offen(k, l, false)); offen(knopf, liste, !war);
     });
     alle.push([knopf, liste]); box.append(knopf, liste); raster.append(box);
+    /* Rückweg aus einer Übung: klasse.html?k=9&fach=nt öffnet das Fach direkt. */
+    if (new URLSearchParams(location.search).get("fach") === fach.ordner) { knopf.click(); liste.scrollIntoView({ block: "nearest" }); }
   });
 }
 
