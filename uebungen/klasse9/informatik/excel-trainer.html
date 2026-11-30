@@ -959,7 +959,7 @@ function renderHome(){
   APP.view='home';APP.wb=null;hidePopups();
   const done=MODULES.reduce((s,m)=>s+modDone(m),0),total=MODULES.reduce((s,m)=>s+m.tasks.length,0);
   const last=store.get('lastResult',null);
-  let h=`<div class="home"><div class="hwrap"><div class="hhead"><div class="logo">${XLLOGO}</div><div><h1>Excel-Trainer 9</h1><p>5 Module · von leicht bis schwer</p></div></div>
+  let h=`<div class="home"><div class="hwrap"><div class="hhead"><div class="logo">${XLLOGO}</div><div><a href="excel-grundlagen.html" style="color:#fff;opacity:.85;font-size:13px;text-decoration:none">← Übersicht Excel Grundlagen</a><h1>Excel-Trainer 9</h1><p>5 Module · von leicht bis schwer</p></div></div>
   <div class="namecard"><b style="font-size:15px">Dein Vorname:</b><input id="nm" value="${esc(NAME)}" placeholder="z. B. Lena" maxlength="30"><span style="color:#666">Fortschritt: <b>${done}</b> von ${total} Aufgaben gelöst</span></div><div class="mods">`;
   MODULES.forEach((m,i)=>{const d=modDone(m),n=m.tasks.length,ul=modUnlocked(i);
     h+=`<div class="mod ${ul?'':'lock'}"><div class="num">Modul ${m.nr}${d===n?' · ✓ geschafft':''}</div><h3>${m.title}</h3><div class="desc">${m.desc}</div><div class="bar"><i style="width:${d/n*100}%"></i></div><div style="font-size:12px;color:#666">${d} von ${n} Aufgaben</div>
@@ -2235,7 +2235,7 @@ function testTile(l){const ul=testUnlocked(l),r=store.get('lastResult'+l,null);
 function renderHome(){
   APP.view='home';APP.wb=null;hidePopups();
   const done=MODULES.reduce((s,m)=>s+modDone(m),0),total=MODULES.reduce((s,m)=>s+m.tasks.length,0);
-  let h=`<div class="home"><div class="hwrap"><div class="hhead"><div class="logo">${XLLOGO}</div><div><h1>Excel-Trainer 9</h1><p>5 Bereiche · je 2 Niveaus · Test mit Wertung</p></div></div>
+  let h=`<div class="home"><div class="hwrap"><div class="hhead"><div class="logo">${XLLOGO}</div><div><a href="excel-grundlagen.html" style="color:#fff;opacity:.85;font-size:13px;text-decoration:none">← Übersicht Excel Grundlagen</a><h1>Excel-Trainer 9</h1><p>5 Bereiche · je 2 Niveaus · Test mit Wertung</p></div></div>
   <div class="namecard lv-hint">👉 <span><b>Niveau 1</b> erklärt dir alles Schritt für Schritt. <b>Niveau 2</b> ist etwas kniffliger. Du kannst starten, wo du willst – zum Schluss kannst du dich im <b>Test</b> prüfen.</span></div>
   <div class="lv-areas">${AREAS.map(a=>`<div class="lv-row"><div class="lv-info"><div class="lv-num">${a.nr}</div><div><h3>${a.title}</h3><p>${a.desc}</p></div></div>${lvTile(MOD(a.id+'1'))}${lvTile(MOD(a.id+'2'))}</div>`).join('')}</div>
   <div class="lv-test"><div><h3>🎓 Test</h3><p>Ohne Tipps. Am Ende bekommst du sofort Punkte und eine Note – nur zur Orientierung.</p></div>${testTile(1)}${testTile(2)}</div>

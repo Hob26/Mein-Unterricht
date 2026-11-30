@@ -38,7 +38,7 @@ const KLASSEN = {
         { titel: "Kunststoffe", uebungen: [ ["Übungen Kunststoffe", "kunststoffe.html"], ] },
       ] },
       { name: "Informatik", ordner: "informatik", bild: "bilder/info9.jpg", farbe: "#7FB4FF", themen: [
-        { titel: "Excel Grundlagen", uebungen: [ ["Excel-Trainer", "excel-trainer.html"], ] },
+        { titel: "Excel Grundlagen", uebungen: [ ["Excel-Trainer", "excel-grundlagen.html"], ] },
         { titel: "Excel Diagramme, Schaubilder", uebungen: [] },
       ] },
     ]

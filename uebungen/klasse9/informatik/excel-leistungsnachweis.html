@@ -1979,7 +1979,7 @@ buildXL=function(){__bxr();
 };
 document.addEventListener('keydown',e=>{if(APP.view!=='xl'||APP.edit||APP.modal)return;const t=e.target;if(t&&/INPUT|SELECT|TEXTAREA/.test(t.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='x'){e.preventDefault();e.stopImmediatePropagation();copySel();if(APP.clip)APP.clip.cut=true;}},true);
 /* ===== Zurück zur Startseite (Probe) ===== */
-var SITE_HOME='../../../klasse.html?k=9&fach=informatik';
+var SITE_HOME='excel-grundlagen.html';
 (function(){const st=document.createElement('style');st.textContent=`
 .tb .hb{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:4px;padding:5px 10px;cursor:pointer;font-size:13px;font-family:inherit;white-space:nowrap}
 .tb .hb:hover{background:rgba(255,255,255,.3)}
@@ -1989,12 +1989,12 @@ var SITE_HOME='../../../klasse.html?k=9&fach=informatik';
 .homebig:hover{background:#eef6f1}`;document.head.appendChild(st);})();
 function goHome(){if(APP.view==='xl'){commitIfEditing();saveWB();}if(SITE_HOME)location.href=SITE_HOME;else renderHome();}
 const __bxN=buildXL;
-buildXL=function(){__bxN();const tb=$('.tb');if(tb&&!tb.querySelector('.hb')){const b=document.createElement('button');b.className='hb';b.textContent=SITE_HOME?'⌂ Informatik 9':'← Start';
-  b.onclick=()=>showModal('Leistungsnachweis verlassen?','Deine Eingaben bleiben gespeichert. Du kannst später auf diesem Gerät weiterarbeiten.',[{t:'Abbrechen'},{t:SITE_HOME?'Zu Informatik 9':'Zum Start',p:1,f:goHome}]);tb.prepend(b);}};
+buildXL=function(){__bxN();const tb=$('.tb');if(tb&&!tb.querySelector('.hb')){const b=document.createElement('button');b.className='hb';b.textContent=SITE_HOME?'⌂ Übersicht':'← Start';
+  b.onclick=()=>showModal('Leistungsnachweis verlassen?','Deine Eingaben bleiben gespeichert. Du kannst später auf diesem Gerät weiterarbeiten.',[{t:'Abbrechen'},{t:SITE_HOME?'Zur Übersicht':'Zum Start',p:1,f:goHome}]);tb.prepend(b);}};
 const __rhN=renderHome;
-renderHome=function(){__rhN();if(!SITE_HOME)return;const h=$('#app .hhead h1');if(h&&!$('#app .hlink')){const a=document.createElement('a');a.className='hlink';a.href=SITE_HOME;a.textContent='← Informatik · Klasse 9';h.before(a);}};
+renderHome=function(){__rhN();if(!SITE_HOME)return;const h=$('#app .hhead h1');if(h&&!$('#app .hlink')){const a=document.createElement('a');a.className='hlink';a.href=SITE_HOME;a.textContent='← Übersicht Excel Grundlagen';h.before(a);}};
 const __rdN=renderDone;
-renderDone=function(o){__rdN(o);if(!SITE_HOME)return;const np=$('#newp');const p=np?np.closest('p'):null;if(p&&!$('#app .homebig')){const a=document.createElement('a');a.className='homebig';a.href=SITE_HOME;a.textContent='⌂ Zurück zu Informatik 9';p.before(a);}};
+renderDone=function(o){__rdN(o);if(!SITE_HOME)return;const np=$('#newp');const p=np?np.closest('p'):null;if(p&&!$('#app .homebig')){const a=document.createElement('a');a.className='homebig';a.href=SITE_HOME;a.textContent='⌂ Zurück zur Übersicht';p.before(a);}};
 
 renderHome();
 </script>
@@ -2035,7 +2035,7 @@ var PROBE_LOCKED=true;
  .pl-box h1{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}.pl-box p{margin:0 0 22px;color:#5d6964;font-size:15.5px;line-height:1.5}
  .pl-home{display:inline-block;background:#0b1210;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
  .pl-t{display:block;margin:18px auto 0;background:none;border:0;color:#8a958f;font-size:12.5px;text-decoration:underline;cursor:pointer;font-family:inherit}`;document.head.appendChild(st);
- const m=document.createElement('div');m.className='pl-mask';m.innerHTML='<div class="pl-box"><div class="pl-ic">🔒</div><h1>Der Leistungsnachweis ist noch gesperrt</h1><p>Deine Lehrkraft schaltet ihn frei, wenn es losgeht.</p><a class="pl-home" href="../../../klasse.html?k=9&fach=informatik">← Zurück zu Informatik 9</a><button class="pl-t" id="pl-t">Lehrkraft: mit Code öffnen</button></div>';
+ const m=document.createElement('div');m.className='pl-mask';m.innerHTML='<div class="pl-box"><div class="pl-ic">🔒</div><h1>Der Leistungsnachweis ist noch gesperrt</h1><p>Deine Lehrkraft schaltet ihn frei, wenn es losgeht.</p><a class="pl-home" href="excel-grundlagen.html">← Zur Übersicht</a><button class="pl-t" id="pl-t">Lehrkraft: mit Code öffnen</button></div>';
  document.body.appendChild(m);document.getElementById('pl-t').onclick=()=>lockAsk(()=>m.remove());})();
 </script>
 <style>body:has(.xl) .mu-nav{display:none}.mu-nav{padding-bottom:4px}</style><script src="../../zurueck.js"></script></body>
