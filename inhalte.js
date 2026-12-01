@@ -17,6 +17,7 @@ const KLASSEN = {
     bild: "bilder/klasse5.jpg", farbe: "#8AD8BE",
     faecher: [
       { name: "Mathematik", ordner: "mathe", bild: "bilder/mathe5.jpg", farbe: "#9CC3F5", themen: [
+        { titel: "Längen", uebungen: [ ["Längen schätzen und messen", "laengen-schaetzen-und-messen.html"], ] },
       ] },
       { name: "Deutsch", ordner: "deutsch", bild: "bilder/deutsch5.jpg", farbe: "#E8D3A2", themen: [
       ] },
