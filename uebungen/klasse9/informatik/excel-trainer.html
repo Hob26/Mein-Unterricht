@@ -948,8 +948,11 @@ function getEditText(cell){
   if(typeof v==='boolean')return v?'WAHR':'FALSCH';if(typeof v==='string')return v;
   switch(cell.fmt){case 'date':case 'datelong':return fmtDate(v);case 'time':return fmtTime(v,true);case 'datetime':return fmtDate(v)+' '+fmtTime(v,true);case 'percent':return fmtGeneral(v*100)+'%';default:return fmtGeneral(v);}
 }
-function pushUndo(){const sh=curSheet();APP.undo.push({si:APP.wb.active,cells:clone(sh.cells)});if(APP.undo.length>60)APP.undo.shift();}
-function doUndo(){const u=APP.undo.pop();if(!u)return;APP.wb.sheets[u.si].cells=u.cells;if(u.si!==APP.wb.active){APP.wb.active=u.si;renderGrid();}afterChange();}
+function pushUndo(){const sh=curSheet();APP.undo.push({si:APP.wb.active,cells:clone(sh.cells)});if(APP.undo.length>60)APP.undo.shift();APP.undo.redo=[];}
+/* Wiederholen-Liste hängt an APP.undo: wird mit APP.undo=[] automatisch geleert. */
+function schritt(von,nach){const u=von.pop();if(!u)return;nach.push({si:u.si,cells:clone(APP.wb.sheets[u.si].cells)});APP.wb.sheets[u.si].cells=u.cells;if(u.si!==APP.wb.active){APP.wb.active=u.si;renderGrid();}afterChange();}
+function doUndo(){schritt(APP.undo,APP.undo.redo||(APP.undo.redo=[]));}
+function doRedo(){schritt(APP.undo.redo||[],APP.undo);}
 
 /* =====================================================================
    ANSICHT: STARTSEITE
@@ -1416,7 +1419,7 @@ document.addEventListener('keydown',e=>{
   const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'))return;
   const ctrl=e.ctrlKey||e.metaKey;
   if(ctrl&&e.key==='.'){e.preventDefault();pushUndo();const sh=curSheet(),k=A(APP.sel.c,APP.sel.r);const cell=sh.cells[k]||(sh.cells[k]={});delete cell.f;delete cell._ast;cell.v=todaySerial();if(!isDateF(cell.fmt))cell.fmt='date';cell.src='shortcut';moveSel(0,0);afterChange();return;}
-  if(ctrl){const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();doUndo();}else if(k==='c'){e.preventDefault();copySel();}else if(k==='v'){e.preventDefault();paste();}else if(k==='x'){e.preventDefault();copySel();}else if(k==='a'){e.preventDefault();const sh=curSheet();APP.sel={r:0,c:0,r2:sh.nRows-1,c2:sh.nCols-1};updateSel();}return;}
+  if(ctrl){const k=e.key.toLowerCase();if(k==='y'||k==='z'&&e.shiftKey){e.preventDefault();doRedo();}else if(k==='z'){e.preventDefault();doUndo();}else if(k==='c'){e.preventDefault();copySel();}else if(k==='v'){e.preventDefault();paste();}else if(k==='x'){e.preventDefault();copySel();}else if(k==='a'){e.preventDefault();const sh=curSheet();APP.sel={r:0,c:0,r2:sh.nRows-1,c2:sh.nCols-1};updateSel();}return;}
   const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
   if(d){e.preventDefault();moveSel(d[0],d[1],e.shiftKey);return;}
   if(e.key==='Enter'){e.preventDefault();moveSel(e.shiftKey?-1:1,0);return;}
@@ -1869,8 +1872,10 @@ const __upc=updateCells;
 updateCells=function(){__upc();if(!APP.tds||!APP.tds.length)return;const sh=curSheet();for(const [k,cell] of Object.entries(sh.cells)){const p=parseA(k);if(!p||p.r>=sh.nRows||p.c>=sh.nCols)continue;const td=APP.tds[p.r][p.c];if(!td)continue;if(cell.ff)td.style.fontFamily='"'+cell.ff+'",sans-serif';if(APP.showF&&cell.f!=null){td.textContent=cell.f;td._k=null;td.classList.add('fshow','clip');}}};
 const __bxr=buildXL;
 buildXL=function(){__bxr();
-  const tb=$('.tb');if(tb&&!tb.querySelector('.qa')){const back=tb.querySelector('.back');const qa=document.createElement('span');qa.className='qa';qa.innerHTML='AutoSpeichern <span class="tg"></span> <span class="i" title="Speichern">💾</span><button type="button" class="i qundo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button><span class="i" title="Wiederholen">↷</span>';if(back)back.after(qa);else tb.prepend(qa);
-    const qu=qa.querySelector('.qundo');qu.onmousedown=e=>e.preventDefault();qu.onclick=()=>{if(APP.modal)return;commitIfEditing();if(APP.edit||APP.modal)return;if(!APP.undo.length){toast('Es gibt nichts zum Rückgängigmachen.');return;}doUndo();$('#gw').focus({preventScroll:true});};
+  const tb=$('.tb');if(tb&&!tb.querySelector('.qa')){const back=tb.querySelector('.back');const qa=document.createElement('span');qa.className='qa';qa.innerHTML='AutoSpeichern <span class="tg"></span> <span class="i" title="Speichern">💾</span><button type="button" class="i qundo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button><button type="button" class="i qundo qredo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen">↷</button>';if(back)back.after(qa);else tb.prepend(qa);
+    const pfeil=(sel,liste,tun,leer)=>{const q=qa.querySelector(sel);q.onmousedown=e=>e.preventDefault();q.onclick=()=>{if(APP.modal)return;commitIfEditing();if(APP.edit||APP.modal)return;const l=liste();if(!l||!l.length){toast(leer);return;}tun();$('#gw').focus({preventScroll:true});};};
+    pfeil('.qundo:not(.qredo)',()=>APP.undo,doUndo,'Es gibt nichts zum Rückgängigmachen.');
+    pfeil('.qredo',()=>APP.undo.redo,doRedo,'Es gibt nichts zum Wiederholen.');
     const s=document.createElement('span');s.className='srch';s.textContent='🔍 Suchen (Alt+M)';tb.appendChild(s);}
   const t=$('.tb .ttl');if(t&&APP.mod&&APP.mod.file)t.textContent=APP.mod.file+' – Excel';
   const st=$('.status');if(st&&!st.querySelector('.vz')){const v=document.createElement('span');v.className='vz';v.innerHTML='<span title="Normal">▦</span><span title="Seitenlayout">▣</span><span title="Seitenumbruchvorschau">▤</span> &nbsp;– <span class="zl"></span> + &nbsp;100 %';st.appendChild(v);}
