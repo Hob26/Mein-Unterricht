@@ -949,7 +949,7 @@ function getEditText(cell){
   switch(cell.fmt){case 'date':case 'datelong':return fmtDate(v);case 'time':return fmtTime(v,true);case 'datetime':return fmtDate(v)+' '+fmtTime(v,true);case 'percent':return fmtGeneral(v*100)+'%';default:return fmtGeneral(v);}
 }
 function pushUndo(){const sh=curSheet();APP.undo.push({si:APP.wb.active,cells:clone(sh.cells)});if(APP.undo.length>60)APP.undo.shift();}
-function doUndo(){const u=APP.undo.pop();if(!u)return;APP.wb.sheets[u.si].cells=u.cells;if(u.si!==APP.wb.active){APP.wb.active=u.si;renderGrid();}afterChange(true);}
+function doUndo(){const u=APP.undo.pop();if(!u)return;APP.wb.sheets[u.si].cells=u.cells;if(u.si!==APP.wb.active){APP.wb.active=u.si;renderGrid();}afterChange();}
 
 /* =====================================================================
    ANSICHT: STARTSEITE
@@ -1710,6 +1710,9 @@ html body.clean .xl .tb .back{display:none}
 .tb .tg{width:30px;height:15px;border:1.5px solid #fff;border-radius:8px;position:relative;display:inline-block;vertical-align:middle}
 .tb .tg:after{content:"";position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:50%;background:#fff}
 .tb .qa span.i{font-size:14px;cursor:default}
+.tb .qa button.qundo{font:700 18px/1 inherit;font-family:inherit;color:inherit;background:none;border:0;border-radius:4px;min-width:30px;height:26px;padding:0 6px;cursor:pointer;touch-action:manipulation}
+.tb .qa button.qundo:hover{background:rgba(255,255,255,.2)}
+.tb .qa button.qundo:focus-visible{outline:2px solid #fff}
 .tb .srch{background:rgba(255,255,255,.18);border-radius:5px;padding:3px 12px;font-size:12px;min-width:200px;color:#e8f3ec}
 .rtabs{display:flex;gap:0;padding:0 6px;background:#f3f3f3;flex:none;user-select:none;border-bottom:1px solid #e1e1e1}
 .rtabs button{border:0;background:none;padding:7px 11px 6px;font-size:13px;cursor:pointer;color:#333;border-bottom:3px solid transparent;font-family:inherit}
@@ -1866,7 +1869,8 @@ const __upc=updateCells;
 updateCells=function(){__upc();if(!APP.tds||!APP.tds.length)return;const sh=curSheet();for(const [k,cell] of Object.entries(sh.cells)){const p=parseA(k);if(!p||p.r>=sh.nRows||p.c>=sh.nCols)continue;const td=APP.tds[p.r][p.c];if(!td)continue;if(cell.ff)td.style.fontFamily='"'+cell.ff+'",sans-serif';if(APP.showF&&cell.f!=null){td.textContent=cell.f;td._k=null;td.classList.add('fshow','clip');}}};
 const __bxr=buildXL;
 buildXL=function(){__bxr();
-  const tb=$('.tb');if(tb&&!tb.querySelector('.qa')){const back=tb.querySelector('.back');const qa=document.createElement('span');qa.className='qa';qa.innerHTML='AutoSpeichern <span class="tg"></span> <span class="i" title="Speichern">💾</span><span class="i" title="Rückgängig">↶</span><span class="i" title="Wiederholen">↷</span>';if(back)back.after(qa);else tb.prepend(qa);
+  const tb=$('.tb');if(tb&&!tb.querySelector('.qa')){const back=tb.querySelector('.back');const qa=document.createElement('span');qa.className='qa';qa.innerHTML='AutoSpeichern <span class="tg"></span> <span class="i" title="Speichern">💾</span><button type="button" class="i qundo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button><span class="i" title="Wiederholen">↷</span>';if(back)back.after(qa);else tb.prepend(qa);
+    const qu=qa.querySelector('.qundo');qu.onmousedown=e=>e.preventDefault();qu.onclick=()=>{if(APP.modal)return;commitIfEditing();if(APP.edit||APP.modal)return;if(!APP.undo.length){toast('Es gibt nichts zum Rückgängigmachen.');return;}doUndo();$('#gw').focus({preventScroll:true});};
     const s=document.createElement('span');s.className='srch';s.textContent='🔍 Suchen (Alt+M)';tb.appendChild(s);}
   const t=$('.tb .ttl');if(t&&APP.mod&&APP.mod.file)t.textContent=APP.mod.file+' – Excel';
   const st=$('.status');if(st&&!st.querySelector('.vz')){const v=document.createElement('span');v.className='vz';v.innerHTML='<span title="Normal">▦</span><span title="Seitenlayout">▣</span><span title="Seitenumbruchvorschau">▤</span> &nbsp;– <span class="zl"></span> + &nbsp;100 %';st.appendChild(v);}
