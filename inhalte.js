@@ -26,6 +26,20 @@ const KLASSEN = {
       { name: "Natur und Technik", ordner: "nt", bild: "bilder/nt5.jpg", farbe: "#8AD8BE", themen: [
       ] },
       { name: "GPG", ordner: "gpg", bild: "bilder/gpg5.jpg", farbe: "#E9B866", themen: [
+        { titel: "Lebensraum Erde", uebungen: [
+          ["2.1 Unser Sonnensystem", "2-1-sonnensystem.html"],
+          ["2.1 Planeten-Quiz", "2-1-planeten-quiz.html"],
+          ["2.2 Reise zum Erdmittelpunkt", "2-2-reise-zum-erdmittelpunkt.html"],
+          ["2.2 Zusatz: Forscher-Mission Island", "2-2-forscher-mission-island.html"],
+          ["2.3 Kontinente-Detektiv", "2-3-kontinente-detektiv.html"],
+          ["2.4 Kompass-Kapitän", "2-4-kompass-kapitaen.html"],
+          ["2.5 Tag-und-Nacht-Globus", "2-5-tag-und-nacht-globus.html"],
+          ["2.6 Koordinaten-Rettungseinsatz", "2-6-koordinaten-rettungseinsatz.html"],
+          ["2.7 Atlas-Detektiv", "2-7-atlas-detektiv.html"],
+          ["2.8 Expedition Klimazonen", "2-8-expedition-klimazonen.html"],
+          ["2.8 Zusatz: Reise durch die Klimazonen", "2-8-reise-durch-die-klimazonen.html"],
+          ["2.9 Teste dich: In 20 Fragen um die Welt", "2-9-in-20-fragen-um-die-welt.html"],
+        ] },
       ] },
       { name: "Informatik", ordner: "informatik", bild: "bilder/info5.jpg", farbe: "#C7A8F2", themen: [
       ] },
