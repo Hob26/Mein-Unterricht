@@ -6,6 +6,9 @@
    NEUE ÜBUNG:
      1. HTML-Datei in den Ordner uebungen/klasse5/gpg/ (passende Klasse und Fach) legen.
      2. Beim Thema eintragen:  uebungen: [ ["Name der Übung", "dateiname.html"], ],
+        Optional mit Symbol und Kennung für die Kachel:
+        ["Kompass-Kapitän", "2-4-kompass-kapitaen.html", "🧭", "2.4"]
+        Kennung "Teste dich" hebt die Kachel hervor.
    Dateinamen: nur Kleinbuchstaben, Ziffern und Bindestriche, keine Umlaute oder Leerzeichen.
 
    NEUE KLASSE: einen ganzen Klassen-Block kopieren und anpassen
@@ -28,18 +31,18 @@ const KLASSEN = {
       { name: "GPG", ordner: "gpg", bild: "bilder/gpg5.jpg", farbe: "#E9B866", themen: [
         { titel: "Gemeinsam leben", uebungen: [] },
         { titel: "Lebensraum Erde", uebungen: [
-          ["2.1 Unser Sonnensystem", "2-1-sonnensystem.html"],
-          ["2.1 Planeten-Quiz", "2-1-planeten-quiz.html"],
-          ["2.2 Reise zum Erdmittelpunkt", "2-2-reise-zum-erdmittelpunkt.html"],
-          ["2.2 Zusatz: Forscher-Mission Island", "2-2-forscher-mission-island.html"],
-          ["2.3 Kontinente-Detektiv", "2-3-kontinente-detektiv.html"],
-          ["2.4 Kompass-Kapitän", "2-4-kompass-kapitaen.html"],
-          ["2.5 Tag-und-Nacht-Globus", "2-5-tag-und-nacht-globus.html"],
-          ["2.6 Koordinaten-Rettungseinsatz", "2-6-koordinaten-rettungseinsatz.html"],
-          ["2.7 Atlas-Detektiv", "2-7-atlas-detektiv.html"],
-          ["2.8 Expedition Klimazonen", "2-8-expedition-klimazonen.html"],
-          ["2.8 Zusatz: Reise durch die Klimazonen", "2-8-reise-durch-die-klimazonen.html"],
-          ["2.9 Teste dich: In 20 Fragen um die Welt", "2-9-in-20-fragen-um-die-welt.html"],
+          ["Unser Sonnensystem", "2-1-sonnensystem.html", "☀️", "2.1"],
+          ["Planeten-Quiz – alle gegeneinander", "2-1-planeten-quiz.html", "🚀", "2.1 Quiz"],
+          ["Reise zum Erdmittelpunkt", "2-2-reise-zum-erdmittelpunkt.html", "🌋", "2.2"],
+          ["Forscher-Mission Island", "2-2-forscher-mission-island.html", "🔥", "2.2 Zusatz"],
+          ["Kontinente-Detektiv", "2-3-kontinente-detektiv.html", "🗺️", "2.3"],
+          ["Kompass-Kapitän", "2-4-kompass-kapitaen.html", "🧭", "2.4"],
+          ["Tag-und-Nacht-Globus", "2-5-tag-und-nacht-globus.html", "🌗", "2.5"],
+          ["Koordinaten-Rettungseinsatz", "2-6-koordinaten-rettungseinsatz.html", "🌐", "2.6"],
+          ["Atlas-Detektiv", "2-7-atlas-detektiv.html", "📖", "2.7"],
+          ["Expedition Klimazonen", "2-8-expedition-klimazonen.html", "🌡️", "2.8"],
+          ["Reise durch die Klimazonen", "2-8-reise-durch-die-klimazonen.html", "✈️", "2.8 Zusatz"],
+          ["In 20 Fragen um die Welt", "2-9-in-20-fragen-um-die-welt.html", "🏆", "Teste dich"],
         ] },
       ] },
       { name: "Informatik", ordner: "informatik", bild: "bilder/info5.jpg", farbe: "#C7A8F2", themen: [

@@ -18,8 +18,21 @@
   const leiste = document.createElement("nav");
   leiste.className = "mu-nav";
   leiste.setAttribute("aria-label", "Zurück zur Homepage");
-  const knopf = (text, ziel) => { const a = document.createElement("a"); a.href = ziel; a.textContent = text; leiste.append(a); };
-  knopf("← " + (namen[ordner] || ordner) + " " + klasse, "../../../klasse.html?k=" + klasse + "&fach=" + encodeURIComponent(ordner));
+  const knopf = (text, ziel) => { const a = document.createElement("a"); a.href = ziel; a.textContent = text; leiste.append(a); return a; };
+  const datei = decodeURIComponent(location.pathname.split("/").pop());
+  const zumThema = knopf("← " + (namen[ordner] || ordner) + " " + klasse,
+    "../../../thema.html?k=" + klasse + "&fach=" + encodeURIComponent(ordner) + "&von=" + encodeURIComponent(datei));
+  /* Themenname aus inhalte.js holen; ohne Treffer zurück zur Fachliste. */
+  const skript = document.createElement("script"); skript.src = "../../../inhalte.js";
+  skript.onload = () => {
+    try {
+      const fach = KLASSEN[klasse].faecher.find((f) => f.ordner === ordner);
+      const thema = fach && fach.themen.find((th) => (th.uebungen || []).some((u) => u[1] === datei));
+      if (thema) zumThema.textContent = "← " + thema.titel;
+      else zumThema.href = "../../../klasse.html?k=" + klasse + "&fach=" + encodeURIComponent(ordner);
+    } catch (e) {}
+  };
+  document.head.append(skript);
   knopf("Startseite", "../../../index.html");
   document.body.prepend(leiste);
 })();

@@ -35,10 +35,21 @@ h1 b{font-weight:650}
 .liste .name{display:flex;gap:10px}
 .liste .nr{flex:none;min-width:1.6em;color:var(--farbe);font-weight:600}
 
-.liste .klapp{width:100%;align-items:center;padding:4px 0;min-height:44px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.liste .klapp:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
+.liste a.klapp{margin:0;padding:6px 10px 6px 0;background:none;border-radius:10px;transition:background .15s}
+.liste a.klapp:hover{background:#222B35}
 .liste .rechts{display:flex;align-items:center;gap:10px;flex:none}
 .liste .anzahl{color:#9BA7B4;font-size:14px;white-space:nowrap}
-.liste .pfeil{display:inline-block;color:var(--farbe);font-size:18px;transition:transform .2s}
-.liste .klapp[aria-expanded="true"] .pfeil{transform:rotate(180deg)}
-.liste .uebungen[hidden]{display:none}
+.liste .pfeil{color:var(--farbe);font-size:18px}
+/* Themenseite mit Übungskacheln */
+.kopf{margin:6px 0 32px}
+.kennzeile{margin:0;color:var(--farbe,#9BA7B4);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.strich{width:64px;height:4px;border-radius:2px;background:var(--farbe,#9BA7B4);margin:14px 0 10px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.ueb{display:flex;align-items:center;gap:16px;min-height:96px;padding:16px 18px;background:#161C23;border:2px solid #2A323C;border-radius:18px;transition:transform .15s,border-color .15s}
+.ueb:hover,.ueb:focus-visible{transform:translateY(-3px);border-color:var(--farbe);outline:none}
+.ueb .sym{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:#222B35;font-size:32px;line-height:1}
+.ueb .ken{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--farbe)}
+.ueb .nam{font-size:18px;font-weight:650;line-height:1.25}
+.ueb .los{font-size:14px;color:#9BA7B4;margin-top:2px}
+.ueb.test{background:color-mix(in srgb,var(--farbe) 16%,#161C23);border-color:color-mix(in srgb,var(--farbe) 55%,#2A323C)}
+@media (prefers-reduced-motion:reduce){.ueb{transition:none}.ueb:hover{transform:none}}

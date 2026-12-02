@@ -13,6 +13,7 @@ Sprache der Seite und der Antworten: Deutsch, knapp und direkt.
 | `inhalte.js` | Zentrale Liste: Klassen, Fächer, Themen, Übungen |
 | `index.html`, `start.js` | Startseite, Klassen-Kacheln entstehen aus `inhalte.js` |
 | `klasse.html`, `klasse.js` | Eine gemeinsame Seite für alle Klassen (`klasse.html?k=9`) |
+| `thema.html`, `thema.js` | Themenseite: Übungen eines Themas als Kacheln (`thema.html?k=5&fach=gpg&t=2`) |
 | `style.css` | Gestaltung |
 | `bilder/` | Kachelbilder |
 | `uebungen/klasseN/fach/` | Je Übung eine eigenständige HTML-Datei |
@@ -28,6 +29,7 @@ Fachordner: `mathe`, `deutsch`, `nt`, `gpg`, `informatik` (Feld `ordner` in `inh
 4. In `inhalte.js` beim passenden Thema eintragen:
    `{ titel: "Kunststoffe", uebungen: [ ["Name des Links", "dateiname.html"], ] }`
    Vorhandene Einträge bleiben erhalten. Im Eintrag steht nur der Dateiname, kein Pfad.
+   Optional Symbol und Kennung für die Kachel: `["Kompass-Kapitän", "2-4-kompass-kapitaen.html", "🧭", "2.4"]`.
 5. Vor `</body>` der Übung diese Zeile einfügen, damit die Knöpfe zurück zum Fach und
    zur Startseite erscheinen (`uebungen/zurueck.js`):
    `<script src="../../zurueck.js"></script>`
