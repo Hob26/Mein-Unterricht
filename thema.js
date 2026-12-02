@@ -22,19 +22,21 @@
   }
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-  document.getElementById("seite").style.setProperty("--farbe", fach.farbe);
   document.title = thema.titel + " – " + fach.name + " " + nummer;
-  const zurueck = document.getElementById("zurueck"); zurueck.href = zurFach; zurueck.textContent = "← " + fach.name + " · Klasse " + nummer;
-  document.getElementById("ueberschrift").textContent = (t + 1) + ". " + thema.titel;
-  document.getElementById("kennzeile").textContent = fach.name + " · Klasse " + nummer + " · Wähle deine Übung";
-  const raster = document.getElementById("kacheln");
-  thema.uebungen.forEach(([name, datei, symbol, kennung]) => {
-    const a = el("a", "ueb" + (/teste/i.test(kennung || "") ? " test" : ""));
+  const zurueck = document.getElementById("zurueck"); zurueck.href = zurFach; zurueck.textContent = "← " + fach.name + " " + nummer;
+  document.getElementById("ueberschrift").textContent = thema.titel;
+  document.getElementById("kicker").textContent = fach.name + " · Klasse " + nummer + " · Thema " + (t + 1);
+  if (thema.bild) { const b = document.getElementById("themabild"); b.src = thema.bild; b.hidden = false; }
+  const liste = document.getElementById("liste");
+  const ueb = thema.uebungen || [];
+  if (!ueb.length) liste.append(el("p", "leer", "Die Übungen zu diesem Thema folgen bald."));
+  ueb.forEach(([name, datei, symbol, kennung]) => {
+    const a = el("a", "card" + (/teste/i.test(kennung || "") ? " test" : ""));
     a.href = "uebungen/klasse" + nummer + "/" + fach.ordner + "/" + datei;
-    const sym = el("span", "sym", symbol || "📝"); sym.setAttribute("aria-hidden", "true");
-    const text = el("span");
-    if (kennung) text.append(el("div", "ken", kennung));
-    text.append(el("div", "nam", name), el("div", "los", "Übung starten →"));
-    a.append(sym, text); raster.append(a);
+    const num = el("div", "num", symbol || "📝"); num.setAttribute("aria-hidden", "true");
+    const text = el("div");
+    if (kennung) text.append(el("div", "nr", kennung));
+    text.append(el("div", "title", name), el("div", "go", "Übung starten →"));
+    a.append(num, text); liste.append(a);
   });
 })();

@@ -15,13 +15,11 @@ function zeigeFaecher(nummer, klasse) {
     fach.themen.forEach((thema, nr) => {
       const li = el("li"); const name = el("span", "name"); name.append(el("span", "nr", nr + 1 + "."), el("span", "", thema.titel));
       const ueb = thema.uebungen || [];
-      /* Thema ohne Übungen: nur Zeile mit "folgt". Sonst Link zur Themenseite mit Kacheln. */
-      if (!ueb.length) { const zeile = el("div", "thema"); zeile.append(name, el("span", "bald", "folgt")); li.append(zeile); }
-      else {
-        const zeile = el("a", "thema klapp"); zeile.href = "thema.html?k=" + nummer + "&fach=" + encodeURIComponent(fach.ordner) + "&t=" + (nr + 1);
-        const rechts = el("span", "rechts"); rechts.append(el("span", "anzahl", ueb.length + (ueb.length === 1 ? " Übung" : " Übungen")), el("span", "pfeil", "→"));
-        zeile.append(name, rechts); li.append(zeile);
-      }
+      /* Jedes Thema führt zur Übungsübersicht (thema.html). */
+      const zeile = el("a", "thema klapp"); zeile.href = "thema.html?k=" + nummer + "&fach=" + encodeURIComponent(fach.ordner) + "&t=" + (nr + 1);
+      const rechts = el("span", "rechts");
+      rechts.append(ueb.length ? el("span", "anzahl", ueb.length + (ueb.length === 1 ? " Übung" : " Übungen")) : el("span", "bald", "folgt"), el("span", "pfeil", "→"));
+      zeile.append(name, rechts); li.append(zeile);
       liste.append(li);
     });
     offen(knopf, liste, false);

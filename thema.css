@@ -1,0 +1,32 @@
+/* Übungsübersicht eines Themas – Look wie die Original-Übersicht (Canva-Masterfolie):
+   cremefarbener Grund, Cinzel-Versalien, goldener Strich. Schriften lokal. */
+:root{--paper:#f4ede4;--card:#fffaf3;--ink:#3f3a34;--muted:#7a6f62;--line:#e4d8c8;--gold:#e8a33d;--rust:#c0573e;--hint:#fbe6c8;
+  --display:"Cinzel",Georgia,serif;--body:"Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:700}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.oben{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.oben a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:800}
+.oben a:hover,.oben a:focus-visible{border-color:var(--gold);outline:none}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 24px;margin-bottom:22px}
+.books{width:170px;display:block;margin-bottom:12px;mix-blend-mode:multiply}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:.03em;text-transform:uppercase;margin:0;text-wrap:balance}
+.bar{width:70px;height:5px;border-radius:3px;background:var(--gold);margin:16px 0 12px}
+.kicker{color:var(--rust);font-weight:900;font-size:1.05rem}
+.sub{color:var(--muted);margin:6px 0 0;font-size:1rem}
+.globe{width:clamp(160px,30vw,320px);display:block;mix-blend-mode:multiply}
+.globe[hidden]{display:none}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+a.card{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:14px 16px;transition:transform .12s,box-shadow .12s,border-color .12s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 8px 20px rgba(63,58,52,.12);outline:none}
+.num{flex:0 0 auto;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);font-size:32px;line-height:1}
+.nr{font-size:.8rem;font-weight:900;letter-spacing:.06em;color:var(--rust);text-transform:uppercase}
+.title{font-size:1.08rem;font-weight:900;line-height:1.25}
+.go{font-size:.85rem;color:var(--muted);margin-top:2px}
+a.card.test{background:var(--hint);border-color:#f0cfa0}
+a.card.test .num{background:#fff4e2;border-color:#f0cfa0}
+.leer{grid-column:1/-1;padding:28px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+@media (max-width:560px){header{grid-template-columns:1fr}.globe{width:170px;justify-self:center;grid-row:1}}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}

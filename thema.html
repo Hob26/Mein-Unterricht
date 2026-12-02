@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thema</title>
-<link rel="stylesheet" href="style.css">
+<title>Übungen</title>
+<link rel="stylesheet" href="uebungen/schriften/schriften.css">
+<link rel="stylesheet" href="thema.css">
 </head>
 <body>
-<main id="seite">
-<a class="zurueck" id="zurueck" href="index.html">← Zurück</a>
-<div class="kopf">
-<h1 id="ueberschrift">Thema</h1>
-<div class="strich"></div>
-<p class="kennzeile" id="kennzeile"></p>
+<div class="wrap">
+  <nav class="oben"><a id="zurueck" href="index.html">← Zurück</a><a href="index.html">Startseite</a></nav>
+  <header>
+    <div>
+      <img class="books" src="bilder/thema-buecher.jpg" alt="">
+      <h1 id="ueberschrift">Thema</h1>
+      <div class="bar"></div>
+      <div class="kicker" id="kicker"></div>
+      <p class="sub">Wähle deine Übung.</p>
+    </div>
+    <img class="globe" id="themabild" alt="" hidden>
+  </header>
+  <main id="liste"></main>
 </div>
-<div id="kacheln" class="kacheln"></div>
-<noscript><p class="hinweis">Bitte JavaScript einschalten.</p></noscript>
-</main>
+<noscript><p>Bitte JavaScript einschalten.</p></noscript>
 <script src="inhalte.js"></script>
 <script src="thema.js"></script>
 </body>

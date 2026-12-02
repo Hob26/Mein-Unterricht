@@ -9,6 +9,7 @@
         Optional mit Symbol und Kennung für die Kachel:
         ["Kompass-Kapitän", "2-4-kompass-kapitaen.html", "🧭", "2.4"]
         Kennung "Teste dich" hebt die Kachel hervor.
+     Optional Bild für die Themenseite:  { titel: "...", bild: "bilder/....jpg", uebungen: [...] }
    Dateinamen: nur Kleinbuchstaben, Ziffern und Bindestriche, keine Umlaute oder Leerzeichen.
 
    NEUE KLASSE: einen ganzen Klassen-Block kopieren und anpassen
@@ -30,7 +31,7 @@ const KLASSEN = {
       ] },
       { name: "GPG", ordner: "gpg", bild: "bilder/gpg5.jpg", farbe: "#E9B866", themen: [
         { titel: "Gemeinsam leben", uebungen: [] },
-        { titel: "Lebensraum Erde", uebungen: [
+        { titel: "Lebensraum Erde", bild: "bilder/thema-lebensraum-erde.jpg", uebungen: [
           ["Unser Sonnensystem", "2-1-sonnensystem.html", "☀️", "2.1"],
           ["Planeten-Quiz – alle gegeneinander", "2-1-planeten-quiz.html", "🚀", "2.1 Quiz"],
           ["Reise zum Erdmittelpunkt", "2-2-reise-zum-erdmittelpunkt.html", "🌋", "2.2"],

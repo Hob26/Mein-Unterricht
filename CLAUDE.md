@@ -47,6 +47,8 @@ Fachordner: `mathe`, `deutsch`, `nt`, `gpg`, `informatik` (Feld `ordner` in `inh
 ## Gestaltung
 
 - Dunkler, stilvoller Look. Fächer als Bildkacheln, Themen klappen erst beim Anklicken auf.
+- Jedes Thema führt zur Übungsübersicht `thema.html` im hellen Original-Look (`thema.css`,
+  creme, Cinzel, goldener Strich). Optionales Themenbild: Feld `bild` beim Thema.
 - Kachelbilder: Makrofoto-Stil, dunkel, mit Seitenlicht, passend zu Fach und Jahrgang.
   Jede Kachel hat ein eigenes Bild.
 - Keine Google Fonts oder andere extern geladene Schriften.
