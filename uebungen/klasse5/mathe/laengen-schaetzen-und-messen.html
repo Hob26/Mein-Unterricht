@@ -162,7 +162,7 @@ function stationen() {
   const nav = $("stationen"); nav.innerHTML = "";
   DATEN.forEach((s, i) => {
     const offen = true, ok = alleHaken(s.nr), n = s.schritte.filter((k) => hat(s.nr, k)).length, m = s.schritte.length;
-    const punkte = offen ? `<span class="pk">${s.schritte.map((k) => `<i class="${hat(s.nr, k) ? "an" : ""}"></i>`).join("")}<small>${n} von ${m}</small></span>` : `<span class="pk"><small>🔒 kommt später</small></span>`;
+    const punkte = offen ? `<span class="pk">${s.schritte.map((k) => `<i class="${hat(s.nr, k) ? "an" : ""}"></i>`).join("")}<small>${n} von ${m}${hat(s.nr, 4) ? " · 🏆" : ""}</small></span>` : `<span class="pk"><small>🔒 kommt später</small></span>`;
     const b = el("button", "kachel" + (ok ? " fertig" : offen ? " offen" : ""), `<span class="ic">${ICON[s.nr]}</span><span class="n">${s.nr}</span><span class="t">${s.name}</span>${punkte}`);
     b.type = "button"; b.disabled = !offen;
     b.setAttribute("aria-label", s.nr + " " + s.name + (offen ? ", " + n + " von " + m + " Schritten erledigt" : " (kommt später)"));
@@ -183,7 +183,7 @@ function zeige(scrollen) {
   const leiste = el("div", "stepper"); leiste.setAttribute("aria-label", `Schritt ${pos + 1} von ${L.length}`);
   L.forEach((k, j) => {
     if (j) leiste.append(el("span", "l" + (hat(s.nr, L[j - 1]) ? " an" : "")));
-    const an = k < 4 && hat(s.nr, k), t = (k === 2 && s.nr === "3.6") ? "Üben" : SCHRITTE[k].replace(/^\S+ /, "");
+    const an = hat(s.nr, k), t = (k === 2 && s.nr === "3.6") ? "Üben" : SCHRITTE[k].replace(/^\S+ /, "");
     leiste.append(el("div", "p" + (an ? " an" : "") + (k === schritt ? " jetzt" : ""), `<span class="c">${an ? "✓" : k === 4 ? "🏆" : SI[k]}</span><span>${t}</span>`));
   });
   const karte = el("section", "karte");
@@ -351,7 +351,16 @@ function knobelSchritt(s, k) {
   }
   k.append(el("p", "", "Nimm einen Zettel für deine Rechnungen. Nach dem 2. Fehlversuch gibt es einen Tipp. Nach dem 3. siehst du den Rechenweg."));
   const z = el("p", "zaehler"); z.setAttribute("aria-live", "polite");
-  const zaehle = () => z.textContent = `Geknackt: ${geloest.size} von ${s.knobel.length}` + (geloest.size === s.knobel.length ? " – Wahnsinn, du bist Längen-Meister! 🏆" : "");
+  const zaehle = () => {
+    const alle = geloest.size === s.knobel.length;
+    z.textContent = `Geknackt: ${geloest.size} von ${s.knobel.length}` + (alle ? " – Wahnsinn, du bist Längen-Meister! 🏆" : "");
+    if (alle && !hat(s.nr, 4)) {
+      haken[s.nr] = haken[s.nr] || []; haken[s.nr][4] = true; merken();
+      const p = document.querySelector(".stepper .p:last-of-type"), l = document.querySelectorAll(".stepper .l");
+      if (p) { p.classList.add("an"); p.querySelector(".c").textContent = "✓"; }
+      if (l.length) l[l.length - 1].classList.add("an");
+    }
+  };
   geloest.clear(); zaehle();
   fragen(s.knobel.map((f, n) => ({ ...f, spaet: true, kopf: `<span class="sterne">★★★</span> Knobelnuss ${n + 1}<br>`, fertig: (gut) => { if (gut) geloest.add(n); else geloest.delete(n); zaehle(); } })), k, true);
   k.append(z);
