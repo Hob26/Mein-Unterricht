@@ -26,6 +26,7 @@ const KLASSEN = {
       { name: "Natur und Technik", ordner: "nt", bild: "bilder/nt5.jpg", farbe: "#8AD8BE", themen: [
       ] },
       { name: "GPG", ordner: "gpg", bild: "bilder/gpg5.jpg", farbe: "#E9B866", themen: [
+        { titel: "Gemeinsam leben", uebungen: [] },
         { titel: "Lebensraum Erde", uebungen: [
           ["2.1 Unser Sonnensystem", "2-1-sonnensystem.html"],
           ["2.1 Planeten-Quiz", "2-1-planeten-quiz.html"],
