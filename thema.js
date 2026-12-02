@@ -21,6 +21,12 @@
     if (!frei) { location.replace("klasse.html?k=" + nummer); return; }
   }
 
+  /* Hat das Thema nur eine Übung, geht es direkt dorthin (kein Zwischenschritt). */
+  if (!von && (thema.uebungen || []).length === 1) {
+    location.replace("uebungen/klasse" + nummer + "/" + fach.ordner + "/" + thema.uebungen[0][1]);
+    return;
+  }
+
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   document.title = thema.titel + " – " + fach.name + " " + nummer;
   const zurueck = document.getElementById("zurueck"); zurueck.href = zurFach; zurueck.textContent = "← " + fach.name + " " + nummer;

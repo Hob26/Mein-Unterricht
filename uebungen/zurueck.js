@@ -28,7 +28,11 @@
     try {
       const fach = KLASSEN[klasse].faecher.find((f) => f.ordner === ordner);
       const thema = fach && fach.themen.find((th) => (th.uebungen || []).some((u) => u[1] === datei));
-      if (thema) zumThema.textContent = "← " + thema.titel;
+      if (thema && (thema.uebungen || []).length === 1) {
+        /* Einzige Übung des Themas: zurück direkt zur Fachliste. */
+        zumThema.textContent = "← " + (namen[ordner] || ordner) + " " + klasse;
+        zumThema.href = "../../../klasse.html?k=" + klasse + "&fach=" + encodeURIComponent(ordner);
+      } else if (thema) zumThema.textContent = "← " + thema.titel;
       else zumThema.href = "../../../klasse.html?k=" + klasse + "&fach=" + encodeURIComponent(ordner);
     } catch (e) {}
   };
