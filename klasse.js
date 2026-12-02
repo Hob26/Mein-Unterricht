@@ -13,14 +13,24 @@ function zeigeFaecher(nummer, klasse) {
     const liste = el("ul", "liste"); liste.id = "liste" + i; knopf.setAttribute("aria-controls", liste.id);
     if (!fach.themen.length) liste.append(el("li", "leer", "Die Themen folgen."));
     fach.themen.forEach((thema, nr) => {
-      const li = el("li"); const zeile = el("div", "thema"); const name = el("span", "name"); name.append(el("span", "nr", nr + 1 + "."), el("span", "", thema.titel)); zeile.append(name);
+      const li = el("li"); const name = el("span", "name"); name.append(el("span", "nr", nr + 1 + "."), el("span", "", thema.titel));
       const ueb = thema.uebungen || [];
-      if (!ueb.length) zeile.append(el("span", "bald", "folgt"));
-      li.append(zeile);
-      ueb.forEach(([name, datei]) => {
-        const a = el("a"); a.href = "uebungen/klasse" + nummer + "/" + fach.ordner + "/" + datei;
-        a.append(el("span", "", name), el("span", "", "→")); li.append(a);
-      });
+      /* Thema ohne Übungen: nur Zeile mit "folgt". Sonst aufklappbar. */
+      if (!ueb.length) { const zeile = el("div", "thema"); zeile.append(name, el("span", "bald", "folgt")); li.append(zeile); }
+      else {
+        const zeile = el("button", "thema klapp"); zeile.type = "button";
+        const rechts = el("span", "rechts"); rechts.append(el("span", "anzahl", ueb.length + (ueb.length === 1 ? " Übung" : " Übungen")), el("span", "pfeil", "▾"));
+        zeile.append(name, rechts);
+        const box = el("div", "uebungen"); box.id = "t" + i + "-" + nr; zeile.setAttribute("aria-controls", box.id);
+        ueb.forEach(([titel, datei]) => {
+          const a = el("a"); a.href = "uebungen/klasse" + nummer + "/" + fach.ordner + "/" + datei;
+          a.append(el("span", "", titel), el("span", "", "→")); box.append(a);
+        });
+        const auf = (ja) => { zeile.setAttribute("aria-expanded", ja); box.hidden = !ja; };
+        auf(false);
+        zeile.addEventListener("click", () => auf(zeile.getAttribute("aria-expanded") !== "true"));
+        li.append(zeile, box);
+      }
       liste.append(li);
     });
     offen(knopf, liste, false);

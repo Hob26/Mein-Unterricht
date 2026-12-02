@@ -34,3 +34,11 @@ h1 b{font-weight:650}
 .liste .leer{color:#9BA7B4}
 .liste .name{display:flex;gap:10px}
 .liste .nr{flex:none;min-width:1.6em;color:var(--farbe);font-weight:600}
+
+.liste .klapp{width:100%;align-items:center;padding:4px 0;min-height:44px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.liste .klapp:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
+.liste .rechts{display:flex;align-items:center;gap:10px;flex:none}
+.liste .anzahl{color:#9BA7B4;font-size:14px;white-space:nowrap}
+.liste .pfeil{display:inline-block;color:var(--farbe);font-size:18px;transition:transform .2s}
+.liste .klapp[aria-expanded="true"] .pfeil{transform:rotate(180deg)}
+.liste .uebungen[hidden]{display:none}
