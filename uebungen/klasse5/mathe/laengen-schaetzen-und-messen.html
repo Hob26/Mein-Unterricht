@@ -153,7 +153,7 @@ try { const h = JSON.parse(localStorage.getItem(SPEICHER)); if (h && typeof h ==
 const merken = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(haken)); } catch (e) {} };
 const hat = (nr, k) => !!(haken[nr] && haken[nr][k]);
 const alleHaken = (nr) => [0, 1, 2, 3].every((k) => hat(nr, k));
-const aktiv = 0; let schritt = 0, knobelOffen = false;
+let aktiv = 0; let schritt = 0, knobelOffen = false;
 const stand = DATEN.map(() => ({ stufe: null }));
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
@@ -161,12 +161,12 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 function stationen() {
   const nav = $("stationen"); nav.innerHTML = "";
   DATEN.forEach((s, i) => {
-    const offen = i === aktiv, ok = offen && alleHaken(s.nr), n = [0, 1, 2, 3].filter((k) => hat(s.nr, k)).length;
+    const offen = true, ok = alleHaken(s.nr), n = [0, 1, 2, 3].filter((k) => hat(s.nr, k)).length;
     const punkte = offen ? `<span class="pk">${[0, 1, 2, 3].map((k) => `<i class="${hat(s.nr, k) ? "an" : ""}"></i>`).join("")}<small>${n} von 4</small></span>` : `<span class="pk"><small>🔒 kommt später</small></span>`;
     const b = el("button", "kachel" + (ok ? " fertig" : offen ? " offen" : ""), `<span class="ic">${ICON[s.nr]}</span><span class="n">${s.nr}</span><span class="t">${s.name}</span>${punkte}`);
     b.type = "button"; b.disabled = !offen;
     b.setAttribute("aria-label", s.nr + " " + s.name + (offen ? ", " + n + " von 4 Schritten erledigt" : " (kommt später)"));
-    if (offen) b.onclick = oeffne;
+    b.onclick = () => { aktiv = i; oeffne(); };
     nav.append(b);
   });
 }
@@ -323,12 +323,10 @@ function fragen(daten, k, einzeln) {
 }
 function blatt(s, k) {
   const name = s.nr === "3.6" ? "Check 3.6" : "AB " + s.nr;
-  k.append(el("p", "gross", `Wähle deine Stufe für <b>${name}</b>. Die Stufe ist keine Note. Fang mit ★ oder ★★ an. ★★★ schaltest du frei, wenn ★★ fertig ist.`));
+  k.append(el("p", "gross", `Wähle deine Stufe für <b>${name}</b>. Die Stufe ist keine Note. Du darfst wechseln.`));
   const raster = el("div", "stufen"), info = el("div", "box"); info.hidden = true;
-  const stufen = [["★", "Start", "Ich brauche noch Sicherheit."], ["★★", "Weiter", "Das Beispiel habe ich verstanden."], ["★★★", "Profi", "Ich will knobeln und erklären."]];
-  const zwei = () => !!(haken.s2 && haken.s2[s.nr]);
+  const stufen = [["★", "Start", "Ich brauche noch Sicherheit."], ["★★", "Weiter", "Das Beispiel habe ich verstanden."]];
   const waehle = (i) => {
-    if (i === 2 && !zwei()) return;
     stand[aktiv].stufe = i;
     raster.querySelectorAll("button").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
     info.hidden = false; info.innerHTML = `Hol dir <b>${name}</b> mit <span class="sterne">${stufen[i][0]}</span> <b>${stufen[i][1]}</b>.` + liste(["Arbeite selbstständig. Frage? Erst Hefteintrag, dann Partner, dann Hilfetisch.", "Fertig? Kontrolliere an der Lösungsstation mit einem andersfarbigen Stift.", "Kreuze auf deinem Blatt an: leicht, passend oder schwer.", "Noch Zeit? Versuche die nächste Stufe."]);
@@ -337,24 +335,8 @@ function blatt(s, k) {
     const x = el("button", "", `${STERNE[i]}<b>${a}</b>${b}${BALKEN[i]}`); x.className = "stufe" + (i + 1); x.type = "button"; x.setAttribute("aria-pressed", "false");
     x.onclick = () => waehle(i); raster.append(x);
   });
-  const sperre = el("label", "haken", `<input type="checkbox"><span>Ich habe ★★ fertig und kontrolliert. Jetzt darf ich ★★★ wählen.</span>`);
-  sperre.style.marginTop = "12px";
-  const pruefe = () => {
-    const b3 = raster.children[2], frei = zwei();
-    b3.disabled = !frei; b3.style.opacity = frei ? "" : ".45";
-    b3.querySelector("b").textContent = frei ? "Profi" : "🔒 Profi";
-    sperre.classList.toggle("an", frei); sperre.querySelector("input").checked = frei;
-    sperre.hidden = !(frei || stand[aktiv].stufe === 1);
-  };
-  sperre.querySelector("input").onchange = (e) => {
-    haken.s2 = haken.s2 || {}; haken.s2[s.nr] = e.target.checked; merken();
-    if (!e.target.checked && stand[aktiv].stufe === 2) { stand[aktiv].stufe = null; raster.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false")); info.hidden = true; }
-    pruefe();
-  };
-  raster.querySelectorAll("button").forEach((x, n) => { const f = x.onclick; x.onclick = () => { f(); pruefe(); }; });
-  k.append(raster, info, sperre);
+  k.append(raster, info);
   if (stand[aktiv].stufe !== null) waehle(stand[aktiv].stufe);
-  pruefe();
 }
 const geloest = new Set();
 function knobelSchritt(s, k) {
