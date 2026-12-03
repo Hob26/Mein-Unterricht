@@ -153,6 +153,8 @@ const merken = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(haken
 const hat = (nr, k) => !!(haken[nr] && haken[nr][k]);
 const station = (nr) => DATEN.find((x) => x.nr === nr);
 const alleHaken = (nr) => station(nr).schritte.every((k) => hat(nr, k));
+/* Freigegebene Stationen. Weitere hier eintragen, z. B. ["3.1", "3.2", "3.3"]. */
+const FREI = ["3.1", "3.2"];
 let aktiv = 0; let schritt = 0, knobelOffen = false;
 const stand = DATEN.map(() => ({ stufe: null }));
 const $ = (id) => document.getElementById(id);
@@ -161,7 +163,7 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 function stationen() {
   const nav = $("stationen"); nav.innerHTML = "";
   DATEN.forEach((s, i) => {
-    const offen = true, ok = alleHaken(s.nr), n = s.schritte.filter((k) => hat(s.nr, k)).length, m = s.schritte.length;
+    const offen = FREI.includes(s.nr), ok = offen && alleHaken(s.nr), n = s.schritte.filter((k) => hat(s.nr, k)).length, m = s.schritte.length;
     const punkte = offen ? `<span class="pk">${s.schritte.map((k) => `<i class="${hat(s.nr, k) ? "an" : ""}"></i>`).join("")}<small>${n} von ${m}${hat(s.nr, 4) ? " · 🏆" : ""}</small></span>` : `<span class="pk"><small>🔒 kommt später</small></span>`;
     const b = el("button", "kachel" + (ok ? " fertig" : offen ? " offen" : ""), `<span class="ic">${ICON[s.nr]}</span><span class="n">${s.nr}</span><span class="t">${s.name}</span>${punkte}`);
     b.type = "button"; b.disabled = !offen;
