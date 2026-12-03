@@ -28,6 +28,16 @@ const KLASSEN = {
       { name: "Deutsch", ordner: "deutsch", bild: "bilder/deutsch5.jpg", farbe: "#E8D3A2", themen: [
       ] },
       { name: "Natur und Technik", ordner: "nt", bild: "bilder/nt5.jpg", farbe: "#8AD8BE", themen: [
+        { titel: "Energiequelle Sonne", uebungen: [] },
+        { titel: "Temperatur und Wärme", uebungen: [
+          ["Warm oder kalt?", "2-1-warm-oder-kalt.html", "🖐️", "2.1"],
+          ["Die Celsiusskala", "2-2-die-celsiusskala.html", "🌡️", "2.2"],
+          ["Temperatur\u00ADänderungen und ihre Folgen", "2-3-temperaturaenderungen.html", "🎈", "2.3"],
+          ["Die Wärmeleitung", "2-4-die-waermeleitung.html", "🥄", "2.4"],
+          ["Die Wärmeströmung", "2-5-die-waermestroemung.html", "💨", "2.5"],
+          ["Die Wärmestrahlung", "2-6-die-waermestrahlung.html", "☀️", "2.6"],
+          ["Drei Wege der Wärme", "2-7-drei-wege-der-waerme.html", "🏆", "Teste dich"],
+        ] },
       ] },
       { name: "GPG", ordner: "gpg", bild: "bilder/gpg5.jpg", farbe: "#E9B866", themen: [
         { titel: "Gemeinsam leben", uebungen: [] },
