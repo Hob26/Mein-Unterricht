@@ -49,6 +49,7 @@ const KLASSEN = {
           ["Kontinente-Detektiv", "2-3-kontinente-detektiv.html", "🗺️", "2.3"],
           ["Kompass-Kapitän", "2-4-kompass-kapitaen.html", "🧭", "2.4"],
           ["Koordinaten-Rettungseinsatz", "2-5-koordinaten-rettungseinsatz.html", "🌐", "2.5"],
+          ["Gradnetz-Explorer", "2-5-gradnetz-explorer.html", "🛰️", "2.5 Zusatz"],
           ["Atlas-Detektiv", "2-6-atlas-detektiv.html", "📖", "2.6"],
           ["Expedition Klimazonen", "2-7-expedition-klimazonen.html", "🌡️", "2.7"],
           ["Reise durch die Klimazonen", "2-7-reise-durch-die-klimazonen.html", "✈️", "2.7 Zusatz"],
