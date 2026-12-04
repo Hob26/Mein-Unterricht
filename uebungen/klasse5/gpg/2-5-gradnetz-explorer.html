@@ -741,13 +741,55 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .pin.pulse{animation:pu 1s ease-in-out infinite}
 @keyframes pu{50%{box-shadow:0 0 0 10px rgba(47,111,174,.35)}}
 @media (prefers-reduced-motion:reduce){.pin.pulse{animation:none}}
+
+/* ---------- Schritt 1: Hefteintrag abschreiben (vor dem Explorer) ---------- */
+.heft{position:fixed;inset:0;z-index:5000;background:var(--paper);overflow:auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 110px max(16px,env(safe-area-inset-left,0px))}
+.heft[hidden]{display:none}
+.heft .in{max-width:1300px;margin:0 auto;display:grid;gap:12px}
+.weg{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0}
+.weg span{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-weight:900}
+.weg b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--line);color:var(--ink)}
+.weg .now{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,163,61,.3)}.weg .now b{background:var(--gold)}
+.weg .ok b{background:var(--ok);color:#fff}
+.auftrag{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:1.1rem;line-height:1.5}
+.auftrag p{margin:0 0 6px}.auftrag p:last-child{margin:0}
+.seiten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.seite{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 4px 14px rgba(63,58,52,.08)}
+.seite figcaption{font-weight:900;padding:2px 4px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.seite img{display:block;width:100%;height:auto;border-radius:6px;cursor:zoom-in}
+.heftbar{position:fixed;left:0;right:0;bottom:0;z-index:5001;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 16px max(12px,env(safe-area-inset-bottom,0px));background:rgba(244,237,228,.96);border-top:1px solid var(--line)}
+.heftbar[hidden]{display:none}
+.lupe{position:fixed;inset:0;z-index:6000;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}
+.lupe[hidden]{display:none}
+.lupe img{display:block;width:200%;max-width:none;height:auto}
+.lupe .zu{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:12px;z-index:6001}
+.heftknopf{margin-top:6px}
 </style>
 </head>
 <body>
+<div class="heft" id="heft" role="dialog" aria-modal="true" aria-labelledby="heftT"><div class="in">
+  <header><div class="tag">GPG 5 · 2.5 Das Gradnetz der Erde</div><h1 id="heftT">📄 Schritt 1: Hefteintrag</h1></header>
+  <div class="weg" aria-label="Dein Lernweg">
+    <span class="now"><b>1</b>Hefteintrag abschreiben</span>
+    <span><b>2</b>Gradnetz-Explorer: Stationen 1–5</span>
+    <span><b>★</b>Schnelle: Stationen 6–8</span>
+  </div>
+  <div class="auftrag">
+    <p>✂️ Klebe dein Blatt ins Heft. Schreibe alles <b style="color:#2e6e3c">Grüne</b> ordentlich in deine Lücken und auf die freien Kästchen.</p>
+    <p>🔍 Tippe auf eine Seite, dann wird sie groß. 🙋 Fragen? Frag zuerst deinen Nachbarn, dann die Lehrkraft.</p>
+  </div>
+  <div class="seiten">
+    <figure class="seite"><figcaption>Seite 1 · Breitenkreise und Längenkreise <span class="small">🔍 groß</span></figcaption><img src="2-5-hefteintrag-seite1.jpg" alt="Hefteintrag Seite 1: Breitenkreise laufen waagrecht um die Erde, parallel zum Äquator, Äquator 0 Grad, bis 90 Grad Nord und Süd. Längenkreise laufen von Pol zu Pol, Nullmeridian 0 Grad durch Greenwich bei London, bis 180 Grad Ost und West." width="1240" height="1754"></figure>
+    <figure class="seite"><figcaption>Seite 2 · Koordinaten ablesen <span class="small">🔍 groß</span></figcaption><img src="2-5-hefteintrag-seite2.jpg" alt="Hefteintrag Seite 2: erst die Breite, dann die Länge. Bayernkarte mit Rinchnach bei ca. 49 Grad Nord und 13 Grad Ost. Merke: Breitenkreise und Längenkreise bilden das Gradnetz, mit Koordinaten findet man jeden Ort genau." width="1240" height="1754"></figure>
+  </div>
+</div></div>
+<div class="heftbar" id="heftbar"><button class="btn" id="heftOk">✓ Fertig abgeschrieben – weiter zum Gradnetz-Explorer</button></div>
+<div class="lupe" id="lupe" hidden><img id="lupeImg" alt=""><button class="btn zu" id="lupeZu">✕ Schließen</button></div>
 <div class="wrap">
   <header>
-    <div class="tag">GPG 5 · 2.5 Zusatz · Das Gradnetz der Erde</div>
+    <div class="tag">GPG 5 · 2.5 Das Gradnetz der Erde · Schritt 2</div>
     <h1>🌍 Gradnetz-Explorer</h1>
+    <button class="btn alt heftknopf" id="heftAuf">📄 Hefteintrag ansehen</button>
   </header>
 
   <div class="grid2">
@@ -979,7 +1021,7 @@ const STATIONS = [
     ] },
   { n: 5, title: "Koordinaten bestimmen", lvl: "Basis", base: "simple", grid: { lat: 10, lon: 10, sp: ["eq", "pm"] },
     intro: ["Jetzt kommt alles zusammen! Jeder Ort auf der Erde liegt auf einem <b>Breitenkreis</b> und auf einem <b>Längenkreis</b>.", "Wenn du beide kennst, hast du die <b>Koordinaten</b> des Ortes. So finden zum Beispiel Retter ein Boot im Meer."],
-    merke: "Koordinaten nennt man immer so: <b>erst die Breite, dann die Länge</b>. Beispiel: München liegt bei <b>48° N / 11° O</b>.",
+    merke: "Koordinaten nennt man immer so: <b>erst die Breite, dann die Länge</b>. Beispiel: Rinchnach liegt bei ca. <b>49° N / 13° O</b>.",
     steps: [
       { type: "coord", at: [50, 10], where: "in Deutschland" },
       { type: "coord", at: [30, 30], where: "in Ägypten" },
@@ -1268,6 +1310,20 @@ map.on("click", (e) => {
 
 let start = 0; while (start < STATIONS.length - 1 && save.done[start] != null) start++;
 openStation(start);
+})();
+</script>
+<script>
+/* Schritt 1: Hefteintrag zuerst zeigen. Gespeichert wird nur im Browser, ob er schon abgeschrieben wurde. */
+(() => {
+  const $ = (s) => document.querySelector(s), K = "gradnetz-hefteintrag-v1";
+  let fertig = false; try { fertig = localStorage.getItem(K) === "1"; } catch (e) {}
+  const zeig = (an) => { $("#heft").hidden = !an; $("#heftbar").hidden = !an; document.body.style.overflow = an ? "hidden" : ""; if (!an) window.dispatchEvent(new Event("resize")); };
+  zeig(!fertig);
+  $("#heftOk").onclick = () => { try { localStorage.setItem(K, "1"); } catch (e) {} zeig(false); window.scrollTo(0, 0); };
+  $("#heftAuf").onclick = () => { $("#heftOk").textContent = "✓ Zurück zum Gradnetz-Explorer"; zeig(true); $("#heft").scrollTop = 0; };
+  document.querySelectorAll(".seite img").forEach((im) => im.onclick = () => { $("#lupeImg").src = im.src; $("#lupeImg").alt = im.alt; $("#lupe").hidden = false; });
+  $("#lupeZu").onclick = () => { $("#lupe").hidden = true; };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#lupe").hidden = true; });
 })();
 </script>
 <script src="../../zurueck.js"></script>
