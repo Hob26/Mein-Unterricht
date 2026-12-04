@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gradnetz-Explorer</title>
 <style>/* required styles */
 
@@ -675,111 +675,95 @@ svg.leaflet-image-layer.leaflet-interactive path {
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:600;margin:0;
-  padding:0 max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:600;margin:0;padding:0 16px 24px}
 .wrap{max-width:1300px;margin:0 auto;display:grid;gap:12px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding-top:16px}
-h1{font-family:var(--display);font-size:clamp(1.4rem,3.4vw,2.3rem);letter-spacing:.04em;margin:0}
+header{padding-top:14px}
+h1{font-family:var(--display);font-size:clamp(1.4rem,3.4vw,2.2rem);letter-spacing:.04em;margin:0}
 .tag{color:var(--rust);font-weight:900;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
-.sub{color:var(--muted);margin:2px 0 0;font-size:.98rem}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{font:900 1rem var(--body);background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#2b2620}
+button{font-family:var(--body);cursor:pointer;color:var(--ink)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
-.grid2{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:16px;align-items:start}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:16px;align-items:start}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}}
 .stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px}
-#map{height:min(72vh,680px);min-height:380px;border-radius:12px;cursor:crosshair}
-#map.offline{background:#a9cde6}
-.readout{position:absolute;left:58px;top:18px;z-index:500;background:rgba(255,250,243,.95);border-radius:12px;padding:7px 12px;font-weight:900;font-variant-numeric:tabular-nums;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:1.05rem}
+#map{height:min(72vh,680px);min-height:380px;border-radius:12px;cursor:crosshair;background:#a9cde6}
+.readout{position:absolute;left:18px;top:18px;z-index:500;background:rgba(255,250,243,.95);border-radius:12px;padding:7px 12px;font-weight:900;font-variant-numeric:tabular-nums;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:1.05rem}
 .side{display:grid;gap:12px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.kicker{font-size:.8rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 6px}
-.box h2{font-family:var(--display);font-size:1.2rem;margin:0 0 8px}
+.kicker{font-size:.8rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 4px}
+.box h2{font-family:var(--display);font-size:1.3rem;margin:0 0 8px}
+.path{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.path button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:900;font-size:1rem;padding:0}
+.path button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.path button.now{border-color:var(--gold);background:#fdf0d9;color:var(--ink);box-shadow:0 0 0 3px rgba(232,163,61,.35)}
+.path button:disabled{opacity:.45;cursor:not-allowed}
+.path i{flex:0 0 5px;height:3px;background:var(--line);border-radius:2px}
+.lvl{display:inline-block;font-size:.75rem;font-weight:900;padding:2px 8px;border-radius:99px;background:#efe4d4;color:var(--muted);margin-left:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
+.intro p{margin:0 0 10px;font-size:1.08rem;line-height:1.5}
+.steps{display:flex;gap:5px;margin:2px 0 8px}
+.steps span{flex:1;height:7px;border-radius:99px;background:var(--line)}
+.steps span.d{background:var(--ok)}.steps span.n{background:var(--gold)}
+.q{font-size:1.18rem;font-weight:800;line-height:1.45;margin:6px 0 8px}
+.q b{color:var(--rust)}
+.btn{font:900 1.05rem var(--body);background:var(--gold);color:#2b2620;border:0;border-radius:12px;padding:11px 18px}
+.btn.alt{background:#fff;border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opts button{text-align:left;font:800 1.05rem var(--body);background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.opts button.right{border-color:var(--ok);background:#e6f3e7}
+.opts button.wrong{border-color:var(--bad);background:#f9e3e0}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:800;line-height:1.45}
+.fb.ok{background:#e6f3e7;color:#24572c}.fb.no{background:#fdf0d9;color:#7a4a10}
+.merke{border:2px dashed var(--gold);background:#fffdf7;border-radius:14px;padding:10px 14px;margin:10px 0;line-height:1.5}
+.merke b:first-child{color:var(--rust)}
+.inrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.inrow span{min-width:64px;font-weight:900}
+.inrow input{width:78px;font:800 1.1rem var(--body);padding:7px 8px;border:2px solid var(--line);border-radius:10px}
+.inrow select{font:800 1.05rem var(--body);padding:7px 8px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.big{font-size:2.6rem;text-align:center;margin:4px 0}
+.small{font-size:.85rem;color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.85rem;padding:4px}
 .layers label{display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer;font-size:1rem}
 .layers input{width:20px;height:20px;accent-color:var(--rust)}
 .sw{display:inline-block;width:26px;height:0;border-top:4px solid;border-radius:2px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
-.seg button{flex:1;font:800 .95rem var(--body);background:#fff;border:2px solid var(--line);border-radius:10px;padding:7px 8px;cursor:pointer;color:var(--ink)}
+.seg button{flex:1;font:800 .95rem var(--body);background:#fff;border:2px solid var(--line);border-radius:10px;padding:7px 8px}
 .seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.note{font-size:.9rem;color:var(--muted);margin:6px 0 0}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.levels button{font:900 1rem var(--body);border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 6px;cursor:pointer;color:var(--ink);line-height:1.25}
-.levels button small{display:block;font-weight:700;font-size:.8rem;color:var(--muted)}
-.levels button[aria-pressed="true"]{border-color:var(--gold);background:#fdf0d9}
-.task{font-size:1.2rem;font-weight:800;line-height:1.4;margin:8px 0}
-.task b{color:var(--rust);white-space:nowrap}
-.btn{font:900 1.05rem var(--body);background:var(--gold);color:#2b2620;border:0;border-radius:12px;padding:11px 18px;cursor:pointer}
-.btn.alt{background:#fff;border:2px solid var(--line)}
-.opts{display:grid;gap:8px;margin-top:8px}
-.opts button{text-align:left;font:800 1.05rem var(--body);background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--ink)}
-.opts button.right{border-color:var(--ok);background:#e6f3e7}
-.opts button.wrong{border-color:var(--bad);background:#f9e3e0}
-.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:800;line-height:1.4}
-.fb.ok{background:#e6f3e7;color:#24572c}
-.fb.no{background:#f9e3e0;color:#7d2418}
-.inrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
-.inrow span{min-width:70px;font-weight:900}
-.inrow input{width:80px;font:800 1.1rem var(--body);padding:7px 8px;border:2px solid var(--line);border-radius:10px}
-.inrow select{font:800 1.05rem var(--body);padding:7px 8px;border:2px solid var(--line);border-radius:10px;background:#fff}
-.prog{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--muted)}
-.bar{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
 .gl{font:800 12px var(--body);color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap;pointer-events:none}
-.gl.dark{color:#3f3a34;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.gl.dark{color:#3f3a34;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .gl.sp{font-size:13px}
+.gl.hl{font-size:15px;color:#fff;background:#d9822b;padding:2px 8px;border-radius:8px;text-shadow:none}
+.gl.huge{font:900 22px var(--body);color:#5b3b00;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff}
 .leaflet-container{font-family:var(--body)}
-.pop{font:700 14px/1.45 var(--body)}
-.pop b{font-size:16px}
+.pop{font:700 14px/1.45 var(--body)}.pop b{font-size:16px}
 .pin{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--rust);border:3px solid #fff;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.4)}
-.pin.goal{background:var(--blue)}
-.pin.ok{background:var(--ok)}
-.done{text-align:center}
-.done .big{font-size:2.6rem}
+.pin.goal{background:var(--blue)}.pin.ok{background:var(--ok)}
+.pin.pulse{animation:pu 1s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 10px rgba(47,111,174,.35)}}
+@media (prefers-reduced-motion:reduce){.pin.pulse{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <div class="tag">GPG 5 · 2.5 Zusatz · Das Gradnetz der Erde</div>
-      <h1>🌍 Gradnetz-Explorer</h1>
-      <p class="sub">Eine echte Weltkarte, so wie in ArcGIS: zoomen, Ebenen einblenden, Koordinaten finden.</p>
-    </div>
-    <div class="tabs" role="tablist">
-      <button role="tab" id="tabExplore" aria-selected="true">🔎 Erkunden</button>
-      <button role="tab" id="tabTasks" aria-selected="false">🎯 Aufgaben</button>
-    </div>
+    <div class="tag">GPG 5 · 2.5 Zusatz · Das Gradnetz der Erde</div>
+    <h1>🌍 Gradnetz-Explorer</h1>
   </header>
 
   <div class="grid2">
     <div class="stage">
-      <div id="map" role="application" aria-label="Weltkarte mit Gradnetz"></div>
-      <div class="readout" id="readout">Fahre mit der Maus über die Karte</div>
+      <div id="map" role="application" aria-label="Weltkarte"></div>
+      <div class="readout" id="readout" hidden>Fahre mit der Maus über die Karte</div>
     </div>
 
     <div class="side">
-      <!-- Erkunden -->
-      <section class="box" id="explorePanel">
-        <p class="kicker">Erkunden</p>
-        <h2>So geht's</h2>
-        <p style="margin:0">Klicke irgendwohin auf die Karte. Du siehst die <b>Koordinaten</b> und auf welcher <b>Halbkugel</b> der Ort liegt. Mit dem Mausrad oder zwei Fingern zoomst du.</p>
-        <div class="seg" id="placeBtns" style="margin-top:10px"></div>
+      <section class="box">
+        <p class="kicker">Dein Lernpfad</p>
+        <div class="path" id="path"></div>
       </section>
+      <section class="box" id="card"></section>
 
-      <section class="box" id="taskPanel" hidden>
-        <p class="kicker">Aufgaben</p>
-        <div class="levels" id="levels">
-          <button data-l="1" aria-pressed="true">★<small>Halbkugeln &amp; Linien</small></button>
-          <button data-l="2" aria-pressed="false">★★<small>Fliege hin!</small></button>
-          <button data-l="3" aria-pressed="false">★★★<small>Koordinaten ablesen</small></button>
-        </div>
-        <div class="prog" style="margin-top:12px"><span id="progTxt">1 / 8</span><div class="bar"><i id="progBar"></i></div><span id="scoreTxt">⭐ 0</span></div>
-        <div id="taskBody"></div>
-      </section>
-
-      <!-- Ebenen -->
-      <section class="box layers">
+      <section class="box layers" id="layersBox" hidden>
         <p class="kicker">Kartenebenen</p>
         <div class="seg" id="baseBtns">
           <button data-b="sat" aria-pressed="true">🛰️ Satellit</button>
@@ -791,13 +775,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         <label><input type="checkbox" id="lyPm" checked> <span class="sw" style="border-color:#2f8fe0"></span> Nullmeridian</label>
         <label><input type="checkbox" id="lyTr"> <span class="sw" style="border-color:#f0a030;border-top-style:dashed"></span> Wendekreise</label>
         <label><input type="checkbox" id="lyPc"> <span class="sw" style="border-color:#7fd0f0;border-top-style:dashed"></span> Polarkreise</label>
-        <p class="kicker" style="margin-top:10px">Genauigkeit</p>
-        <div class="seg" id="precBtns">
-          <button data-p="0" aria-pressed="true">Ganze Grad</button>
-          <button data-p="1" aria-pressed="false">Grad + Minuten</button>
-        </div>
-        <p class="note" id="offNote" hidden>Die Satellitenbilder konnten nicht geladen werden (keine Internetverbindung?). Es wird die einfache Karte gezeigt.</p>
+        <p class="small" id="offNote" hidden>Satellitenbilder konnten nicht geladen werden. Es wird die einfache Karte gezeigt.</p>
       </section>
+
+      <div style="text-align:right"><button class="linkbtn" id="unlockAll">Lehrkraft: alle Stationen öffnen</button></div>
     </div>
   </div>
 </div>
@@ -815,12 +796,13 @@ const WORLD = {"type":"FeatureCollection","features":[{"type":"Feature","propert
 (() => {
 "use strict";
 const $ = (s) => document.querySelector(s);
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* ---------- Karte ---------- */
-const map = L.map("map", {
-  minZoom: 1, maxZoom: 17, zoomControl: true, worldCopyJump: false,
-  maxBounds: [[-89, -220], [89, 220]], maxBoundsViscosity: 0.7
-}).setView([25, 10], 2);
+/* =============== Karte =============== */
+const map = L.map("map", { minZoom: 1, maxZoom: 17, zoomControl: false, maxBounds: [[-89, -220], [89, 220]], maxBoundsViscosity: 0.7 });
+L.control.zoom({ position: "topright" }).addTo(map);
+const WORLD_B = [[-58, -165], [75, 170]];
+map.fitBounds(WORLD_B);
 
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
 const tileOpt = { noWrap: true, maxZoom: 17, bounds: [[-85.05, -180], [85.05, 180]] };
@@ -832,19 +814,17 @@ const bases = {
   street: L.tileLayer(ESRI + "World_Street_Map/MapServer/tile/{z}/{y}/{x}", { ...tileOpt, attribution: "Karte: Esri, HERE, Garmin, OpenStreetMap" }),
   simple: L.geoJSON(WORLD, { style: { color: "#9c876a", weight: 0.7, fillColor: "#e3d3b0", fillOpacity: 1 }, interactive: false, attribution: "Natural Earth" })
 };
-let baseNow = null, darkLabels = false;
+let baseNow = null, darkLabels = true, tileOk = 0, tileErr = 0, fellBack = false;
 function setBase(b) {
+  if (fellBack && b !== "simple") b = "simple";
+  if (baseNow === b) return;
   if (baseNow) map.removeLayer(bases[baseNow]);
-  baseNow = b; bases[b].addTo(map); bases[b].bringToBack && bases[b].bringToBack();
-  $("#map").classList.toggle("offline", b === "simple");
+  baseNow = b; bases[b].addTo(map);
   darkLabels = b !== "sat";
   document.querySelectorAll("#baseBtns button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.b === b));
   drawGrid();
 }
 document.querySelectorAll("#baseBtns button").forEach((x) => x.onclick = () => setBase(x.dataset.b));
-
-/* Wenn keine Kacheln laden (offline / blockiert): automatisch einfache Karte */
-let tileOk = 0, tileErr = 0, fellBack = false;
 [bases.street, ...bases.sat.getLayers()].forEach((t) => {
   t.on("tileload", () => tileOk++);
   t.on("tileerror", () => {
@@ -853,277 +833,441 @@ let tileOk = 0, tileErr = 0, fellBack = false;
   });
 });
 
-/* ---------- Koordinaten-Formate ---------- */
-let prec = 0;
-function part(v, pos, neg) {
-  const a = Math.abs(v);
-  let d = Math.floor(a), m = Math.floor((a - d) * 60);
-  if (prec === 0) return d === 0 ? "0°" : d + "° " + (v > 0 ? pos : neg);
-  if (d === 0 && m === 0) return "0°";
-  return d + "° " + String(m).padStart(2, "0") + "′ " + (v > 0 ? pos : neg);
-}
-const fmtLat = (v) => part(v, "N", "S");
-const fmtLon = (v) => part(v, "O", "W");
+/* =============== Formate =============== */
 const wrapLon = (x) => ((x + 540) % 360) - 180;
-function halbkugel(lat, lon) {
-  const ns = Math.abs(lat) < 0.05 ? "genau auf dem Äquator" : (lat > 0 ? "Nordhalbkugel" : "Südhalbkugel");
-  const ow = Math.abs(lon) < 0.05 ? "genau auf dem Nullmeridian" : (lon > 0 ? "Osthalbkugel" : "Westhalbkugel");
-  return ns + " · " + ow;
-}
-document.querySelectorAll("#precBtns button").forEach((x) => x.onclick = () => {
-  prec = +x.dataset.p;
-  document.querySelectorAll("#precBtns button").forEach((y) => y.setAttribute("aria-pressed", y === x));
-});
+function part(v, pos, neg) { const d = Math.floor(Math.abs(v)); return d === 0 ? "0°" : d + "° " + (v > 0 ? pos : neg); }
+const fmtLat = (v) => part(v, "N", "S"), fmtLon = (v) => part(v, "O", "W");
+const gLat = (v) => v === 0 ? "0°" : Math.abs(v) + "° " + (v > 0 ? "N" : "S");
+const gLon = (v) => v === 0 ? "0°" : Math.abs(v) + "° " + (v > 0 ? "O" : "W");
+const halbkugel = (lat, lon) => (lat > 0 ? "Nordhalbkugel" : "Südhalbkugel") + " und " + (lon > 0 ? "Osthalbkugel" : "Westhalbkugel");
 
-/* ---------- Gradnetz ---------- */
-const gridLayer = L.layerGroup().addTo(map);
-const specialLayer = L.layerGroup().addTo(map);
-const labelLayer = L.layerGroup().addTo(map);
-const SPECIAL = [
-  { id: "lyEq", lat: 0, name: "Äquator 0°", color: "#e2402c", w: 3.5 },
-  { id: "lyTr", lat: 23.44, name: "nördlicher Wendekreis", color: "#f0a030", w: 2.5, dash: "10 8" },
-  { id: "lyTr", lat: -23.44, name: "südlicher Wendekreis", color: "#f0a030", w: 2.5, dash: "10 8" },
-  { id: "lyPc", lat: 66.56, name: "nördlicher Polarkreis", color: "#7fd0f0", w: 2.5, dash: "10 8" },
-  { id: "lyPc", lat: -66.56, name: "südlicher Polarkreis", color: "#7fd0f0", w: 2.5, dash: "10 8" }
-];
+/* =============== Gradnetz-Zeichnung =============== */
+const tintLayer = L.layerGroup().addTo(map), gridLayer = L.layerGroup().addTo(map),
+  specialLayer = L.layerGroup().addTo(map), labelLayer = L.layerGroup().addTo(map), pinLayer = L.layerGroup().addTo(map);
+const g = { lat: null, lon: null, sp: new Set(), hl: [], tint: [], hover: null, auto: false };
+const SPECIAL = {
+  eq: [{ t: "lat", v: 0, name: "Äquator", c: "#e2402c", w: 4 }],
+  pm: [{ t: "lon", v: 0, name: "Nullmeridian", c: "#2f8fe0", w: 4 }],
+  tr: [{ t: "lat", v: 23.44, name: "nördlicher Wendekreis", c: "#f0a030", w: 2.5, d: "10 8" }, { t: "lat", v: -23.44, name: "südlicher Wendekreis", c: "#f0a030", w: 2.5, d: "10 8" }],
+  pc: [{ t: "lat", v: 66.56, name: "nördlicher Polarkreis", c: "#7fd0f0", w: 2.5, d: "10 8" }, { t: "lat", v: -66.56, name: "südlicher Polarkreis", c: "#7fd0f0", w: 2.5, d: "10 8" }]
+};
+const TINT = { N: [[0, -180], [85, 180]], S: [[-85, -180], [0, 180]], O: [[-85, 0], [85, 180]], W: [[-85, -180], [85, 0]] };
+const TINTNAME = { N: "Nordhalbkugel", S: "Südhalbkugel", O: "Osthalbkugel", W: "Westhalbkugel" };
 const on = (id) => $("#" + id).checked;
+function setGrid(cfg) { g.lat = cfg.lat || null; g.lon = cfg.lon || null; g.sp = new Set(cfg.sp || []); g.hl = []; g.tint = []; g.hover = null; g.auto = !!cfg.auto; drawGrid(); }
+const stepFor = (z) => z <= 2 ? 30 : z <= 3 ? 10 : z <= 5 ? 5 : z <= 7 ? 1 : 0.5;
 function lbl(latlng, text, cls) {
-  L.marker(latlng, { interactive: false, keyboard: false,
-    icon: L.divIcon({ className: "", html: '<div class="gl ' + (darkLabels ? "dark " : "") + (cls || "") + '">' + text + "</div>", iconSize: null })
-  }).addTo(labelLayer);
+  L.marker(latlng, { interactive: false, keyboard: false, icon: L.divIcon({ className: "", html: '<div class="gl ' + (darkLabels ? "dark " : "") + (cls || "") + '">' + text + "</div>", iconSize: null }) }).addTo(labelLayer);
 }
-function stepFor(z) { return z <= 2 ? 30 : z <= 3 ? 10 : z <= 5 ? 5 : z <= 7 ? 1 : 0.5; }
-function drawGrid() {
-  gridLayer.clearLayers(); specialLayer.clearLayers(); labelLayer.clearLayers();
-  const z = map.getZoom(), st = stepFor(z), b = map.getBounds();
-  const S = Math.max(-85, b.getSouth()), N = Math.min(85, b.getNorth());
-  const W = Math.max(-180, b.getWest()), E = Math.min(180, b.getEast());
-  const lineCol = darkLabels ? "rgba(63,58,52,.45)" : "rgba(255,255,255,.6)";
+const lineCoords = (t, v) => t === "lat" ? [[v, -180], [v, 180]] : [[-85.05, v], [85.05, v]];
+function curSteps() {
+  if (!g.auto) return { la: g.lat, lo: g.lon, sp: g.sp };
+  const s = on("lyGrid") ? stepFor(map.getZoom()) : null, sp = new Set();
+  [["lyEq", "eq"], ["lyPm", "pm"], ["lyTr", "tr"], ["lyPc", "pc"]].forEach(([id, k]) => { if (on(id)) sp.add(k); });
+  return { la: s, lo: s, sp };
+}
+function visibleLines() {
+  const { la, lo } = curSteps(), b = map.getBounds(), out = [];
+  if (la) for (let v = Math.ceil(Math.max(-85, b.getSouth()) / la) * la; v <= Math.min(85, b.getNorth()); v += la) out.push({ t: "lat", v: Math.round(v * 10) / 10 });
+  if (lo) for (let v = Math.ceil(Math.max(-180, b.getWest()) / lo) * lo; v <= Math.min(180, b.getEast()); v += lo) out.push({ t: "lon", v: Math.round(v * 10) / 10 });
+  return out;
+}
+function placeLabel(t, v, text, cls, off) {
   const size = map.getSize();
-  if (on("lyGrid")) {
-    for (let lat = Math.ceil(S / st) * st; lat <= N; lat += st) {
-      if (Math.abs(lat) > 85) continue;
-      L.polyline([[lat, -180], [lat, 180]], { color: lineCol, weight: 1, interactive: false }).addTo(gridLayer);
-      const y = map.latLngToContainerPoint([lat, 0]).y;
-      if (y > 14 && y < size.y - 10) lbl(map.containerPointToLatLng([6, y - 8]), fmtGrid(lat, "N", "S"));
-    }
-    for (let lon = Math.ceil(W / st) * st; lon <= E; lon += st) {
-      L.polyline([[-85.05, lon], [85.05, lon]], { color: lineCol, weight: 1, interactive: false }).addTo(gridLayer);
-      const x = map.latLngToContainerPoint([0, lon]).x;
-      if (x > 30 && x < size.x - 30) lbl(map.containerPointToLatLng([x + 3, size.y - 40]), fmtGrid(lon, "O", "W"));
-    }
-  }
-  SPECIAL.forEach((s) => {
-    if (!on(s.id)) return;
-    L.polyline([[s.lat, -180], [s.lat, 180]], { color: s.color, weight: s.w, dashArray: s.dash, interactive: false }).addTo(specialLayer);
-    const y = map.latLngToContainerPoint([s.lat, 0]).y;
-    if (y > 14 && y < size.y - 10) lbl(map.containerPointToLatLng([size.x * 0.5, y - 20]), s.name, "sp");
-  });
-  if (on("lyPm")) {
-    L.polyline([[-85.05, 0], [85.05, 0]], { color: "#2f8fe0", weight: 3.5, interactive: false }).addTo(specialLayer);
-    const x = map.latLngToContainerPoint([0, 0]).x;
-    if (x > 0 && x < size.x - 60) lbl(map.containerPointToLatLng([x + 6, 70]), "Nullmeridian 0° (Greenwich)", "sp");
-  }
+  if (t === "lat") { const y = map.latLngToContainerPoint([v, 0]).y; if (y > 10 && y < size.y - 26) lbl(map.containerPointToLatLng([off || 6, y - 9]), text, cls); }
+  else { const x = map.latLngToContainerPoint([0, v]).x; if (x > 20 && x < size.x - 50) lbl(map.containerPointToLatLng([x + 4, size.y - (off || 40)]), text, cls); }
 }
-function fmtGrid(v, pos, neg) {
-  const r = Math.round(v * 10) / 10;
-  return r === 0 ? "0°" : Math.abs(r) + "° " + (r > 0 ? pos : neg);
+let rafId = 0;
+function drawGrid() { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(drawNow); }
+function drawNow() {
+  tintLayer.clearLayers(); gridLayer.clearLayers(); specialLayer.clearLayers(); labelLayer.clearLayers();
+  const { sp } = curSteps(), c = map.getCenter(), b = map.getBounds();
+  g.tint.forEach((k) => {
+    L.rectangle(TINT[k], { stroke: false, fillColor: "#f5c542", fillOpacity: 0.32, interactive: false }).addTo(tintLayer);
+    const pos = k === "N" ? [Math.min(45, b.getNorth() - 8), c.lng] : k === "S" ? [Math.max(-40, b.getSouth() + 8), c.lng] :
+      k === "O" ? [c.lat + 12, Math.min(100, b.getEast() - 30)] : [c.lat + 12, Math.max(-110, b.getWest() + 15)];
+    lbl(pos, TINTNAME[k], "huge");
+  });
+  const col = darkLabels ? "rgba(63,58,52,.5)" : "rgba(255,255,255,.65)";
+  const { la: sLa, lo: sLo } = curSteps();
+  const every = (t, s) => { if (!s) return 1; const d = t === "lat" ? Math.abs(px([s, 0]).y - px([0, 0]).y) : Math.abs(px([0, s]).x - px([0, 0]).x); return Math.max(1, Math.ceil((t === "lat" ? 14 : 50) / d)); };
+  const eLa = every("lat", sLa), eLo = every("lon", sLo);
+  visibleLines().forEach((l) => {
+    L.polyline(lineCoords(l.t, l.v), { color: col, weight: 1.2, interactive: false }).addTo(gridLayer);
+    const k = Math.round(l.v / (l.t === "lat" ? sLa : sLo)), e = l.t === "lat" ? eLa : eLo;
+    if (k % e === 0) placeLabel(l.t, l.v, l.t === "lat" ? gLat(l.v) : gLon(l.v));
+  });
+  sp.forEach((k) => SPECIAL[k].forEach((s) => {
+    L.polyline(lineCoords(s.t, s.v), { color: s.c, weight: s.w, dashArray: s.d, interactive: false }).addTo(specialLayer);
+    if (s.t === "lat") placeLabel("lat", s.v, s.name, "sp", map.getSize().x * 0.45);
+    else { const x = map.latLngToContainerPoint([0, s.v]).x; if (x > 0 && x < map.getSize().x - 80) lbl(map.containerPointToLatLng([x + 6, 64]), s.name + " (Greenwich)", "sp"); }
+  }));
+  g.hl.forEach((h) => {
+    L.polyline(lineCoords(h.t, h.v), { color: "#ff9d1c", weight: 7, opacity: 0.95, interactive: false }).addTo(specialLayer);
+    if (h.label) placeLabel(h.t, h.v, h.label, "hl", h.t === "lat" ? 50 : 70);
+  });
+  if (g.hover) L.polyline(lineCoords(g.hover.t, g.hover.v), { color: "#ffd23f", weight: 5, opacity: 0.9, interactive: false }).addTo(specialLayer);
 }
 map.on("move zoomend resize", drawGrid);
 ["lyGrid", "lyEq", "lyPm", "lyTr", "lyPc"].forEach((id) => $("#" + id).onchange = drawGrid);
 
-/* ---------- Anzeige unter der Maus ---------- */
-let hideReadout = false;
+const px = (a) => map.latLngToContainerPoint(a);
+const distTo = (ll, l) => l.t === "lat" ? Math.abs(px(ll).y - px([l.v, ll.lng]).y) : Math.abs(px(ll).x - px([ll.lat, l.v]).x);
+const nearLat = (ll, v) => distTo(ll, { t: "lat", v }) < 16;
+const nearLon = (ll, v) => distTo(ll, { t: "lon", v }) < 16;
+let cur = null;
 map.on("mousemove", (e) => {
-  if (hideReadout) return;
-  const lat = e.latlng.lat, lon = wrapLon(e.latlng.lng);
-  $("#readout").textContent = fmtLat(lat) + "  /  " + fmtLon(lon);
+  if (!$("#readout").hidden) $("#readout").textContent = fmtLat(e.latlng.lat) + "  /  " + fmtLon(wrapLon(e.latlng.lng));
+  if (!cur || !cur.hover) { if (g.hover) { g.hover = null; drawGrid(); } return; }
+  let best = null, bd = 14;
+  visibleLines().forEach((l) => { const d = distTo(e.latlng, l); if (d < bd) { bd = d; best = l; } });
+  if ((best && (!g.hover || g.hover.t !== best.t || g.hover.v !== best.v)) || (!best && g.hover)) { g.hover = best; drawGrid(); }
 });
 
-/* ---------- Pins ---------- */
-const pinLayer = L.layerGroup().addTo(map);
+function inPoly(pt, ring) { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+const inCountry = (names, lat, lon) => WORLD.features.some((f) => names.includes(f.properties.n) &&
+  (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates).some((p) => inPoly([lon, lat], p[0])));
+const EQ_LAENDER = ["Ecuador", "Colombia", "Brazil", "Gabon", "Congo", "Dem. Rep. Congo", "Uganda", "Kenya", "Somalia", "Indonesia"];
+const WK_LAENDER = ["Mexico", "Bahamas", "W. Sahara", "Mauritania", "Mali", "Algeria", "Niger", "Libya", "Egypt", "Saudi Arabia", "United Arab Emirates", "Oman", "India", "Bangladesh", "Myanmar", "China", "Taiwan"];
+
 function pin(latlng, cls) {
   return L.marker(latlng, { icon: L.divIcon({ className: "", html: '<div class="pin ' + (cls || "") + '"></div>', iconSize: [22, 22], iconAnchor: [11, 26], popupAnchor: [0, -26] }) }).addTo(pinLayer);
 }
 
-/* ---------- Modus ---------- */
-let mode = "explore";
-function setMode(m) {
-  mode = m;
-  $("#tabExplore").setAttribute("aria-selected", m === "explore");
-  $("#tabTasks").setAttribute("aria-selected", m === "tasks");
-  $("#explorePanel").hidden = m !== "explore";
-  $("#taskPanel").hidden = m !== "tasks";
+/* =============== Stationen =============== */
+const latOpts = (v) => [v, v === 0 ? 10 : -v, v + (v >= 0 ? 10 : -10)].map(gLat);
+const lonOpts = (v) => [v, v === 0 ? 30 : -v, v + (v >= 0 ? 10 : -10)].map(gLon);
+
+const STATIONS = [
+  { n: 1, title: "Der Äquator", lvl: "Basis", base: "simple", grid: { sp: ["eq"] },
+    intro: ["Die Erde ist eine Kugel. Damit man sich auf ihr zurechtfindet, haben Menschen <b>gedachte Linien</b> um sie gelegt. In echt sieht man sie nicht.", "Die wichtigste Linie ist der <b>Äquator</b>. Er läuft einmal genau in der Mitte um die ganze Erde herum."],
+    merke: "Der <b>Äquator</b> teilt die Erde in die <b>Nordhalbkugel</b> und die <b>Südhalbkugel</b>.",
+    steps: [
+      { type: "click", q: "Auf der Karte siehst du eine <b>rote Linie</b>. Das ist der Äquator. Klicke auf die rote Linie.", ok: (ll) => nearLat(ll, 0), hint: "Suche die dicke rote Linie quer über die Karte.", show: { hl: [{ t: "lat", v: 0 }] }, good: "Genau! Das ist der Äquator." },
+      { type: "click", q: "Alles <b>über</b> dem Äquator heißt <b>Nordhalbkugel</b>. Klicke irgendwo auf die Nordhalbkugel.", ok: (ll, la) => la > 0, hint: "Klicke irgendwo <b>über</b> der roten Linie.", show: { tint: ["N"] }, reveal: ["N"], good: "Richtig! Deutschland liegt auf der Nordhalbkugel." },
+      { type: "click", q: "Alles <b>unter</b> dem Äquator heißt <b>Südhalbkugel</b>. Klicke irgendwo auf die Südhalbkugel.", ok: (ll, la) => la < 0, hint: "Klicke irgendwo <b>unter</b> der roten Linie.", show: { tint: ["S"] }, reveal: ["S"], good: "Super! Australien liegt zum Beispiel auf der Südhalbkugel." },
+      { type: "choice", q: "Schau dir Afrika an. Auf welcher Halbkugel liegt Afrika?", opts: ["Nur auf der Nordhalbkugel", "Nur auf der Südhalbkugel", "Auf beiden – der Äquator läuft mitten durch Afrika"], a: 2, hint: "Schau, wo die rote Linie durch Afrika läuft.", good: "Genau! Ein Teil von Afrika liegt im Norden, ein Teil im Süden." }
+    ] },
+  { n: 2, title: "Der Nullmeridian", lvl: "Basis", base: "simple", grid: { sp: ["eq", "pm"] },
+    intro: ["Es gibt noch eine zweite wichtige Linie. Sie läuft vom <b>Nordpol</b> zum <b>Südpol</b>: der <b>Nullmeridian</b>.", "Er geht durch <b>Greenwich</b>, einen Stadtteil von London in England."],
+    merke: "Der <b>Nullmeridian</b> teilt die Erde in die <b>Westhalbkugel</b> und die <b>Osthalbkugel</b>.",
+    steps: [
+      { type: "click", q: "Der Nullmeridian ist die <b>blaue Linie</b> von oben nach unten. Klicke darauf.", ok: (ll) => nearLon(ll, 0), hint: "Suche die blaue Linie, die von oben nach unten läuft.", show: { hl: [{ t: "lon", v: 0 }] }, good: "Genau! Das ist der Nullmeridian." },
+      { type: "click", q: "Alles <b>rechts</b> vom Nullmeridian heißt <b>Osthalbkugel</b>. Klicke darauf.", ok: (ll, la, lo) => lo > 0, hint: "Klicke irgendwo <b>rechts</b> von der blauen Linie.", show: { tint: ["O"] }, reveal: ["O"], good: "Richtig! Asien liegt auf der Osthalbkugel." },
+      { type: "click", q: "Alles <b>links</b> vom Nullmeridian heißt <b>Westhalbkugel</b>. Klicke darauf.", ok: (ll, la, lo) => lo < 0, hint: "Klicke irgendwo <b>links</b> von der blauen Linie.", show: { tint: ["W"] }, reveal: ["W"], good: "Super! Amerika liegt auf der Westhalbkugel." },
+      { type: "choice", q: "Auf welcher Halbkugel liegt <b>Deutschland</b>: Ost oder West?", opts: ["Osthalbkugel", "Westhalbkugel"], a: 0, hint: "Deutschland liegt in Europa. Ist es links oder rechts von der blauen Linie?", good: "Richtig! Deutschland liegt knapp rechts vom Nullmeridian, also auf der Osthalbkugel." }
+    ] },
+  { n: 3, title: "Breitenkreise zählen", lvl: "Basis", base: "simple", grid: { lat: 10, sp: ["eq"] },
+    intro: ["Über und unter dem Äquator laufen weitere Linien, immer <b>parallel</b> zum Äquator. Das sind die <b>Breitenkreise</b>.", "Man zählt sie <b>vom Äquator aus</b>: nach oben mit <b>N</b> (Nord), nach unten mit <b>S</b> (Süd)."],
+    merke: "<b>Breitenkreise</b> zählt man vom Äquator (0°) aus nach Norden und nach Süden, jeweils bis <b>90°</b> an den Polen.",
+    steps: [
+      { type: "demo", q: "Schau zu, wie man zählt. Drücke auf <b>Zähl mit!</b>", seq: [0, 10, 20, 30, 40, 50, 60].map((v) => ({ t: "lat", v, label: v === 0 ? "0° Äquator" : v + "° N" })) },
+      { type: "click", hover: true, q: "Klicke auf den Breitenkreis <b>30° N</b>.", ok: (ll) => nearLat(ll, 30), hint: "Starte am roten Äquator und zähle die Linien nach <b>oben</b>: 10, 20, 30.", show: { hl: [{ t: "lat", v: 30, label: "30° N" }] }, good: "Richtig! Das ist 30° N." },
+      { type: "click", hover: true, q: "Klicke auf den Breitenkreis <b>50° N</b>. Tipp: Er läuft durch Deutschland!", ok: (ll) => nearLat(ll, 50), hint: "Zähle vom Äquator nach oben: 10, 20, 30, 40, 50.", show: { hl: [{ t: "lat", v: 50, label: "50° N" }] }, good: "Super! Bei 50° N liegt Deutschland." },
+      { type: "click", hover: true, q: "Jetzt nach unten: Klicke auf den Breitenkreis <b>20° S</b>.", ok: (ll) => nearLat(ll, -20), hint: "S heißt Süd. Zähle vom Äquator nach <b>unten</b>: 10, 20.", show: { hl: [{ t: "lat", v: -20, label: "20° S" }] }, good: "Richtig! 20° S liegt auf der Südhalbkugel." },
+      { type: "choice", q: "Welche Breite hat der <b>Nordpol</b>, also der nördlichste Punkt der Erde?", opts: ["0°", "90° N", "180° N"], a: 1, hint: "Der Äquator hat 0°. Bis zum Pol zählt man bis …", good: "Genau! Der Nordpol liegt bei 90° N, der Südpol bei 90° S." }
+    ] },
+  { n: 4, title: "Längenkreise zählen", lvl: "Basis", base: "simple", grid: { lon: 30, sp: ["pm"] },
+    intro: ["Neben dem Nullmeridian laufen weitere Linien von Pol zu Pol. Das sind die <b>Längenkreise</b> (auch Meridiane).", "Man zählt sie <b>vom Nullmeridian aus</b>: nach rechts mit <b>O</b> (Ost), nach links mit <b>W</b> (West). Hier sind sie in 30er-Schritten eingezeichnet."],
+    merke: "<b>Längenkreise</b> zählt man vom Nullmeridian (0°) aus nach Osten und nach Westen, jeweils bis <b>180°</b>.",
+    steps: [
+      { type: "demo", q: "Schau zu, wie man zählt. Drücke auf <b>Zähl mit!</b>", seq: [0, 30, 60, 90, 120, 150].map((v) => ({ t: "lon", v, label: v === 0 ? "0°" : v + "° O" })) },
+      { type: "click", hover: true, q: "Klicke auf den Längenkreis <b>30° O</b>.", ok: (ll) => nearLon(ll, 30), hint: "Starte an der blauen Linie und gehe <b>eine</b> Linie nach <b>rechts</b>.", show: { hl: [{ t: "lon", v: 30, label: "30° O" }] }, good: "Richtig! 30° O läuft zum Beispiel durch Ägypten." },
+      { type: "click", hover: true, q: "Klicke auf den Längenkreis <b>90° O</b>.", ok: (ll) => nearLon(ll, 90), hint: "Zähle nach rechts: 30, 60, 90.", show: { hl: [{ t: "lon", v: 90, label: "90° O" }] }, good: "Super! 90° O läuft durch Asien." },
+      { type: "click", hover: true, q: "Jetzt nach links: Klicke auf den Längenkreis <b>60° W</b>.", ok: (ll) => nearLon(ll, -60), hint: "W heißt West. Zähle von der blauen Linie nach <b>links</b>: 30, 60.", show: { hl: [{ t: "lon", v: -60, label: "60° W" }] }, good: "Richtig! 60° W läuft durch Südamerika." },
+      { type: "choice", q: "Bis zu welcher Zahl zählt man die Längenkreise nach Osten und nach Westen?", opts: ["Bis 90°", "Bis 180°", "Bis 360°"], a: 1, hint: "Schau an den rechten Kartenrand.", good: "Genau! 180° O und 180° W treffen sich auf der anderen Seite der Erde." }
+    ] },
+  { n: 5, title: "Koordinaten bestimmen", lvl: "Basis", base: "simple", grid: { lat: 10, lon: 10, sp: ["eq", "pm"] },
+    intro: ["Jetzt kommt alles zusammen! Jeder Ort auf der Erde liegt auf einem <b>Breitenkreis</b> und auf einem <b>Längenkreis</b>.", "Wenn du beide kennst, hast du die <b>Koordinaten</b> des Ortes. So finden zum Beispiel Retter ein Boot im Meer."],
+    merke: "Koordinaten nennt man immer so: <b>erst die Breite, dann die Länge</b>. Beispiel: München liegt bei <b>48° N / 11° O</b>.",
+    steps: [
+      { type: "coord", at: [50, 10], where: "in Deutschland" },
+      { type: "coord", at: [30, 30], where: "in Ägypten" },
+      { type: "coord", at: [40, -100], where: "in den USA" },
+      { type: "coord", at: [-30, -60], where: "in Argentinien" }
+    ] },
+  { n: 6, title: "Fliege hin!", lvl: "Plus ★★", base: "sat", grid: { sp: ["eq", "pm"] },
+    intro: ["Jetzt wird's echt: Du fliegst mit <b>Satellitenbildern</b> zu Orten auf der ganzen Welt.", "Vorher überlegst du: Auf welcher Halbkugel liegt das Ziel? Dann fliegst du hin und findest heraus, was dort ist."],
+    merke: "Mit Koordinaten findet man <b>jeden Ort</b> auf der Erde. Navis und Handys nutzen dafür <b>GPS-Satelliten</b>.",
+    steps: [
+      { type: "fly", c: [48, 11], at: [48.1386, 11.5736], z: 16, a: "München (Frauenkirche)", w: ["Paris (Eiffelturm)", "Rom (Kolosseum)"], fact: "Das ist unsere Landeshauptstadt München mit der Frauenkirche." },
+      { type: "fly", c: [48, 2], at: [48.8584, 2.2945], z: 16, a: "Paris (Eiffelturm)", w: ["London (Big Ben)", "Madrid (Königspalast)"], fact: "Der Eiffelturm in Paris ist 330 m hoch." },
+      { type: "fly", c: [40, -74], at: [40.6892, -74.0445], z: 16, a: "New York (Freiheitsstatue)", w: ["Rio de Janeiro (Christusstatue)", "Sydney (Opernhaus)"], fact: "Die Freiheitsstatue steht auf einer kleinen Insel vor New York." },
+      { type: "fly", c: [29, 31], at: [29.9792, 31.1342], z: 15, a: "Pyramiden von Gizeh (Ägypten)", w: ["Mount Everest", "Eiffelturm"], fact: "Die Pyramiden sind über 4500 Jahre alt." },
+      { type: "fly", c: [-33, 151], at: [-33.8568, 151.2153], z: 16, a: "Sydney (Opernhaus)", w: ["New York (Freiheitsstatue)", "München (Frauenkirche)"], fact: "Sydney liegt in Australien, auf der Süd- und Osthalbkugel." },
+      { type: "fly", c: [0, -78], at: [-0.0022, -78.4558], z: 17, a: "Das Äquator-Denkmal in Ecuador", w: ["Greenwich – der Nullmeridian", "Der Nordpol"], fact: "Das Denkmal heißt „Mitad del Mundo“, also „Mitte der Welt“. Hier verläuft der Äquator." }
+    ] },
+  { n: 7, title: "Profi: Ablesen", lvl: "Profi ★★★", base: "simple", grid: { lat: 5, lon: 5, sp: ["eq", "pm"] },
+    intro: ["Jetzt liest du die Koordinaten <b>selbst</b> ab und tippst sie ein. Die Linien sind hier in <b>5er-Schritten</b> eingezeichnet.", "Denk an die Reihenfolge: erst Breite (N/S), dann Länge (O/W)."],
+    merke: "Liegt ein Ort <b>zwischen</b> zwei Linien, schätzt man. Ungefähr reicht!",
+    steps: [["Berlin", [52.52, 13.40]], ["Kairo", [30.04, 31.24]], ["Buenos Aires", [-34.60, -58.38]], ["Tokio", [35.68, 139.69]], ["Kapstadt", [-33.92, 18.42]]].map(([n, at]) => ({ type: "read", n, at })) },
+  { n: 8, title: "Entdecker", lvl: "Profi ★★★", base: "sat", grid: { auto: true }, free: true,
+    intro: ["Du bist jetzt Gradnetz-Experte! Hier steuerst du die Karte selbst: Unten rechts schaltest du <b>Ebenen</b> ein und aus, oben links auf der Karte siehst du die <b>Koordinaten</b>.", "Löse die Entdecker-Aufträge. Danach darfst du frei weiterforschen."],
+    merke: "Jeder Ort der Erde hat seine eigenen Koordinaten. Du kannst sie jetzt finden und ablesen!",
+    steps: [
+      { type: "click", q: "Finde <b>Deutschland</b> und klicke darauf. Lies oben links die Koordinaten ab.", ok: (ll, la, lo) => inCountry(["Germany"], la, lo), hint: "Deutschland liegt in Europa, knapp rechts von der blauen Linie. Zoome näher heran (+).", show: { pin: [51, 10] }, good: (la, lo) => "Richtig! Dein Klick: <b>" + fmtLat(la) + " / " + fmtLon(lo) + "</b>." },
+      { type: "click", q: "Klicke auf ein <b>Land</b>, durch das der <b>Äquator</b> läuft.", ok: (ll, la, lo) => inCountry(EQ_LAENDER, la, lo), hint: "Folge der roten Linie. Klicke auf Land, nicht ins Meer.", show: { hl: [{ t: "lat", v: 0 }] }, good: "Genau! Der Äquator läuft durch Südamerika, Afrika und Asien (Indonesien)." },
+      { type: "click", q: "Schalte rechts die <b>Wendekreise</b> ein. Klicke dann auf ein Land, durch das der <b>nördliche Wendekreis</b> läuft.", ok: (ll, la, lo) => inCountry(WK_LAENDER, la, lo), hint: "Hake „Wendekreise“ an. Der nördliche liegt <b>über</b> dem Äquator.", show: { layer: "lyTr" }, good: "Super! Der nördliche Wendekreis läuft zum Beispiel durch Mexiko, die Sahara und Indien." },
+      { type: "click", q: "Finde den Punkt <b>0° / 0°</b>. Ist dort Land oder Meer?", ok: (ll, la, lo) => Math.abs(la) < 3 && Math.abs(lo) < 3, hint: "Dort, wo sich die rote und die blaue Linie kreuzen.", show: { pin: [0, 0] }, good: "Meer! Der Punkt 0° / 0° liegt im Atlantik, im Golf von Guinea vor Afrika." },
+      { type: "click", q: "Welche Großstadt liegt bei <b>35° N / 139° O</b>? Finde sie und klicke darauf.", ok: (ll, la, lo) => Math.abs(la - 35.7) < 2.5 && Math.abs(lo - 139.7) < 2.5, hint: "139° O ist weit im Osten, in Asien. Schau oben links auf die Koordinaten.", show: { pin: [35.68, 139.69] }, good: "Richtig, das ist <b>Tokio</b>, die Hauptstadt von Japan!" },
+      { type: "click", q: "Zoome bis zu <b>deinem Schulort</b> in Bayern und klicke auf deine Schule.", ok: (ll, la, lo) => la > 47 && la < 50.7 && lo > 8.9 && lo < 14 && map.getZoom() >= 10, hint: "Bayern liegt im Süden von Deutschland. Zoome ganz nah heran (+), bis du Straßen siehst.", good: (la, lo) => "Klasse! Deine Schule liegt bei <b>" + fmtLat(la) + " / " + fmtLon(lo) + "</b>. Schreib das in dein Heft!" }
+    ] }
+];
+
+/* =============== Fortschritt (nur im Browser) =============== */
+const KEY = "gradnetz-explorer-v2";
+let save = { done: {}, all: false };
+try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+const unlocked = (i) => i === 0 || save.all || save.done[i - 1] != null;
+
+let st = null, si = 0, stepIdx = -1, stars = 0, maxStars = 0, tries = 0, freeMode = false;
+const card = $("#card");
+
+function renderPath() {
+  const p = $("#path"); p.innerHTML = "";
+  STATIONS.forEach((s, i) => {
+    if (i) p.append(document.createElement("i"));
+    const b = document.createElement("button");
+    b.textContent = unlocked(i) ? (save.done[i] != null ? "✓" : s.n) : "🔒";
+    b.title = s.title; b.setAttribute("aria-label", "Station " + s.n + ": " + s.title);
+    b.disabled = !unlocked(i);
+    if (save.done[i] != null) b.classList.add("done");
+    if (i === si) b.classList.add("now");
+    b.onclick = () => openStation(i);
+    p.append(b);
+  });
+}
+$("#unlockAll").onclick = () => { save.all = true; store(); renderPath(); };
+
+const head = () => '<p class="kicker">Station ' + st.n + " von " + STATIONS.length + '<span class="lvl">' + st.lvl + "</span></p><h2>" + st.title + "</h2>";
+function openStation(i) {
+  si = i; st = STATIONS[i]; stepIdx = -1; stars = 0; cur = null; freeMode = false;
+  maxStars = st.steps.filter((s) => s.type !== "demo").length;
   pinLayer.clearLayers(); map.closePopup();
-  hideReadout = false; $("#readout").hidden = false;
-  if (m === "tasks") startLevel(level); else map.flyTo([25, 10], 2, { duration: 1 });
+  setBase(st.base); setGrid(st.grid);
+  map.flyToBounds(WORLD_B, { duration: 0.8 });
+  $("#layersBox").hidden = !st.free; $("#readout").hidden = !st.free;
+  renderPath();
+  card.innerHTML = head() + '<div class="intro">' + st.intro.map((t) => "<p>" + t + "</p>").join("") + '</div><button class="btn" id="go">Los geht\'s ▶</button>';
+  $("#go").onclick = nextStep;
 }
-$("#tabExplore").onclick = () => setMode("explore");
-$("#tabTasks").onclick = () => setMode("tasks");
-
-/* Erkunden: Klick zeigt Koordinaten */
-map.on("click", (e) => {
-  const lat = e.latlng.lat, lon = wrapLon(e.latlng.lng);
-  if (mode === "explore") {
-    pinLayer.clearLayers();
-    pin([lat, lon]).bindPopup('<div class="pop"><b>' + fmtLat(lat) + " / " + fmtLon(lon) + "</b><br>" + halbkugel(lat, lon) + "</div>").openPopup();
-  } else if (task && task.onClick) task.onClick(e.latlng, lat, lon);
-});
-
-/* Schnellflüge */
-const QUICK = [
-  ["🏫 München", [48.137, 11.575], 11], ["🌍 Ganze Welt", [25, 10], 2],
-  ["🟥 Äquator", [0, 20], 4], ["🟦 Greenwich", [51.4769, -0.0005], 15]
-];
-QUICK.forEach(([t, c, z]) => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => map.flyTo(c, z, { duration: 2 }); $("#placeBtns").append(b); });
-
-/* ---------- Aufgaben ---------- */
-const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-
-/* Punkt-in-Land (für Deutschland) */
-function inPoly(pt, ring) { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
-function inCountry(name, lat, lon) {
-  const f = WORLD.features.find((x) => x.properties.n === name); if (!f) return false;
-  const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
-  return polys.some((p) => inPoly([lon, lat], p[0]));
-}
-const nearLat = (latlng, L0) => Math.abs(map.latLngToContainerPoint(latlng).y - map.latLngToContainerPoint([L0, latlng.lng]).y) < 18;
-const nearLon = (latlng, L0) => Math.abs(map.latLngToContainerPoint(latlng).x - map.latLngToContainerPoint([latlng.lat, L0]).x) < 18;
-
-const LEVEL1 = [
-  { q: "Klicke irgendwo auf die <b>Nordhalbkugel</b>.", ok: (ll, la) => la > 0, tip: "Die Nordhalbkugel liegt <b>über</b> (nördlich) dem roten Äquator." },
-  { q: "Klicke irgendwo auf die <b>Südhalbkugel</b>.", ok: (ll, la) => la < 0, tip: "Die Südhalbkugel liegt <b>unter</b> (südlich) dem roten Äquator." },
-  { q: "Klicke irgendwo auf die <b>Westhalbkugel</b>.", ok: (ll, la, lo) => lo < 0, tip: "Die Westhalbkugel liegt <b>links</b> (westlich) vom blauen Nullmeridian." },
-  { q: "Klicke auf einen Ort, der auf der <b>Süd- UND Osthalbkugel</b> liegt.", ok: (ll, la, lo) => la < 0 && lo > 0, tip: "Unter dem Äquator UND rechts vom Nullmeridian, z. B. Australien." },
-  { q: "Klicke genau auf den <b>Äquator</b>.", ok: (ll) => nearLat(ll, 0), tip: "Der Äquator ist die rote Linie. Er hat 0° Breite.", need: ["lyEq"] },
-  { q: "Klicke genau auf den <b>Nullmeridian</b>.", ok: (ll) => nearLon(ll, 0), tip: "Der Nullmeridian ist die blaue Linie. Er läuft durch Greenwich in London.", need: ["lyPm"] },
-  { q: "Klicke auf den <b>nördlichen Wendekreis</b>.", ok: (ll) => nearLat(ll, 23.44), tip: "Die Wendekreise sind die orangen, gestrichelten Linien. Der nördliche liegt über dem Äquator.", need: ["lyTr"] },
-  { q: "Klicke auf <b>Deutschland</b>. Achte danach darauf: Auf welchen Halbkugeln liegt es?", ok: (ll, la, lo) => inCountry("Germany", la, lo), tip: "Deutschland liegt in Europa, etwas rechts vom blauen Nullmeridian.", after: "Deutschland liegt auf der <b>Nord-</b> und der <b>Osthalbkugel</b>." }
-];
-const LEVEL2 = [
-  { c: "48° N / 11° O", at: [48.1386, 11.5736], z: 16, a: "München (Frauenkirche)", w: ["Paris (Eiffelturm)", "Rom (Kolosseum)"], fact: "Das ist unsere Landeshauptstadt München mit der Frauenkirche." },
-  { c: "48° N / 2° O", at: [48.8584, 2.2945], z: 16, a: "Paris (Eiffelturm)", w: ["London (Big Ben)", "Madrid (Königspalast)"], fact: "Der Eiffelturm in Paris ist 330 m hoch." },
-  { c: "40° N / 74° W", at: [40.6892, -74.0445], z: 16, a: "New York (Freiheitsstatue)", w: ["Rio de Janeiro (Christusstatue)", "Sydney (Opernhaus)"], fact: "Die Freiheitsstatue steht auf einer kleinen Insel vor New York. Westhalbkugel!" },
-  { c: "29° N / 31° O", at: [29.9792, 31.1342], z: 15, a: "Pyramiden von Gizeh (Ägypten)", w: ["Mount Everest", "Eiffelturm"], fact: "Die Pyramiden sind über 4500 Jahre alt." },
-  { c: "33° S / 151° O", at: [-33.8568, 151.2153], z: 16, a: "Sydney (Opernhaus)", w: ["New York (Freiheitsstatue)", "Kapstadt (Tafelberg)"], fact: "Sydney liegt auf der Süd- und Osthalbkugel." },
-  { c: "22° S / 43° W", at: [-22.9519, -43.2105], z: 16, a: "Rio de Janeiro (Christusstatue)", w: ["Kairo (Pyramiden)", "München (Frauenkirche)"], fact: "Die Christusstatue steht auf einem Berg über Rio, in Brasilien." },
-  { c: "27° N / 86° O", at: [27.9881, 86.925], z: 13, a: "Mount Everest", w: ["Zugspitze", "Kilimandscharo"], fact: "Mit 8849 m der höchste Berg der Erde." },
-  { c: "0° / 78° W", at: [-0.0022, -78.4558], z: 17, a: "Mitad del Mundo – das Äquator-Denkmal in Ecuador", w: ["Greenwich – der Nullmeridian", "Nordpol"], fact: "„Mitad del Mundo“ heißt „Mitte der Welt“: Hier verläuft der Äquator (0° Breite)." },
-  { c: "51° N / 0°", at: [51.4769, -0.0005], z: 17, a: "Greenwich in London – die Sternwarte am Nullmeridian", w: ["Äquator in Ecuador", "Südpol"], fact: "Hier beginnt die Zählung der Längengrade: 0° Länge." }
-];
-const LEVEL3 = [
-  { n: "Berlin", at: [52.52, 13.40] }, { n: "Kairo", at: [30.04, 31.24] }, { n: "Buenos Aires", at: [-34.60, -58.38] },
-  { n: "Tokio", at: [35.68, 139.69] }, { n: "Kapstadt", at: [-33.92, 18.42] }, { n: "Mexiko-Stadt", at: [19.43, -99.13] },
-  { n: "Moskau", at: [55.75, 37.62] }, { n: "Nairobi", at: [-1.29, 36.82] }, { n: "Anchorage", at: [61.22, -149.90] }
-];
-
-let level = 1, list = [], idx = 0, score = 0, task = null, tries = 0;
-document.querySelectorAll("#levels button").forEach((b) => b.onclick = () => {
-  level = +b.dataset.l;
-  document.querySelectorAll("#levels button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-  startLevel(level);
-});
-function startLevel(l) {
-  idx = 0; score = 0;
-  list = l === 1 ? LEVEL1.slice() : l === 2 ? shuffle(LEVEL2).slice(0, 8) : shuffle(LEVEL3).slice(0, 8);
-  showTask();
-}
-function progress() {
-  $("#progTxt").textContent = Math.min(idx + 1, list.length) + " / " + list.length;
-  $("#progBar").style.width = (idx / list.length * 100) + "%";
-  $("#scoreTxt").textContent = "⭐ " + score;
+const stepBar = () => '<div class="steps">' + st.steps.map((s, i) => '<span class="' + (i < stepIdx ? "d" : i === stepIdx ? "n" : "") + '"></span>').join("") + "</div>";
+function nextStep() {
+  stepIdx++; tries = 0; cur = null; pinLayer.clearLayers(); map.closePopup();
+  if (stepIdx >= st.steps.length) return finish();
+  const s = st.steps[stepIdx];
+  if (!st.free) { g.hl = []; g.tint = []; }
+  g.hover = null; drawGrid();
+  card.innerHTML = head() + stepBar() + '<p class="q" id="q"></p><div id="area"></div><div id="fb" hidden></div><div class="row" id="nav"></div>';
+  TYPES[s.type](s);
 }
 function fb(html, ok) { const d = $("#fb"); d.className = "fb " + (ok ? "ok" : "no"); d.innerHTML = html; d.hidden = false; }
-function nextBtn() {
-  const b = document.createElement("button"); b.className = "btn"; b.style.marginTop = "10px";
-  b.textContent = idx + 1 < list.length ? "Weiter ➜" : "Fertig 🎉"; b.onclick = () => { idx++; showTask(); };
-  $("#taskBody").append(b); b.focus();
+function weiter() {
+  const nav = $("#nav"); nav.innerHTML = "";
+  const b = document.createElement("button"); b.className = "btn";
+  b.textContent = stepIdx + 1 < st.steps.length ? "Weiter ➜" : "Station abschließen ✓";
+  b.onclick = nextStep; nav.append(b);
 }
-function showTask() {
-  pinLayer.clearLayers(); map.closePopup(); tries = 0; task = null;
-  hideReadout = level === 3; $("#readout").hidden = level === 3;
-  progress();
-  const body = $("#taskBody");
-  if (idx >= list.length) {
-    const max = list.length;
-    body.innerHTML = '<div class="done"><div class="big">' + (score >= max * 0.8 ? "🏆" : score >= max * 0.5 ? "👍" : "💪") + '</div><p class="task">' + score + " von " + max + " Sternen!</p>" +
-      '<button class="btn" id="again">Nochmal</button> ' + (level < 3 ? '<button class="btn alt" id="up">Nächste Stufe ➜</button>' : "") + "</div>";
-    $("#progBar").style.width = "100%";
-    $("#again").onclick = () => startLevel(level);
-    if ($("#up")) $("#up").onclick = () => document.querySelector('#levels button[data-l="' + (level + 1) + '"]').click();
-    return;
-  }
-  const t = list[idx];
-  if (level === 1) {
-    (t.need || []).forEach((id) => { if (!on(id)) { $("#" + id).checked = true; } });
-    drawGrid();
-    if (map.getZoom() > 3) map.flyTo([25, 10], 2, { duration: 1 });
-    body.innerHTML = '<p class="task">' + t.q + '</p><div id="fb" hidden></div>';
-    task = { onClick: (ll, la, lo) => {
-      if (task.done) return;
-      if (t.ok(ll, la, lo)) {
-        task.done = true; if (tries === 0) score++;
-        pin([la, lo], "ok");
-        fb("✅ Richtig! Du hast " + fmtLat(la) + " / " + fmtLon(lo) + " angeklickt." + (t.after ? "<br>" + t.after : ""), true); nextBtn(); progress();
-      } else {
-        tries++; pinLayer.clearLayers(); pin([la, lo]);
-        fb("❌ Das war " + halbkugel(la, lo) + ".<br>💡 " + t.tip, false);
-      }
-    } };
-  } else if (level === 2) {
-    map.flyTo([25, 10], 2, { duration: 0.8 });
-    body.innerHTML = '<p class="task">Fliege zu <b>' + t.c + '</b>. Was siehst du dort?</p><button class="btn" id="fly">✈️ Losfliegen</button><div class="opts" id="opts" hidden></div><div id="fb" hidden></div>';
-    $("#fly").onclick = () => {
-      $("#fly").disabled = true;
-      if (baseNow === "street" || baseNow === "simple") { if (!fellBack) setBase("sat"); }
-      map.flyTo(t.at, fellBack ? 6 : t.z, { duration: 4 });
-      map.once("moveend", () => {
-        pin(t.at, "goal");
-        const o = $("#opts"); o.hidden = false;
-        shuffle([t.a, ...t.w]).forEach((txt) => {
-          const b = document.createElement("button"); b.textContent = txt;
-          b.onclick = () => {
-            if (o.dataset.done) return;
-            if (txt === t.a) {
-              o.dataset.done = 1; b.classList.add("right"); if (tries === 0) score++;
-              fb("✅ Richtig! " + t.fact, true); nextBtn(); progress();
-            } else { tries++; b.classList.add("wrong"); fb("❌ Schau dir das Satellitenbild genau an. Zoome ruhig etwas heraus!", false); }
-          };
-          o.append(b);
-        });
-      });
-    };
-  } else {
-    map.flyTo(t.at, 4, { duration: 2.5 });
-    pin(t.at, "goal");
-    body.innerHTML = '<p class="task">Die blaue Nadel zeigt <b>' + t.n + '</b>. Lies die Koordinaten am Gradnetz ab!</p>' +
-      '<div class="inrow"><span>Breite</span><input id="iLat" type="number" min="0" max="90" inputmode="numeric" aria-label="Breite in Grad">°<select id="sLat"><option value="">–</option><option>N</option><option>S</option></select></div>' +
-      '<div class="inrow"><span>Länge</span><input id="iLon" type="number" min="0" max="180" inputmode="numeric" aria-label="Länge in Grad">°<select id="sLon"><option value="">–</option><option>O</option><option>W</option></select></div>' +
-      '<button class="btn" id="chk">Prüfen</button><p class="note">Tipp: Zähle die Linien. Hier sind es Schritte von 5°. Ungefähr (±3°) reicht.</p><div id="fb" hidden></div>';
-    $("#chk").onclick = () => {
-      if ($("#chk").dataset.done) return;
-      const la = parseFloat($("#iLat").value), lo = parseFloat($("#iLon").value), sa = $("#sLat").value, so = $("#sLon").value;
-      if (isNaN(la) || isNaN(lo) || !sa || !so) { fb("Bitte beide Zahlen und N/S bzw. O/W eintragen.", false); return; }
-      const realLa = t.at[0], realLo = t.at[1];
-      const okLa = Math.abs(la - Math.abs(realLa)) <= 3 && sa === (realLa >= 0 ? "N" : "S");
-      const okLo = Math.abs(lo - Math.abs(realLo)) <= 3 && so === (realLo >= 0 ? "O" : "W");
-      const sol = Math.floor(Math.abs(realLa)) + "° " + (realLa >= 0 ? "N" : "S") + " / " + Math.floor(Math.abs(realLo)) + "° " + (realLo >= 0 ? "O" : "W");
-      if (okLa && okLo) {
-        $("#chk").dataset.done = 1; if (tries === 0) score++;
-        fb("✅ Super! " + t.n + " liegt bei ca. <b>" + sol + "</b>.", true); nextBtn(); progress();
-      } else {
-        tries++;
-        let h = [];
-        if (!okLa) h.push(sa && sa !== (realLa >= 0 ? "N" : "S") ? "Breite: Liegt der Ort über oder unter dem Äquator?" : "Breite: Zähle die waagrechten Linien vom Äquator aus.");
-        if (!okLo) h.push(so && so !== (realLo >= 0 ? "O" : "W") ? "Länge: Liegt der Ort rechts oder links vom Nullmeridian?" : "Länge: Zähle die senkrechten Linien vom Nullmeridian aus.");
-        fb("❌ Noch nicht ganz.<br>💡 " + h.join("<br>💡 ") + (tries >= 2 ? "<br>Lösung: <b>" + sol + "</b>" : ""), false);
-        if (tries >= 2) { $("#chk").dataset.done = 1; nextBtn(); }
-      }
-    };
-  }
+function showTarget(sh) {
+  if (!sh) return;
+  if (sh.hl) g.hl = g.hl.concat(sh.hl);
+  if (sh.tint) g.tint = sh.tint.slice();
+  if (sh.pin) pin(sh.pin, "goal pulse");
+  if (sh.layer) $("#" + sh.layer).checked = true;
+  drawGrid();
+}
+function resetBtn() {
+  const b = document.createElement("button"); b.className = "btn alt"; b.textContent = "🌍 Karte zurücksetzen";
+  b.onclick = () => map.flyToBounds(WORLD_B, { duration: 1 });
+  return b;
 }
 
-setBase("sat");
+/* Auswahl mit gestuften Hilfen: 1. Fehler → Tipp, 2. Fehler → Lösung zeigen */
+function choice(box, opts, a, hint, onRight) {
+  let wrong = 0, done = false;
+  box.innerHTML = '<div class="opts"></div>';
+  opts.forEach((t, i) => {
+    const b = document.createElement("button"); b.textContent = t;
+    b.onclick = () => {
+      if (done) return;
+      if (i === a) { done = true; b.classList.add("right"); onRight(wrong === 0, false); }
+      else {
+        wrong++; b.classList.add("wrong"); b.disabled = true;
+        if (wrong >= 2 || opts.length === 2) { done = true; box.querySelectorAll("button")[a].classList.add("right"); onRight(false, true); }
+        else fb("💡 " + hint, false);
+      }
+    };
+    box.firstChild.append(b);
+  });
+}
+
+const TYPES = {
+  click(s) {
+    $("#q").innerHTML = s.q;
+    if (!st.free) $("#nav").append(resetBtn());
+    cur = { hover: !!s.hover, onClick: (ll, la, lo) => {
+      if (cur.done) return;
+      pinLayer.clearLayers();
+      if (s.ok(ll, la, lo)) {
+        cur.done = true; cur.hover = false; g.hover = null;
+        pin([la, lo], "ok");
+        if (s.reveal) g.tint = s.reveal;
+        if (s.show && s.show.hl && !st.free) g.hl = s.show.hl;
+        drawGrid();
+        if (tries === 0) stars++;
+        fb("✅ " + (typeof s.good === "function" ? s.good(la, lo) : s.good), true); weiter();
+      } else {
+        tries++; pin([la, lo]);
+        if (tries >= 2) { showTarget(s.show); fb("💡 " + s.hint + "<br>👀 Schau: Jetzt ist es auf der Karte markiert. Klicke darauf!", false); }
+        else fb("❌ Noch nicht. 💡 " + s.hint, false);
+      }
+    } };
+  },
+  choice(s) {
+    $("#q").innerHTML = s.q;
+    choice($("#area"), s.opts, s.a, s.hint, (first, shown) => {
+      if (first) stars++;
+      fb((shown ? "👀 Die richtige Antwort ist grün markiert. " : "✅ ") + s.good, !shown); weiter();
+    });
+  },
+  demo(s) {
+    $("#q").innerHTML = s.q;
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "▶ Zähl mit!";
+    $("#area").append(b);
+    b.onclick = () => {
+      b.disabled = true; g.hl = []; drawGrid();
+      s.seq.forEach((h, i) => setTimeout(() => {
+        g.hl = g.hl.map((x) => ({ t: x.t, v: x.v })).concat([h]); drawGrid();
+        if (i === s.seq.length - 1) setTimeout(() => {
+          g.hl = []; drawGrid();
+          fb("👍 Hast du mitgezählt? Von Linie zu Linie sind es immer " + Math.abs(s.seq[1].v - s.seq[0].v) + "°.", true);
+          b.textContent = "↺ Nochmal zeigen"; b.disabled = false; weiter();
+        }, 1200);
+      }, i * 900));
+    };
+  },
+  coord(s) {
+    const [la, lo] = s.at; let first = true;
+    map.flyTo(s.at, 3, { duration: 1.5 });
+    pin(s.at, "goal pulse");
+    const q = $("#q"), area = $("#area");
+    q.innerHTML = "Die blaue Nadel liegt " + s.where + ".<br><b>Schritt 1:</b> Auf welchem <b>Breitenkreis</b> liegt sie?";
+    const o1 = shuffle([0, 1, 2]), l1 = latOpts(la);
+    choice(area, o1.map((k) => l1[k]), o1.indexOf(0), "Gehe mit dem Finger von der Nadel <b>waagrecht</b> zum <b>linken Rand</b>. Welche Zahl steht dort?", (ok) => {
+      first = first && ok;
+      g.hl = [{ t: "lat", v: la, label: gLat(la) }]; drawGrid();
+      fb("✅ Breite: <b>" + gLat(la) + "</b>", true);
+      setTimeout(() => {
+        q.innerHTML = "<b>Schritt 2:</b> Auf welchem <b>Längenkreis</b> liegt die Nadel?";
+        const o2 = shuffle([0, 1, 2]), l2 = lonOpts(lo);
+        choice(area, o2.map((k) => l2[k]), o2.indexOf(0), "Gehe mit dem Finger von der Nadel <b>senkrecht</b> zum <b>unteren Rand</b>. Welche Zahl steht dort?", (ok2) => {
+          first = first && ok2;
+          g.hl.push({ t: "lon", v: lo, label: gLon(lo) }); drawGrid();
+          if (first) stars++;
+          fb("🎯 Die Koordinaten lauten: <b>" + gLat(la) + " / " + gLon(lo) + "</b><br>Erst Breite, dann Länge!", true);
+          weiter();
+        });
+      }, 800);
+    });
+  },
+  fly(s) {
+    const [cla, clo] = s.c, txt = gLat(cla) + " / " + gLon(clo);
+    const q = $("#q"), area = $("#area"); let first = true;
+    const ask3 = () => {
+      q.innerHTML = "Ziel: <b>" + txt + "</b><br>Du bist da! Was siehst du?";
+      const o = shuffle([s.a, ...s.w]);
+      choice(area, o, o.indexOf(s.a), "Schau dir das Bild genau an. Zoome ruhig etwas heraus (−).", (ok, shown) => {
+        if (first && ok) stars++;
+        fb((shown ? "👀 Richtig ist: <b>" + s.a + "</b>. " : "✅ ") + s.fact, !shown); weiter();
+      });
+    };
+    const flyNow = () => {
+      q.innerHTML = "Ziel: <b>" + txt + "</b><br>Gut überlegt! Jetzt geht's los.";
+      area.innerHTML = "";
+      const b = document.createElement("button"); b.className = "btn"; b.textContent = "✈️ Losfliegen"; area.append(b);
+      b.onclick = () => {
+        b.disabled = true; $("#fb").hidden = true;
+        map.flyTo(s.at, fellBack ? 6 : s.z, { duration: 4 });
+        map.once("moveend", () => { pin(s.at, "goal"); ask3(); });
+      };
+    };
+    const askOW = () => {
+      if (clo === 0) return flyNow();
+      q.innerHTML = "Ziel: <b>" + txt + "</b><br><b>Überlege 2:</b> Liegt das Ziel auf der Ost- oder auf der Westhalbkugel?";
+      choice(area, ["Osthalbkugel (O)", "Westhalbkugel (W)"], clo > 0 ? 0 : 1, "", (ok, shown) => {
+        first = first && ok;
+        fb(shown ? "👀 Schau auf den Buchstaben hinter der zweiten Zahl: <b>" + (clo > 0 ? "O = Ost" : "W = West") + "</b>." : "✅ Richtig!", !shown);
+        setTimeout(flyNow, shown ? 2200 : 700);
+      });
+    };
+    map.flyToBounds(WORLD_B, { duration: 0.8 });
+    if (cla === 0) { q.innerHTML = ""; fb("Die Breite ist <b>0°</b>: Das Ziel liegt genau auf dem Äquator!", true); setTimeout(askOW, 1500); return; }
+    q.innerHTML = "Ziel: <b>" + txt + "</b><br><b>Überlege 1:</b> Liegt das Ziel auf der Nord- oder auf der Südhalbkugel?";
+    choice(area, ["Nordhalbkugel (N)", "Südhalbkugel (S)"], cla > 0 ? 0 : 1, "", (ok, shown) => {
+      first = first && ok;
+      fb(shown ? "👀 Schau auf den Buchstaben hinter der ersten Zahl: <b>" + (cla > 0 ? "N = Nord" : "S = Süd") + "</b>." : "✅ Richtig!", !shown);
+      setTimeout(askOW, shown ? 2200 : 700);
+    });
+  },
+  read(s) {
+    const [la, lo] = s.at;
+    map.flyTo(s.at, 4, { duration: 1.8 });
+    pin(s.at, "goal pulse");
+    $("#q").innerHTML = "Die blaue Nadel zeigt <b>" + s.n + "</b>. Lies die Koordinaten am Gradnetz ab!";
+    $("#area").innerHTML =
+      '<div class="inrow"><span>Breite</span><input id="iLat" type="number" min="0" max="90" inputmode="numeric" aria-label="Breite in Grad">°<select id="sLat" aria-label="Nord oder Süd"><option value="">–</option><option>N</option><option>S</option></select></div>' +
+      '<div class="inrow"><span>Länge</span><input id="iLon" type="number" min="0" max="180" inputmode="numeric" aria-label="Länge in Grad">°<select id="sLon" aria-label="Ost oder West"><option value="">–</option><option>O</option><option>W</option></select></div>' +
+      '<button class="btn" id="chk">Prüfen</button>';
+    const sol = fmtLat(la) + " / " + fmtLon(lo);
+    $("#chk").onclick = () => {
+      const a = parseFloat($("#iLat").value), o = parseFloat($("#iLon").value), sa = $("#sLat").value, so = $("#sLon").value;
+      if (isNaN(a) || isNaN(o) || !sa || !so) { fb("Bitte beide Zahlen eintragen und N/S und O/W auswählen.", false); return; }
+      const okA = Math.abs(a - Math.abs(la)) <= 3 && sa === (la >= 0 ? "N" : "S");
+      const okO = Math.abs(o - Math.abs(lo)) <= 3 && so === (lo >= 0 ? "O" : "W");
+      if (okA && okO) { $("#chk").disabled = true; if (tries === 0) stars++; fb("✅ Super! " + s.n + " liegt bei ca. <b>" + sol + "</b>.", true); weiter(); return; }
+      tries++;
+      const h = [];
+      if (!okA) h.push(sa && sa !== (la >= 0 ? "N" : "S") ? "Breite: Liegt die Nadel über oder unter dem Äquator?" : "Breite: Zähle die waagrechten Linien vom Äquator aus.");
+      if (!okO) h.push(so && so !== (lo >= 0 ? "O" : "W") ? "Länge: Liegt die Nadel rechts oder links vom Nullmeridian?" : "Länge: Zähle die senkrechten Linien vom Nullmeridian aus.");
+      if (tries === 1) {
+        const nla = Math.round(la / 5) * 5, nlo = Math.round(lo / 5) * 5;
+        g.hl = [];
+        if (!okA) g.hl.push({ t: "lat", v: nla, label: gLat(nla) });
+        if (!okO) g.hl.push({ t: "lon", v: nlo, label: gLon(nlo) });
+        drawGrid();
+        fb("❌ Noch nicht ganz.<br>💡 " + h.join("<br>💡 ") + "<br>👀 Die Linie in der Nähe ist jetzt orange markiert.", false);
+      } else { $("#chk").disabled = true; fb("Lösung: <b>" + sol + "</b>. Schau dir an, wo die Linien verlaufen.", false); weiter(); }
+    };
+  }
+};
+
+function finish() {
+  cur = null;
+  save.done[si] = Math.max(save.done[si] || 0, stars); store();
+  renderPath();
+  const last = si === STATIONS.length - 1;
+  const emo = stars >= maxStars * 0.8 ? "🏆" : stars >= maxStars * 0.5 ? "👍" : "💪";
+  card.innerHTML = head() + '<div class="big">' + emo + '</div><p class="q" style="text-align:center">' + "⭐".repeat(stars) + "☆".repeat(Math.max(0, maxStars - stars)) + "<br>" + stars + " von " + maxStars + " Sternen</p>" +
+    '<div class="merke"><b>Merke:</b> ' + st.merke + "</div>" +
+    (last ? '<p class="q">🎉 Du hast den ganzen Lernpfad geschafft! Klicke jetzt frei auf die Karte und entdecke die Welt.</p>' : "") +
+    '<div class="row">' + (last ? "" : '<button class="btn" id="nx">Nächste Station ➜</button>') + '<button class="btn alt" id="rp">↺ Station wiederholen</button></div>';
+  if (!last) $("#nx").onclick = () => openStation(si + 1);
+  $("#rp").onclick = () => openStation(si);
+  if (last) freeMode = true;
+}
+
+map.on("click", (e) => {
+  const lat = e.latlng.lat, lon = wrapLon(e.latlng.lng);
+  if (cur && cur.onClick) return cur.onClick(e.latlng, lat, lon);
+  if (st && st.free && freeMode) {
+    pinLayer.clearLayers();
+    pin([lat, lon]).bindPopup('<div class="pop"><b>' + fmtLat(lat) + " / " + fmtLon(lon) + "</b><br>" + halbkugel(lat, lon) + "</div>").openPopup();
+  }
+});
+
+let start = 0; while (start < STATIONS.length - 1 && save.done[start] != null) start++;
+openStation(start);
 })();
 </script>
 <script src="../../zurueck.js"></script>
