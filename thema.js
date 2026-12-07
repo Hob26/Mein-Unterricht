@@ -22,7 +22,7 @@
   }
 
   /* Hat das Thema nur eine Übung, geht es direkt dorthin (kein Zwischenschritt). */
-  if (!von && (thema.uebungen || []).length === 1) {
+  if (!von && (thema.uebungen || []).length === 1 && thema.uebungen[0][4] !== "gesperrt") {
     location.replace("uebungen/klasse" + nummer + "/" + fach.ordner + "/" + thema.uebungen[0][1]);
     return;
   }
@@ -36,13 +36,14 @@
   const liste = document.getElementById("liste");
   const ueb = thema.uebungen || [];
   if (!ueb.length) liste.append(el("p", "leer", "Die Übungen zu diesem Thema folgen bald."));
-  ueb.forEach(([name, datei, symbol, kennung]) => {
-    const a = el("a", "card" + (/teste/i.test(kennung || "") ? " test" : ""));
-    a.href = "uebungen/klasse" + nummer + "/" + fach.ordner + "/" + datei;
+  ueb.forEach(([name, datei, symbol, kennung, status]) => {
+    const zu = status === "gesperrt"; /* 5. Eintrag "gesperrt": Kachel sichtbar, aber nicht anklickbar */
+    const a = el(zu ? "div" : "a", "card" + (/teste/i.test(kennung || "") ? " test" : "") + (zu ? " gesperrt" : ""));
+    if (zu) a.setAttribute("aria-disabled", "true"); else a.href = "uebungen/klasse" + nummer + "/" + fach.ordner + "/" + datei;
     const num = el("div", "num", symbol || "📝"); num.setAttribute("aria-hidden", "true");
     const text = el("div");
     if (kennung) text.append(el("div", "nr", kennung));
-    text.append(el("div", "title", name), el("div", "go", "Übung starten →"));
+    text.append(el("div", "title", name), el("div", "go", zu ? "🔒 kommt später" : "Übung starten →"));
     a.append(num, text); liste.append(a);
   });
 })();

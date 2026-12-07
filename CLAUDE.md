@@ -30,6 +30,7 @@ Fachordner: `mathe`, `deutsch`, `nt`, `gpg`, `informatik` (Feld `ordner` in `inh
    `{ titel: "Kunststoffe", uebungen: [ ["Name des Links", "dateiname.html"], ] }`
    Vorhandene Einträge bleiben erhalten. Im Eintrag steht nur der Dateiname, kein Pfad.
    Optional Symbol und Kennung für die Kachel: `["Kompass-Kapitän", "2-4-kompass-kapitaen.html", "🧭", "2.4"]`.
+   Eine Übung sperren (Kachel bleibt sichtbar, ist aber nicht anklickbar): als 5. Eintrag `"gesperrt"`.
 5. Vor `</body>` der Übung diese Zeile einfügen, damit die Knöpfe zurück zum Fach und
    zur Startseite erscheinen (`uebungen/zurueck.js`):
    `<script src="../../zurueck.js"></script>`
