@@ -50,6 +50,7 @@ const KLASSEN = {
           ["Kompass-Kapitän", "2-4-kompass-kapitaen.html", "🧭", "2.4", "gesperrt"],
           ["Hefteintrag + Gradnetz-Explorer", "2-5-gradnetz-explorer.html", "🛰️", "2.5"],
           ["Koordinaten-Rettungseinsatz", "2-5-koordinaten-rettungseinsatz.html", "🌐", "2.5 Zusatz"],
+          ["Gradnetz-Quiz-Show – live", "2-5-gradnetz-quiz-show.html", "🏆", "2.5 Quiz"],
           ["Atlas-Detektiv", "2-6-atlas-detektiv.html", "📖", "2.6", "gesperrt"],
           ["Expedition Klimazonen", "2-7-expedition-klimazonen.html", "🌡️", "2.7", "gesperrt"],
           ["Reise durch die Klimazonen", "2-7-reise-durch-die-klimazonen.html", "✈️", "2.7 Zusatz", "gesperrt"],
