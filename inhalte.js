@@ -57,6 +57,7 @@ const KLASSEN = {
         ] },
       ] },
       { name: "Informatik", ordner: "informatik", bild: "bilder/info5.jpg", farbe: "#C7A8F2", themen: [
+        { titel: "Wiederholung", uebungen: [ ["Info-Quiz-Show", "info-quiz-show.html", "🏆", "Teste dich"], ] },
       ] },
     ]
   },

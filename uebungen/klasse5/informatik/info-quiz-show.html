@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Info-Quiz-Show – Klasse 5</title>
+<link rel="stylesheet" href="../../schriften/schriften.css">
+<style>
+:root{--bg:#3b2a8f;--bg2:#5b3fd1;--ink:#1d1d2b;--A:#e5484d;--B:#2f80ed;--C:#f2b705;--D:#27ae60;--ok:#27ae60;--bad:#e5484d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Fredoka',Arial,sans-serif;background:radial-gradient(circle at 30% 20%,var(--bg2),var(--bg) 70%);color:#fff;overflow:hidden}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+.hidden{display:none!important}
+button{font-family:inherit;cursor:pointer}
+.big{font-size:30px;font-weight:700;padding:14px 40px;border:0;border-radius:14px;background:#fff;color:var(--bg);box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.ghost{font-size:20px;padding:8px 18px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff}
+/* start */
+#start{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:20px}
+#start h1{font-size:clamp(44px,7vw,90px);margin:0;letter-spacing:2px;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+#start p{font-size:22px;margin:0;opacity:.9}
+.modes{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+.mode{background:#fff;color:var(--ink);border-radius:20px;padding:22px 26px;width:330px;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.mode h3{margin:0 0 6px;font-size:28px;color:var(--bg)}
+.mode p{font-size:18px;color:#444;margin:0 0 14px;opacity:1}
+.mode input,.mode select{font-family:inherit;font-size:20px;padding:6px 10px;border:2px solid #ccc;border-radius:10px;width:100%;margin-bottom:10px}
+.mode .big{width:100%;background:var(--bg);color:#fff;font-size:24px;padding:10px}
+/* game */
+#top{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;font-size:22px;gap:12px}
+#prog{flex:1;height:10px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;max-width:500px}
+#prog div{height:100%;background:#fff;width:0;transition:width .3s}
+#qcard{margin:6px auto 0;width:min(1150px,94vw);background:#fff;color:var(--ink);border-radius:18px;padding:18px 26px;text-align:center;position:relative;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+#qtype{position:absolute;left:16px;top:-16px;background:var(--C);color:var(--ink);font-size:17px;font-weight:700;padding:3px 14px;border-radius:20px}
+#qtopic{position:absolute;right:16px;top:-16px;background:#fff;color:var(--bg);border:3px solid var(--bg);font-size:16px;font-weight:700;padding:1px 12px;border-radius:20px}
+#qtext{font-size:clamp(24px,3.2vw,40px);font-weight:600;line-height:1.2;margin:6px 0}
+#mid{flex:1;display:flex;align-items:center;justify-content:center;gap:30px;min-height:0;padding:10px 20px}
+#timer{width:110px;height:110px;border-radius:50%;background:#fff;color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;flex:0 0 110px;position:relative}
+#timer svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#pic{display:flex;align-items:center;justify-content:center;max-height:100%}
+#pic svg{max-height:190px}
+#answered{font-size:22px;min-width:110px;text-align:center}
+#answers{width:min(1150px,94vw);margin:0 auto 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ans{border:0;border-radius:14px;color:#fff;font-size:clamp(20px,2.4vw,30px);font-weight:600;min-height:92px;display:flex;align-items:center;gap:16px;padding:10px 20px;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:opacity .25s,transform .1s}
+.ans .sym{width:52px;height:52px;flex:0 0 52px;border-radius:12px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:30px}
+.ans svg.ico{height:62px;width:auto;flex:0 0 auto;background:#fff;border-radius:10px;padding:4px}
+.ans:active{transform:translateY(3px)}
+.ans.sel{outline:6px solid #fff}
+.ans.dim{opacity:.28}
+.ans.right{outline:6px solid #fff;animation:pulse .7s 2}
+.ans .mark{margin-left:auto;font-size:40px}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.c0{background:var(--A)}.c1{background:var(--B)}.c2{background:#d99a00}.c3{background:var(--D)}
+.tfgrid{grid-template-columns:1fr 1fr}.tfgrid .ans{min-height:140px;justify-content:center;font-size:40px}
+/* order */
+#orderBox{width:min(1150px,94vw);margin:0 auto 18px}
+.olist{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.oitem{background:#fff;color:var(--ink);border:0;border-radius:14px;font-size:28px;font-weight:600;padding:16px 24px;min-width:200px;box-shadow:0 6px 0 rgba(0,0,0,.25);position:relative}
+.oitem .n{position:absolute;top:-14px;left:-10px;width:40px;height:40px;border-radius:50%;background:var(--C);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px}
+.oitem.used{opacity:.35}
+.oslots{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.oslot{min-width:200px;min-height:60px;border:3px dashed rgba(255,255,255,.7);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;padding:6px 14px}
+.oslot.f{border-style:solid;background:rgba(255,255,255,.15)}
+.oslot.ok{background:var(--ok);border-color:#fff}.oslot.no{background:var(--bad);border-color:#fff}
+/* type / slider */
+#typeBox,#sliderBox{width:min(900px,94vw);margin:0 auto 22px;text-align:center}
+#typeIn{font-family:inherit;font-size:40px;padding:10px 20px;border-radius:14px;border:0;width:70%;text-align:center}
+#sliderIn{width:90%;height:30px;accent-color:var(--C)}
+#sliderVal{font-size:64px;font-weight:700}
+.submit{margin-top:14px}
+/* feedback */
+#fb{position:fixed;left:0;right:0;bottom:0;padding:16px 24px;font-size:30px;font-weight:700;text-align:center;transform:translateY(110%);transition:transform .35s;z-index:5;display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap}
+#fb.show{transform:none}
+#fb.ok{background:var(--ok)}#fb.no{background:var(--bad)}#fb.info{background:#222}
+#fb small{display:block;font-size:20px;font-weight:500}
+/* teams */
+#teamBar{width:min(1150px,94vw);margin:0 auto 10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tbtn{font-size:22px;font-weight:700;border:3px solid #fff;border-radius:12px;padding:8px 18px;background:transparent;color:#fff}
+.tbtn.on{background:#fff;color:var(--bg)}
+/* score/end */
+#board{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
+#board h2{font-size:54px;margin:0}
+.rows{width:min(700px,92vw)}
+.srow{display:flex;justify-content:space-between;background:#fff;color:var(--ink);border-radius:12px;padding:12px 22px;margin:8px 0;font-size:28px;font-weight:700;transition:transform .4s}
+.srow:first-child{background:var(--C)}
+.review{width:min(900px,94vw);max-height:42vh;overflow:auto;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;text-align:left;font-size:18px}
+.review div{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.podium{display:flex;align-items:flex-end;gap:16px;justify-content:center;height:300px}
+.pod{width:180px;background:#fff;color:var(--bg);border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12px;font-weight:700;font-size:24px}
+.pod b{font-size:46px}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#snd{font-size:18px;padding:4px 10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="kbd" viewBox="0 0 200 90"><rect x="4" y="6" width="192" height="78" rx="10" fill="#e9ecef" stroke="#222" stroke-width="5"/><g fill="#fff" stroke="#222" stroke-width="3"><rect x="16" y="18" width="20" height="16" rx="3"/><rect x="42" y="18" width="20" height="16" rx="3"/><rect x="68" y="18" width="20" height="16" rx="3"/><rect x="94" y="18" width="20" height="16" rx="3"/><rect x="120" y="18" width="20" height="16" rx="3"/><rect x="146" y="18" width="38" height="16" rx="3"/><rect x="16" y="40" width="28" height="16" rx="3"/><rect x="50" y="40" width="20" height="16" rx="3"/><rect x="76" y="40" width="20" height="16" rx="3"/><rect x="102" y="40" width="20" height="16" rx="3"/><rect x="128" y="40" width="20" height="16" rx="3"/><rect x="154" y="40" width="30" height="16" rx="3"/><rect x="50" y="62" width="100" height="14" rx="3"/></g></symbol>
+ <symbol id="mouse" viewBox="0 0 100 130"><path d="M50 4 C80 4 92 30 92 70 C92 108 74 126 50 126 C26 126 8 108 8 70 C8 30 20 4 50 4Z" fill="#e9ecef" stroke="#222" stroke-width="6"/><line x1="50" y1="6" x2="50" y2="52" stroke="#222" stroke-width="5"/><line x1="10" y1="52" x2="90" y2="52" stroke="#222" stroke-width="5"/></symbol>
+ <symbol id="printer" viewBox="0 0 100 100"><rect x="26" y="10" width="48" height="30" fill="#fff" stroke="#222" stroke-width="5"/><rect x="10" y="38" width="80" height="36" rx="6" fill="#c9d1d6" stroke="#222" stroke-width="5"/><rect x="26" y="60" width="48" height="30" fill="#fff" stroke="#222" stroke-width="5"/><circle cx="78" cy="50" r="4" fill="#3aa357"/></symbol>
+ <symbol id="globe" viewBox="0 0 100 100"><rect x="6" y="12" width="88" height="70" rx="8" fill="#fff" stroke="#222" stroke-width="5"/><rect x="6" y="12" width="88" height="16" rx="8" fill="#c9d1d6" stroke="#222" stroke-width="5"/><circle cx="50" cy="56" r="20" fill="#74c0fc" stroke="#222" stroke-width="4"/><path d="M30 56 H70 M50 36 C40 48 40 64 50 76 M50 36 C60 48 60 64 50 76" fill="none" stroke="#222" stroke-width="3"/><text x="50" y="96" text-anchor="middle" font-size="12" font-family="Arial" font-weight="700">Browser</text></symbol>
+ <symbol id="usb" viewBox="0 0 200 100"><rect x="10" y="22" width="122" height="56" rx="14" fill="#7c9cc6" stroke="#222" stroke-width="6"/><rect x="132" y="32" width="56" height="36" rx="3" fill="#d9dee3" stroke="#222" stroke-width="6"/><rect x="150" y="42" width="10" height="8" fill="#222"/><rect x="166" y="42" width="10" height="8" fill="#222"/><circle cx="34" cy="50" r="8" fill="#fff" stroke="#222" stroke-width="4"/></symbol>
+ <symbol id="exthdd" viewBox="0 0 220 200"><path d="M150 40 C190 40 200 70 200 110 V150" fill="none" stroke="#6b7c93" stroke-width="10" stroke-linecap="round"/><rect x="188" y="146" width="24" height="40" rx="4" fill="#d9dee3" stroke="#222" stroke-width="5"/><rect x="10" y="20" width="150" height="170" rx="18" fill="#c5d2e6" stroke="#222" stroke-width="7"/><rect x="10" y="140" width="150" height="50" rx="10" fill="#f2a6b3" stroke="#222" stroke-width="7"/></symbol>
+ <symbol id="sd" viewBox="0 0 160 200"><path d="M14 10 H110 L146 46 V190 H14Z" fill="#3a3f45" stroke="#222" stroke-width="7" stroke-linejoin="round"/><g fill="#e5b93a"><rect x="28" y="20" width="12" height="34"/><rect x="48" y="20" width="12" height="34"/><rect x="68" y="20" width="12" height="34"/><rect x="88" y="20" width="12" height="34"/></g><rect x="30" y="90" width="100" height="80" rx="6" fill="#f3f3f3" stroke="#222" stroke-width="4"/><text x="80" y="142" text-anchor="middle" font-family="Arial" font-weight="700" font-size="34" fill="#222">SD</text></symbol>
+ <symbol id="cloud" viewBox="0 0 200 140"><path d="M50 120 A34 34 0 0 1 46 52 A44 44 0 0 1 128 36 A36 36 0 0 1 170 70 A26 26 0 0 1 160 120 Z" fill="#fff" stroke="#222" stroke-width="8" stroke-linejoin="round"/><path d="M100 108 V62 M80 82 L100 62 L120 82" fill="none" stroke="#222" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="cpu" viewBox="0 0 120 120"><g stroke="#fff" stroke-width="5" stroke-linecap="round"><line x1="35" y1="8" x2="35" y2="22"/><line x1="60" y1="8" x2="60" y2="22"/><line x1="85" y1="8" x2="85" y2="22"/><line x1="35" y1="98" x2="35" y2="112"/><line x1="60" y1="98" x2="60" y2="112"/><line x1="85" y1="98" x2="85" y2="112"/><line x1="8" y1="35" x2="22" y2="35"/><line x1="8" y1="60" x2="22" y2="60"/><line x1="8" y1="85" x2="22" y2="85"/><line x1="98" y1="35" x2="112" y2="35"/><line x1="98" y1="60" x2="112" y2="60"/><line x1="98" y1="85" x2="112" y2="85"/></g><rect x="20" y="20" width="80" height="80" rx="10" fill="#2f6b3f" stroke="#fff" stroke-width="5"/><rect x="32" y="32" width="56" height="56" rx="6" fill="#c9d1d6"/><text x="60" y="68" text-anchor="middle" font-family="Arial" font-weight="700" font-size="22" fill="#222">CPU</text></symbol>
+ <symbol id="chair" viewBox="0 0 160 160"><circle cx="70" cy="24" r="16" fill="#ffd8a8" stroke="#fff" stroke-width="4"/><path d="M70 40 V92 H112 V140" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 56 L110 70" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M50 30 V100 H120" fill="none" stroke="#ffd43b" stroke-width="8"/><path d="M60 100 V150 M110 100 V150" stroke="#ffd43b" stroke-width="7"/><rect x="104" y="80" width="40" height="8" fill="#fff"/><path d="M96 92 h16 v-16" fill="none" stroke="#e5484d" stroke-width="4"/></symbol>
+ <symbol id="drink" viewBox="0 0 100 120"><path d="M20 20 H80 L72 110 H28Z" fill="#74c0fc" stroke="#fff" stroke-width="5"/><path d="M60 20 L70 2" stroke="#fff" stroke-width="5"/><circle cx="76" cy="56" r="34" fill="none" stroke="#e5484d" stroke-width="8"/><line x1="52" y1="80" x2="100" y2="32" stroke="#e5484d" stroke-width="8"/></symbol>
+</defs></svg>
+
+<div id="app">
+ <section id="start">
+  <h1>💻 INFO-QUIZ-SHOW</h1>
+  <p>Regeln · Sitzhaltung · Hardware &amp; Software · EVAS · CPU &amp; RAM · Speichermedien</p>
+  <div class="modes">
+   <div class="mode"><h3>🙋 Alleine spielen</h3><p>Jede/r am eigenen Rechner. Schnell und richtig antworten bringt mehr Punkte!</p>
+    <input id="pName" placeholder="Dein Vorname" maxlength="20"><button class="big" id="goSolo">Los geht's ▶</button></div>
+   <div class="mode"><h3>👥 Team-Spiel (Beamer)</h3><p>Die Klasse spielt in Teams. Die Lehrkraft löst auf und tippt an, welche Teams richtig lagen.</p>
+    <select id="teamN"><option value="2">2 Teams</option><option value="3">3 Teams</option><option value="4" selected>4 Teams</option><option value="5">5 Teams</option><option value="6">6 Teams</option></select>
+    <button class="big" id="goTeam">Starten ▶</button></div>
+  </div>
+ </section>
+
+ <section id="game" class="hidden" style="flex:1;display:flex;flex-direction:column;min-height:0">
+  <div id="top"><span id="qnum"></span><div id="prog"><div></div></div><span id="score"></span><button class="ghost hidden" id="revealBtn">Auflösen ⏭</button><button class="ghost" id="snd">🔊</button></div>
+  <div id="qcard"><span id="qtype"></span><span id="qtopic"></span><div id="qtext"></div></div>
+  <div id="mid">
+   <div id="timer"><svg width="110" height="110"><circle cx="55" cy="55" r="50" fill="none" stroke="#e0d9ff" stroke-width="8"/><circle id="tring" cx="55" cy="55" r="50" fill="none" stroke="#f2b705" stroke-width="8" stroke-dasharray="314" stroke-dashoffset="0"/></svg><span id="tnum"></span></div>
+   <div id="pic"></div>
+   <div id="answered"></div>
+  </div>
+  <div id="teamBar" class="hidden"></div>
+  <div id="answers"></div>
+  <div id="orderBox" class="hidden"><div class="olist" id="olist"></div><div class="oslots" id="oslots"></div><div style="text-align:center"><button class="big submit" id="oOk">Fertig ✓</button> <button class="ghost submit" id="oReset">↺ neu</button></div></div>
+  <div id="typeBox" class="hidden"><input id="typeIn" autocomplete="off" spellcheck="false" placeholder="Antwort eintippen …"><br><button class="big submit" id="tOk">Fertig ✓</button></div>
+  <div id="sliderBox" class="hidden"><div id="sliderVal">45°</div><input type="range" id="sliderIn"><br><button class="big submit" id="sOk">Fertig ✓</button></div>
+ </section>
+
+ <section id="board" class="hidden"></section>
+</div>
+<div id="fb"></div>
+<script>
+// ===================== FRAGEN =====================
+// typ: mc (eine richtig), multi (mehrere richtig), tf (richtig/falsch), img (Bildauswahl), order (Reihenfolge), type (eintippen), slider (Schätzen)
+const Q=[
+ {topic:'Computerraum',typ:'mc',q:'Was machst du, bevor du ein Programm oder den Browser öffnest?',a:['Ich öffne es einfach.','Ich frage meine Lehrkraft um Erlaubnis.','Ich frage meinen Nachbarn.','Ich starte den Rechner neu.'],ok:[1]},
+ {topic:'Computerraum',typ:'tf',q:'Am Computer darf ich etwas trinken, wenn ich gut aufpasse.',pic:'drink',ok:false,why:'Kein Essen und keine Getränke am Arbeitsplatz!'},
+ {topic:'Computerraum',typ:'multi',q:'Welche Regeln gelten bei uns im Computerraum? <small>(Alle richtigen antippen!)</small>',a:['Der Ton auf meinem PC bleibt stumm.','Ich stecke Kabel um, wenn etwas nicht geht.','Ich verändere keine Einstellungen.','Ich verlasse meinen Platz sauber und ordentlich.'],ok:[0,2,3]},
+ {topic:'Sitzhaltung',typ:'slider',q:'In welchem Winkel sollen deine Knie beim Sitzen sein?',pic:'chair',min:0,max:180,step:5,start:45,unit:'°',ok:90,tol:10,why:'Die Knie bilden einen rechten Winkel: 90 Grad.'},
+ {topic:'Sitzhaltung',typ:'mc',q:'Wie weit soll der Bildschirm von dir entfernt sein?',a:['eine Handbreit','eine Armlänge','zwei Meter','eine Fingerlänge'],ok:[1]},
+ {topic:'Sitzhaltung',typ:'tf',q:'Ich stelle den Bildschirm so ein, dass ich nach unten schaue.',ok:false,why:'Der Bildschirm ist auf Augenhöhe.'},
+ {topic:'Hardware & Software',typ:'img',q:'Welches davon ist <b>Software</b>?',a:[['Tastatur','kbd'],['Maus','mouse'],['Browser (z. B. Chrome)','globe'],['Drucker','printer']],ok:[2]},
+ {topic:'Hardware & Software',typ:'multi',q:'Was ist <b>Hardware</b>? <small>(Alle richtigen antippen!)</small>',a:['Bildschirm','Minecraft','USB-Stick','Word (Schreibprogramm)'],ok:[0,2]},
+ {topic:'Hardware & Software',typ:'mc',q:'Software kann ich …',a:['nicht anfassen.','in die Hosentasche stecken.','mit dem Drucker ausdrucken.','an den Rechner anstecken.'],ok:[0]},
+ {topic:'EVAS-Prinzip',typ:'order',q:'Bringe die Schritte des EVAS-Prinzips in die richtige Reihenfolge!',a:['Ausgabe','Speicherung','Eingabe','Verarbeitung'],ok:['Eingabe','Verarbeitung','Ausgabe','Speicherung']},
+ {topic:'EVAS-Prinzip',typ:'mc',q:'Der Drucker druckt dein Bild aus. Welcher Schritt ist das?',pic:'printer',a:['Eingabe','Verarbeitung','Ausgabe','Speicherung'],ok:[2]},
+ {topic:'EVAS-Prinzip',typ:'type',q:'Du tippst auf der Tastatur. Das ist die …',pic:'kbd',ok:['eingabe'],show:'Eingabe'},
+ {topic:'EVAS-Prinzip',typ:'tf',q:'Ein Headset gehört zur Eingabe UND zur Ausgabe.',ok:true,why:'Mikrofon = Eingabe, Kopfhörer = Ausgabe.'},
+ {topic:'CPU & RAM',typ:'mc',q:'Der Prozessor (CPU) ist das … des Computers.',pic:'cpu',a:['Herz','Gehirn','Auge','Ohr'],ok:[1]},
+ {topic:'CPU & RAM',typ:'tf',q:'Wenn der Rechner ausgeschaltet wird, bleibt alles im Arbeitsspeicher (RAM).',ok:false,why:'Beim Herunterfahren wird der RAM gelöscht.'},
+ {topic:'CPU & RAM',typ:'mc',q:'Der Arbeitsspeicher ist wie eine …',a:['Schultafel','Schultasche','Taschenlampe','Brille'],ok:[0]},
+ {topic:'CPU & RAM',typ:'type',q:'Die Hauptplatine im Computer, auf der CPU und RAM sitzen, heißt …',ok:['motherboard','mainboard','hauptplatine'],show:'Motherboard'},
+ {topic:'CPU & RAM',typ:'mc',q:'Mit welchen Zahlen rechnet der Computer?',a:['1 bis 10','nur mit 7','mit 1 und 0','0 bis 100'],ok:[2]},
+ {topic:'Speichermedien',typ:'img',q:'Welches Speichermedium passt in die Hosentasche und ist leicht zu benutzen?',a:[['Externe Festplatte','exthdd'],['USB-Stick','usb'],['Cloudspeicher','cloud'],['SD-Karte','sd']],ok:[1]},
+ {topic:'Speichermedien',typ:'tf',q:'Für den Cloudspeicher brauche ich eine Internetverbindung.',pic:'cloud',ok:true,why:'Ohne Internet kommt man nicht an die Dateien.'},
+ {topic:'Speichermedien',typ:'order',q:'Sortiere nach Speicherplatz – vom <b>kleinsten</b> zum <b>größten</b>!',a:['Externe Festplatte','Diskette','USB-Stick'],ok:['Diskette','USB-Stick','Externe Festplatte']}
+];
+const TYPNAME={mc:'Quiz',multi:'Mehrere richtig',tf:'Richtig oder falsch?',img:'Bild-Quiz',order:'Reihenfolge',type:'Eintippen',slider:'Schätzfrage'};
+const TIME={mc:20,tf:15,img:20,multi:30,order:35,type:30,slider:25};
+const SYM=['A','B','C','D'];
+
+// ===================== Zustand =====================
+let mode='solo', name='', teams=[], idx=0, score=0, streak=0, log=[], timerId=null, tLeft=0, tTotal=0, locked=false, sel=new Set(), orderPick=[];
+const $=id=>document.getElementById(id);
+
+// ===================== Ton =====================
+let AC=null, sound=true;
+function tone(f,d,type='sine',v=.12,delay=0){ if(!sound) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.type=type; o.frequency.value=f; o.connect(g); g.connect(AC.destination); const t=AC.currentTime+delay; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.start(t); o.stop(t+d+.02);}catch(e){} }
+const sOK=()=>{tone(660,.15);tone(880,.2,'sine',.12,.12);}, sBAD=()=>tone(160,.35,'square',.06), sTick=()=>tone(1200,.04,'square',.03);
+$('snd').onclick=()=>{ sound=!sound; $('snd').textContent=sound?'🔊':'🔇'; };
+
+// ===================== Start =====================
+$('goSolo').onclick=()=>{ name=$('pName').value.trim()||'Spieler/in'; mode='solo'; begin(); };
+$('pName').addEventListener('keydown',e=>{ if(e.key==='Enter') $('goSolo').click(); });
+$('goTeam').onclick=()=>{ mode='team'; const n=+$('teamN').value; const names=['🦊 Füchse','🐼 Pandas','🦉 Eulen','🐬 Delfine','🦁 Löwen','🐸 Frösche'];
+ teams=names.slice(0,n).map(t=>({name:t,pts:0})); begin(); };
+function begin(){ idx=0; score=0; streak=0; log=[]; $('start').classList.add('hidden'); $('board').classList.add('hidden'); $('game').classList.remove('hidden'); show(); }
+
+// ===================== Frage anzeigen =====================
+function show(){
+ const q=Q[idx]; locked=false; sel=new Set(); orderPick=[];
+ hideFb();
+ $('qnum').textContent=`Frage ${idx+1} / ${Q.length}`;
+ $('prog').firstElementChild.style.width=(idx/Q.length*100)+'%';
+ $('score').textContent= mode==='solo'?`⭐ ${score}`+(streak>1?`  🔥${streak}`:''):'';
+ $('qtype').textContent=TYPNAME[q.typ]; $('qtopic').textContent=q.topic;
+ $('qtext').innerHTML=q.q;
+ $('pic').innerHTML=q.pic?`<svg viewBox="${vb(q.pic)}" height="180"><use href="#${q.pic}"/></svg>`:'';
+ $('answered').textContent='';
+ ['answers','orderBox','typeBox','sliderBox'].forEach(x=>$(x).classList.add('hidden'));
+ $('teamBar').classList.add('hidden');
+ const A=$('answers'); A.innerHTML=''; A.className='';
+ if(q.typ==='mc'||q.typ==='multi'||q.typ==='img'){
+  A.classList.remove('hidden');
+  q.a.forEach((t,i)=>{ const b=document.createElement('button'); b.className='ans c'+i;
+   if(q.typ==='img') b.innerHTML=`<span class="sym">${SYM[i]}</span><svg class="ico" viewBox="${vb(t[1])}"><use href="#${t[1]}"/></svg>${t[0]}<span class="mark"></span>`;
+   else b.innerHTML=`<span class="sym">${q.typ==='multi'?'☐':SYM[i]}</span>${t}<span class="mark"></span>`;
+   b.onclick=()=>pick(i,b); A.appendChild(b); });
+  if(q.typ==='multi'){ const ok=document.createElement('button'); ok.className='big'; ok.textContent='Fertig ✓'; ok.style.gridColumn='1 / -1'; ok.style.justifySelf='center'; ok.onclick=()=>{ if(!locked) finish(); }; ok.id='multiOk'; A.appendChild(ok); }
+ } else if(q.typ==='tf'){
+  A.classList.remove('hidden'); A.classList.add('tfgrid');
+  [['✔ richtig',true,'c3'],['✘ falsch',false,'c0']].forEach(([t,v,c],i)=>{ const b=document.createElement('button'); b.className='ans '+c; b.innerHTML=`${t}<span class="mark"></span>`; b.onclick=()=>pick(v,b); A.appendChild(b); });
+ } else if(q.typ==='order'){
+  $('orderBox').classList.remove('hidden'); renderOrder();
+ } else if(q.typ==='type'){
+  $('typeBox').classList.remove('hidden'); $('typeIn').value=''; $('typeIn').disabled=false; setTimeout(()=>$('typeIn').focus(),50);
+ } else if(q.typ==='slider'){
+  $('sliderBox').classList.remove('hidden'); const s=$('sliderIn'); s.min=q.min; s.max=q.max; s.step=q.step; s.value=q.start; s.disabled=false; $('sliderVal').textContent=q.start+q.unit;
+ }
+ // Im Team-Modus nicht klickbar außer Lehrkraft-Steuerung
+ $('revealBtn').classList.toggle('hidden',mode!=='team');
+ startTimer(TIME[q.typ]);
+}
+function vb(id){ const s=document.getElementById(id); return s?s.getAttribute('viewBox'):'0 0 100 100'; }
+
+// ===================== Timer =====================
+function startTimer(sec){ clearInterval(timerId); tTotal=sec; tLeft=sec; drawT();
+ timerId=setInterval(()=>{ tLeft-=.1; if(tLeft<=5&&Math.abs(tLeft-Math.round(tLeft))<.05&&tLeft>0) sTick(); if(tLeft<=0){ tLeft=0; drawT(); clearInterval(timerId); if(!locked) finish(true); } else drawT(); },100); }
+function drawT(){ $('tnum').textContent=Math.ceil(tLeft); $('tring').style.strokeDashoffset=314*(1-tLeft/tTotal); }
+
+// ===================== Antworten =====================
+function pick(v,b){
+ if(locked) return; const q=Q[idx];
+ if(q.typ==='multi'){ if(sel.has(v)){sel.delete(v);b.classList.remove('sel');b.querySelector('.sym').textContent='☐';} else {sel.add(v);b.classList.add('sel');b.querySelector('.sym').textContent='☑';} return; }
+ sel=new Set([v]); [...$('answers').children].forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
+ if(mode==='solo') finish(); else $('answered').textContent='✓ Auswahl';
+}
+function renderOrder(){
+ const q=Q[idx]; const L=$('olist'), S=$('oslots'); L.innerHTML=''; S.innerHTML='';
+ q.a.forEach((t,i)=>{ const b=document.createElement('button'); b.className='oitem'+(orderPick.includes(t)?' used':''); b.textContent=t;
+  b.onclick=()=>{ if(locked||orderPick.includes(t)) return; orderPick.push(t); renderOrder(); if(mode==='solo'&&orderPick.length===q.a.length) finish(); };
+  L.appendChild(b); });
+ q.a.forEach((_,i)=>{ const d=document.createElement('div'); d.className='oslot'+(orderPick[i]?' f':''); d.innerHTML=orderPick[i]?`${i+1}. ${orderPick[i]}`:`${i+1}.`; S.appendChild(d); });
+}
+$('revealBtn').onclick=()=>{ if(!locked) finish(); };
+$('oReset').onclick=()=>{ if(locked) return; orderPick=[]; renderOrder(); };
+$('oOk').onclick=()=>{ if(!locked) finish(); };
+$('tOk').onclick=()=>{ if(!locked) finish(); };
+$('typeIn').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!locked) finish(); });
+$('sliderIn').oninput=()=>{ $('sliderVal').textContent=$('sliderIn').value+Q[idx].unit; };
+$('sOk').onclick=()=>{ if(!locked) finish(); };
+
+function norm(s){ return s.toLowerCase().trim().replace(/^(die|der|das)\s+/,'').replace(/[^a-zäöüß]/g,''); }
+function check(){
+ const q=Q[idx];
+ if(q.typ==='mc'||q.typ==='img') return sel.size===1&&q.ok.includes([...sel][0]);
+ if(q.typ==='multi') return sel.size===q.ok.length&&q.ok.every(i=>sel.has(i));
+ if(q.typ==='tf') return sel.size===1&&[...sel][0]===q.ok;
+ if(q.typ==='order') return orderPick.join('|')===q.ok.join('|');
+ if(q.typ==='type'){ const v=norm($('typeIn').value); return q.ok.some(o=>norm(o)===v); }
+ if(q.typ==='slider') return Math.abs(+$('sliderIn').value-q.ok)<=q.tol;
+}
+function solutionText(){ const q=Q[idx];
+ if(q.typ==='mc') return q.a[q.ok[0]];
+ if(q.typ==='img') return q.a[q.ok[0]][0];
+ if(q.typ==='multi') return q.ok.map(i=>q.a[i]).join(' · ');
+ if(q.typ==='tf') return q.ok?'richtig':'falsch';
+ if(q.typ==='order') return q.ok.join(' → ');
+ if(q.typ==='type') return q.show;
+ if(q.typ==='slider') return q.ok+q.unit;
+}
+function revealVisual(){
+ const q=Q[idx]; const A=[...$('answers').querySelectorAll('.ans')];
+ if(q.typ==='mc'||q.typ==='img'||q.typ==='multi'){ A.forEach((b,i)=>{ if(q.ok.includes(i)){ b.classList.add('right'); b.querySelector('.mark').textContent='✔'; } else b.classList.add('dim'); }); const m=$('multiOk'); if(m) m.remove(); }
+ if(q.typ==='tf'){ A.forEach((b,i)=>{ const v=i===0; if(v===q.ok){ b.classList.add('right'); b.querySelector('.mark').textContent=' ✔'; } else b.classList.add('dim'); }); }
+ if(q.typ==='order'){ const S=[...$('oslots').children]; q.ok.forEach((t,i)=>{ const s=S[i]; if(mode==='team'||!orderPick[i]){ s.className='oslot ok'; s.textContent=`${i+1}. ${t}`; } else { s.className='oslot '+(orderPick[i]===t?'ok':'no'); s.textContent=`${i+1}. ${orderPick[i]}`+(orderPick[i]===t?'':` → ${t}`); } }); }
+ if(q.typ==='type'){ $('typeIn').disabled=true; if(mode==='team') $('typeIn').value=q.show; }
+ if(q.typ==='slider'){ $('sliderIn').disabled=true; if(mode==='team'){ $('sliderIn').value=q.ok; $('sliderVal').textContent=q.ok+q.unit; } }
+}
+function finish(timeout){
+ if(locked) return; locked=true; clearInterval(timerId);
+ const q=Q[idx];
+ revealVisual();
+ if(mode==='solo'){
+  const ok=check(); let pts=0;
+  if(ok){ streak++; pts=Math.round(500+500*(tLeft/tTotal))+(streak>=3?100:0); score+=pts; sOK(); confetti(25); } else { streak=0; sBAD(); }
+  log.push({q:q.q.replace(/<[^>]+>/g,''),ok,sol:solutionText()});
+  $('score').textContent=`⭐ ${score}`+(streak>1?`  🔥${streak}`:'');
+  fb(ok?'ok':'no', ok?`Richtig! +${pts}`+(streak>=3?' 🔥':''):(timeout?'Zeit ist um!':'Leider falsch'),
+     (ok?'':'Lösung: '+solutionText()+'. ')+(q.why||''), true);
+ } else {
+  sOK();
+  fb('info','Lösung: '+solutionText(),(q.why||'')+' – Welche Teams lagen richtig? Antippen, dann „Weiter“.',true);
+  const T=$('teamBar'); T.innerHTML=''; T.classList.remove('hidden');
+  teams.forEach(t=>{ const b=document.createElement('button'); b.className='tbtn'; b.textContent=t.name; b.onclick=()=>b.classList.toggle('on'); T.appendChild(b); });
+ }
+}
+function fb(cls,title,sub,withNext){
+ const F=$('fb'); F.className='show '+cls;
+ F.innerHTML=`<div>${title}<small>${sub||''}</small></div>`+(withNext?`<button class="big" id="nextBtn">${idx<Q.length-1?'Weiter ▶':'Ergebnis 🏆'}</button>`:'');
+ if(withNext) $('nextBtn').onclick=next;
+}
+function hideFb(){ $('fb').className=''; }
+function next(){
+ if(mode==='team'){ [...$('teamBar').children].forEach((b,i)=>{ if(b.classList.contains('on')) teams[i].pts+=1000; }); }
+ hideFb(); idx++;
+ if(idx>=Q.length){ end(); return; }
+ if(mode==='team'&&idx%5===0){ scoreboard(); return; }
+ show();
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&$('nextBtn')&&$('fb').classList.contains('show')&&document.activeElement!==$('typeIn')){ e.preventDefault(); next(); } });
+
+// ===================== Zwischenstand / Ende =====================
+function scoreboard(){
+ $('game').classList.add('hidden'); const B=$('board'); B.classList.remove('hidden');
+ const s=[...teams].sort((a,b)=>b.pts-a.pts);
+ B.innerHTML=`<h2>📊 Zwischenstand</h2><div class="rows">${s.map(t=>`<div class="srow"><span>${t.name}</span><span>${t.pts}</span></div>`).join('')}</div><button class="big" id="goOn">Weiter ▶</button>`;
+ $('goOn').onclick=()=>{ B.classList.add('hidden'); $('game').classList.remove('hidden'); show(); };
+}
+function end(){
+ clearInterval(timerId); $('game').classList.add('hidden'); const B=$('board'); B.classList.remove('hidden'); confetti(120);
+ tone(523,.2);tone(659,.2,'sine',.12,.15);tone(784,.2,'sine',.12,.3);tone(1046,.4,'sine',.12,.45);
+ if(mode==='solo'){
+  const n=log.filter(l=>l.ok).length;
+  B.innerHTML=`<h2>🏆 Super, ${esc(name)}!</h2>
+   <div style="font-size:30px">⭐ ${score} Punkte · ${n} von ${Q.length} richtig</div>
+   <div class="review">${log.map((l,i)=>`<div>${l.ok?'✅':'❌'} ${i+1}. ${esc(l.q)} ${l.ok?'':`<b>→ ${esc(l.sol)}</b>`}</div>`).join('')}</div>
+   <div><button class="big" id="again">Nochmal spielen ↻</button></div>`;
+ } else {
+  const s=[...teams].sort((a,b)=>b.pts-a.pts); const p=[s[1],s[0],s[2]];
+  const h=[200,280,150];
+  B.innerHTML=`<h2>🏆 Siegerehrung</h2><div class="podium">${p.map((t,i)=>t?`<div class="pod" style="height:${h[i]}px"><b>${i===1?'🥇':i===0?'🥈':'🥉'}</b>${t.name}<br>${t.pts}</div>`:'').join('')}</div>
+   <div class="rows">${s.slice(3).map(t=>`<div class="srow"><span>${t.name}</span><span>${t.pts}</span></div>`).join('')}</div>
+   <button class="big" id="again">Neues Spiel ↻</button>`;
+ }
+ $('again').onclick=()=>{ B.classList.add('hidden'); $('start').classList.remove('hidden'); };
+}
+function esc(t){ return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function confetti(n){ const cols=['#e5484d','#2f80ed','#f2b705','#27ae60','#fff'];
+ for(let i=0;i<n;i++){ const c=document.createElement('div'); c.className='confetti'; c.style.left=Math.random()*100+'vw'; c.style.background=cols[i%5];
+  c.style.animationDuration=(1.5+Math.random()*2)+'s'; c.style.animationDelay=(Math.random()*.4)+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),4500); } }
+</script>
+<script src="../../zurueck.js"></script>
+</body>
+</html>
