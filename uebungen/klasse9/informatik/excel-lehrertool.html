@@ -1234,37 +1234,6 @@ const PROBE_MAX=PROBE_ITEMS.reduce((a,b)=>a+b.max,0);
 function probeSig(o){const s=JSON.stringify([o.app,o.v,o.student,o.today,o.submitted,o.cells,o.saved])+'|wm9#ln1';let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h.toString(16);}
 if(typeof PROBES!=='undefined')PROBES[PROBE_APP]={app:PROBE_APP,short:'LN Dorfweihnacht',title:PROBE_TITLE+' ('+PROBE_SUBTITLE+')',buildDef:buildProbeDef,items:PROBE_ITEMS,max:PROBE_MAX,sig:probeSig,topics:PROBE_TOPICS};
 }
-{
-/* =====================================================================
-   TESTPROBE „BÜCHERFLOHMARKT“ – 6 Aufgaben, 10 Punkte
-   ===================================================================== */
-const PROBE_APP='excel-testprobe-9';const PROBE_VERSION=1;
-const PROBE_TITLE='Leistungsnachweis',PROBE_SUBTITLE='Bücherflohmarkt der 9b',PROBE_INTRO='zum Bücherflohmarkt',PROBE_FILEPREFIX='Excel-Leistungsnachweis_',PROBE_START='I4';
-const PROBE_TOOLS=['undo','autosum','fx'];
-const PROBE_TOPICS={grund:'Rechnen & SUMME',auto:'Autoausfüllen',anzahl:'ANZAHL & Co.',datum:'Datum',wenn:'WENN-Funktion'};
-function buildProbeDef(){
-  const d={A1:T1('Bücherflohmarkt der 9b'),A3:H('Nr.'),B3:H('Buch'),C3:H('Preis'),D3:H('Verkauft'),E3:H('Einnahmen'),F3:H('Angebot'),A4:{v:1,al:'center'},A5:{v:2,al:'center'},
-    H3:H('Übersicht'),I3:H(''),H4:'Heutiges Datum',H5:'Verkaufte Bücher gesamt',H6:'Anzahl verschiedener Bücher'};
-  [['Krimi',2.5,4],['Comic',1,9],['Lexikon',4,null],['Roman',3,6],['Kochbuch',3.5,2],['Atlas',5,null],['Rätselheft',0.5,12]].forEach((x,i)=>{const r=4+i;d['B'+r]=x[0];d['C'+r]=cur(x[1]);if(x[2]!=null)d['D'+r]={v:x[2],al:'center'};});
-  return{id:'probe',v:PROBE_VERSION,title:'Leistungsnachweis',file:'Leistungsnachweis_Buecherflohmarkt.xlsx',sheets:[{name:'Flohmarkt',cols:10,rows:14,w:{A:40,B:100,C:80,D:80,E:100,F:110,G:18,H:205,I:100},data:d}]};
-}
-const PROBE_ITEMS=[
-  {id:'b1',topic:'datum',max:1,cell:'I4',text:'<b>I4:</b> Füge das heutige Datum ein – es soll sich jeden Tag von selbst ändern.',
-   grade:X=>{const c=X.cell('I4');if(c&&c.f&&fnUsed(c.f,'HEUTE'))return{p:1,msg:'Richtig: <code>=HEUTE()</code>'};return{p:0,msg:X.isEmpty('I4')?'Nicht bearbeitet. Lösung: <code>=HEUTE()</code>':'Ändert sich nicht von selbst. Lösung: <code>=HEUTE()</code>'};}},
-  {id:'b2',topic:'auto',max:1,cell:'A6',text:'<b>A4–A10:</b> Nummeriere die Bücher von 1 bis 7. Nutze das Ausfüllkästchen ■.',
-   grade:X=>qtVals(X,range('A',4,10),[1,2,3,4,5,6,7],1,'Markiere zuerst <b>A4 und A5</b> zusammen, dann ziehen.')},
-  {id:'b3',topic:'grund',max:1,cell:'I5',text:'<b>I5:</b> Wie viele Bücher wurden insgesamt verkauft? Nutze SUMME.',grade:X=>gradeF(X,'I5','=SUMME(D4:D10)',{need:['SUMME'],max:1,constPts:0})},
-  {id:'b4',topic:'grund',max:2,cell:'E4',text:'<b>E4–E10:</b> Berechne in E4 die Einnahmen (Preis mal Verkauft). Ziehe die Formel dann bis E10.',
-   grade:X=>gradeFill(X,range('E',4,10),'=C4*D4',{need:[],maxFirst:1,maxRest:1})},
-  {id:'b5',topic:'anzahl',max:2,cell:'I6',text:'<b>I6:</b> Wie viele verschiedene Bücher stehen in der Liste? Zähle die Namen in Spalte B.',
-   grade:X=>{const r=gradeF(X,'I6','=ANZAHL2(B4:B10)',{need:['ANZAHL2','ANZAHL'],constPts:0});const c=X.cell('I6');if(r.p===0&&c&&c.f&&fnUsed(c.f,'ANZAHL')&&!fnUsed(c.f,'ANZAHL2'))r.msg='ANZAHL zählt nur Zahlen – die Buchnamen sind Text. Lösung: <code>=ANZAHL2(B4:B10)</code>';return r;}},
-  {id:'b6',topic:'wenn',max:3,cell:'F4',text:'<b>F4–F10:</b> Wenn der Preis kleiner als 3 € ist, dann „Schnäppchen“, sonst „normal“. Schreibe die Formel in F4 und ziehe sie bis F10.',
-   grade:X=>gradeFill(X,range('F',4,10),'=WENN(C4<3;"Schnäppchen";"normal")',{need:['WENN'],maxFirst:2,maxRest:1})}
-];
-const PROBE_MAX=PROBE_ITEMS.reduce((a,b)=>a+b.max,0);
-function probeSig(o){const s=JSON.stringify([o.app,o.v,o.student,o.today,o.submitted,o.cells])+'|bfm9#t2';let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h.toString(16);}
-if(typeof PROBES!=='undefined')PROBES[PROBE_APP]={app:PROBE_APP,short:'Bücherflohmarkt (alt)',title:PROBE_TITLE+' „'+PROBE_SUBTITLE+'“',buildDef:buildProbeDef,items:PROBE_ITEMS,max:PROBE_MAX,sig:probeSig,topics:PROBE_TOPICS};
-}
 /* =====================================================================
    LEHRERTOOL v2 – automatische Korrektur, übersichtlich
    ===================================================================== */
