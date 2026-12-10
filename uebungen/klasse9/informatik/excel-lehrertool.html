@@ -1314,7 +1314,7 @@ function detail(r){
    `${r.g.ok?'':'<div class="fbw">⚠ Die Prüfsumme passt nicht – die Datei wurde nach dem Abgeben verändert. Bitte prüfen.</div>'}
    <div class="dsum"><div><small>Punkte</small><b>${String(r.g.pts).replace('.',',')} / ${P.max}</b></div><div><small>Prozent</small><b>${fmtP(r.g.pct)} %</b></div><div><small>Abgegeben</small><b>${new Date(o.saved||o.submitted).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})}</b></div></div>
    <div class="tps">${Object.entries(topics).map(([k,v])=>`<span>${P.topics[k]} <b>${v.p}/${v.m}</b></span>`).join('')}</div>
-   <div class="dl">${r.g.items.map(i=>`<div class="di ${i.p===i.max?'ok':i.p>0?'part':'no'}"><div class="dh"><span class="dn">${i.nr}</span><span class="dt">${i.text}</span><span class="dp">${i.p}/${i.max}</span></div><div class="da"><span>Eingabe:</span> <code>${esc(i.ans||'–')}</code></div><div class="dm">${i.msg}</div></div>`).join('')}</div>`,[{t:'Schließen',p:1}],'wide');
+   <div class="dl">${r.g.items.map(i=>`<div class="di ${i.p===i.max?'ok':i.p>0?'part':'no'}"><div class="dh"><span class="dn">${i.nr}</span><span class="dt">${i.text}</span><span class="dp">${i.p}/${i.max}</span></div><div class="da"><span>Eingabe:</span> <code>${esc(i.ans||'–')}</code></div><div class="dm">${i.msg}</div></div>`).join('')}</div>`,[{t:'📄 PDF',f:()=>saveSignPDF({P:r.g.P,R:[r]},r)},{t:'Schließen',p:1}],'wide');
 }
 function keyUI(){const el=$('#key');el.innerHTML=`<span class="kl">Notenschlüssel</span>${KEY.map((v,i)=>`<span class="kc"><i style="background:${NCOL[i+1]}">${i+1}</i>ab ${String(v).replace('.',',')} %</span>`).join('')}<span class="kc"><i style="background:${NCOL[6]}">6</i>darunter</span><button id="ked">Ändern</button>`;
   $('#ked').onclick=()=>modal('Notenschlüssel (nur Prozente)',`<div class="kedit">${KEY.map((v,i)=>`<label><i style="background:${NCOL[i+1]}">${i+1}</i> ab <input type="number" min="0" max="100" step="0.5" value="${v}" data-k="${i}"> %</label>`).join('')}</div><p class="mu">Note 6 gibt es unterhalb der Grenze für die 5.</p>`,[{t:'Standard',f:()=>{KEY=[...KEY_DEF];store.set('tkey',KEY);keyUI();render();}},{t:'Übernehmen',p:1,f:()=>{document.querySelectorAll('.kedit input').forEach(inp=>{KEY[+inp.dataset.k]=parseFloat(inp.value)||0;});store.set('tkey',KEY);keyUI();render();}}]);}
@@ -1375,9 +1375,11 @@ SUBS=SUBS.filter(s=>s&&s.o&&PROBES[s.o.app]);
 if(Object.keys(PROBES).length<2){const st=document.createElement('style');st.textContent='nav.tabs{display:none}';document.head.appendChild(st);}
 
 /* ===== PDF: ein Blatt pro Schüler/-in zum Unterschreiben ===== */
-function askPDF(G){modal('PDF erstellen','<p style="margin-top:0">Was soll in das PDF?</p>',[{t:'Abbrechen'},{t:'Nur Klassenübersicht',f:()=>savePDF(G,false)},{t:'Übersicht + Seite pro Schüler/-in',f:()=>savePDF(G,true)},{t:'🖨 Blätter zum Unterschreiben',p:1,f:()=>saveSignPDF(G)}]);}
-function saveSignPDF(G){
-  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const P=G.P,R=sortRows(G.R);const W=210,M=18,de=v=>String(v).replace('.',',');
+function askPDF(G){modal('PDF erstellen','<p style="margin-top:0">Was soll in das PDF?</p>',[{t:'Abbrechen'},{t:'Nur Klassenübersicht',f:()=>savePDF(G,false)},{t:'Übersicht + Seite pro Schüler/-in',f:()=>savePDF(G,true)},{t:'🖨 Blätter zum Unterschreiben (eine Datei)',p:1,f:()=>saveSignPDF(G)},{t:'📄 Einzeln: Leistungsnachweis_Name.pdf',f:()=>saveEachPDF(G)}]);}
+function saveEachPDF(G){const R=sortRows(G.R);R.forEach((r,i)=>setTimeout(()=>saveSignPDF(G,r),i*700));}
+function lnName(o){return ('Leistungsnachweis_'+(o.student.vor+'_'+o.student.nach)).replace(/\s+/g,'_').replace(/[^A-Za-z0-9ÄÖÜäöüß_-]/g,'').replace(/_+/g,'_').replace(/_$/,'')+'.pdf';}
+function saveSignPDF(G,one){
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const P=G.P,R=one?[one]:sortRows(G.R);const W=210,M=18,de=v=>String(v).replace('.',',');
   const short=t=>{let x=pdfTxt(t);const m=x.match(/^([A-Z]+\d+(?:[–-][A-Z]+\d+)?(?: und [A-Z]+\d+[–-][A-Z]+\d+)?):\s*(.*)$/);let ref=m?m[1]:'',rest=m?m[2]:x;rest=rest.replace(/\s*\([^)]*\)/g,'').replace(/\s+\./g,'.');return [ref,rest];};
   const minPts=th=>{for(let p=0;p<=P.max;p++){if(p/P.max*100>=th)return p;}return P.max;};
   const thr=KEY.map(minPts);
@@ -1402,7 +1404,7 @@ function saveSignPDF(G){
     doc.line(M,y,M+70,y);doc.line(W-M-80,y,W-M,y);doc.setFontSize(8.5);doc.text('Unterschrift Lehrkraft',M,y+4.5);doc.text('Unterschrift eines Erziehungsberechtigten',W-M-80,y+4.5);
     if(!r.g.ok){doc.setFontSize(8);doc.setTextColor(180,35,24);doc.text('Hinweis: Die Abgabe-Datei wurde nach dem Abgeben verändert.',M,y+14);doc.setTextColor(0);}
   });
-  const fn='Unterschrift_'+(P.short||'LN').replace(/[^A-Za-z0-9ÄÖÜäöü]/g,'')+'.pdf';
+  const fn=one?lnName(one.s.o):'Unterschrift_'+(P.short||'LN').replace(/[^A-Za-z0-9ÄÖÜäöü]/g,'')+'.pdf';
   try{const url=URL.createObjectURL(doc.output('blob'));const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('📄 PDF gespeichert');}catch(e){toast('PDF konnte nicht gespeichert werden');}
 }
 
