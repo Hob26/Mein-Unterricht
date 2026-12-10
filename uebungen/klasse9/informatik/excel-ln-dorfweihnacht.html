@@ -1645,7 +1645,7 @@ if(typeof PROBES!=='undefined')PROBES[PROBE_APP]={app:PROBE_APP,short:'LN Dorfwe
 /* =====================================================================
    ÜBUNGSPROBE – SCHÜLER-ANSICHT (überschreibt Trainer-Funktionen)
    ===================================================================== */
-const UPLOAD_URL='';
+const UPLOAD_URL='https://schulerinchnach-my.sharepoint.com/:f:/g/personal/t_horn_schule-rinchnach_de/IgAMkfdkeI2ZQZfJf1V7W69JAfBHhl2IkqtTeH-Us-IIYIM';
 let STUDENT=store.get('student',{vor:'',nach:'',klasse:''});
 let DLNS=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DLNS=d;}).catch(()=>{});}catch(e){}
 function probeFile(){const s=STUDENT;return (PROBE_FILEPREFIX+(s.klasse?s.klasse+'_':'')+s.nach+'_'+s.vor).replace(/[^A-Za-z0-9ÄÖÜäöüß_-]+/g,'_')+'.json';}
@@ -1708,7 +1708,8 @@ function renderDone(o){
      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="dl">💾 Abgabe-Datei speichern</button></div>
      <div class="sd" style="margin-top:8px;font-size:12.5px">Speichern klappt nicht? <a id="cp" style="color:#555;text-decoration:underline;cursor:pointer">Abgabe-Code kopieren</a> und deiner Lehrkraft geben (z. B. in OneNote einfügen).</div>
      <div id="dlok" class="fbx ok" style="display:none;margin-top:10px">✔ Gespeichert – jetzt Schritt 2!</div></div></div>
-   <div class="step"><div class="sn">2</div><div><b>Datei hochladen</b><div class="sd">Öffne den Upload-Link, den deine Lehrkraft in <b>OneNote</b> bereitgestellt hat. Wähle dort deine gespeicherte Datei aus (meist im Ordner <b>Downloads</b>) und lade sie hoch.</div>
+   <div class="step"><div class="sn">2</div><div><b>Datei hochladen</b><div class="sd">Klicke auf den Knopf. Es öffnet sich die Upload-Seite deiner Lehrkraft. Wähle dort deine gespeicherte Datei aus (meist im Ordner <b>Downloads</b>) und lade sie hoch.</div>
+     <a class="btn upl" href="${UPLOAD_URL}" target="_blank" rel="noopener">📤 Datei hochladen</a>
      <div class="sd" style="margin-top:8px">Erst wenn dort „Hochgeladen“ erscheint, ist deine Abgabe angekommen.</div></div></div>
    <p style="color:#888;font-size:12px;margin-top:22px">Der Leistungsnachweis ist abgegeben und kann nicht mehr bearbeitet werden. <a id="newp" style="color:#888;text-decoration:underline;cursor:pointer">Neu beginnen (nur nach Absprache mit der Lehrkraft)</a></p></div></div></div>`;
   $('#dl').onclick=()=>saveSubmission(o);
