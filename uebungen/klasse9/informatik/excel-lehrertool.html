@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lehrertool · Leistungsnachweis korrigieren</title>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lehrertool · Leistungsnachweise korrigieren</title>
 <style>
 :root{--ink:#17231d;--mu:#6b7a72;--line:#e5e9e7;--bg:#f5f7f6;--g:#15803d;--g2:#0f5132}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
@@ -53,7 +53,7 @@ code{background:#f1f4f2;border:1px solid #e1e7e3;border-radius:5px;padding:0 5px
 .kedit{display:flex;flex-direction:column;gap:8px}.kedit label{display:flex;align-items:center;gap:8px}.kedit input{width:80px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:24px;font-weight:600;z-index:120;display:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 </style></head><body>
-<header><div class="in"><div class="ic">✓</div><div><h1>Leistungsnachweis korrigieren</h1><p>Informatik · Klasse 9 · Lehrertool – Abgaben hineinziehen, die Korrektur passiert automatisch.</p></div><a href="#" onclick="lockOut();location.reload();return false;" style="margin-left:auto;color:#fff;opacity:.85;font-size:13px;text-decoration:underline">🔒 Abmelden</a></div></header>
+<header><div class="in"><div class="ic">✓</div><div><h1>Leistungsnachweise korrigieren</h1><p>Informatik · Klasse 9 · Lehrertool – Abgaben hineinziehen, die Korrektur passiert automatisch.</p></div><a href="#" onclick="lockOut();location.reload();return false;" style="margin-left:auto;color:#fff;opacity:.85;font-size:13px;text-decoration:underline">🔒 Abmelden</a></div></header>
 <div class="wrap"><div id="key"></div><main id="main"></main></div><div id="toast"></div>
 <script>/** @license
  *
@@ -1160,7 +1160,7 @@ const QT={
     grade:X=>{const d5=X.cell('D5');const r=gradeFill(X,range('D',4,9),'=WENN(B4>=15;$G$4;0)',{need:['WENN'],maxFirst:2,maxRest:2,accept:(v,ev)=>ev===0?(eq(v,0)||typeof v==='string'):eq(v,ev),extra:X=>{const c=X.cell('D4');return c&&c.f&&!/G\$?4/.test(c.f)?'Nimm den Gutschein aus der Zelle G4 statt 3 einzutippen.':null;}});if(d5&&d5.f&&/G5/.test(d5.f))r.msg+=' G4 ist beim Ausfüllen mitgerutscht (G5 …) – nutze <code>$G$4</code>.';return r;}}]}
 };
 /* abgetippt nur, wenn mehr Zellen getippt als ausgefüllt wurden (Vorab-Versuche/Löschen werden nicht bestraft) */
-function onlyTyped(X,cells){let t=0,f=0;for(const k of cells){const c=X.cell(k);if(!c)continue;if(c.src==='typed')t++;else if(c.src==='fill')f++;}return t>f;}
+function onlyTyped(X,cells){let t=0,f=0;for(const k of cells){const c=X.cell(k);if(!c)continue;if(c.src==='typed')t++;else if(c.src==='fill')f++;}return t>0&&f===0;}
 function qtVals(X,cells,vals,max,copyHint){
   let ok=0;for(let i=0;i<cells.length;i++)if(X.disp(cells[i]).trim().toLowerCase()===String(vals[i]).toLowerCase())ok++;
   if(ok===cells.length){const typed=onlyTyped(X,cells.slice(1));return typed?{p:max-1,msg:'Richtig, aber abgetippt statt mit dem Ausfüllkästchen.'}:{p:max,msg:'Richtig ausgefüllt.'};}
@@ -1184,6 +1184,56 @@ function getEditText(cell){
   switch(cell.fmt){case 'date':case 'datelong':return fmtDate(v);case 'time':return fmtTime(v,true);case 'datetime':return fmtDate(v)+' '+fmtTime(v,true);case 'percent':return fmtGeneral(v*100)+'%';default:return fmtGeneral(v);}
 }
 const PROBES={};
+{
+/* =====================================================================
+   1. LEISTUNGSNACHWEIS „KLOUSTERER DORFWEIHNACHT“ – alle 5 Bereiche, 13 Aufgaben, 20 Punkte
+   ===================================================================== */
+const PROBE_APP='excel-ln-grundlagen-9';const PROBE_VERSION=4;
+const PROBE_TITLE='1. Leistungsnachweis',PROBE_SUBTITLE='Klousterer Dorfweihnacht',PROBE_INTRO='zur Klousterer Dorfweihnacht',PROBE_FILEPREFIX='Excel-LN-Dorfweihnacht_',PROBE_START='A6';
+const PROBE_TOOLS=['undo','autosum','fx'];
+const PROBE_TOPICS={grund:'Rechnen & SUMME',auto:'Autoausfüllen',anzahl:'ANZAHL & Co.',datum:'Datum',wenn:'WENN-Funktion'};
+const LN_START=serial(2026,12,12);
+function buildProbeDef(){
+  const d={A1:T1('Klousterer Dorfweihnacht – Stand der Klasse 9'),A2:{v:'Verkaufszahlen vom letzten Jahr',i:true},
+    A3:H('Nr.'),B3:H('Artikel'),C3:H('Preis'),D3:H('Verkauft (Stück)'),E3:H('Einnahmen'),F3:H('Bewertung'),A4:{v:1,al:'center'},A5:{v:2,al:'center'},
+    A13:{v:'Bei Bratwurst und Basteleien fehlt die Strichliste vom letzten Jahr.',i:true},
+    H3:H('Auswertung'),I3:H(''),H4:'Verkaufte Stück insgesamt',H5:'Anzahl der Artikel',H6:'Artikel mit Verkaufszahl',H7:'Artikel ohne Verkaufszahl',
+    H8:'Einnahmen insgesamt',H9:'Kosten für den Einkauf',I9:160,H10:'Gewinn',
+    H12:'Heute',H13:'Beginn der Dorfweihnacht (Samstag)',I13:{v:LN_START,fmt:'date'},H14:'Tage bis zur Dorfweihnacht'};
+  [['Plätzchen',2.5,34],['Kinderpunsch',1.5,52],['Waffeln',2,41],['Bratwurst',3,null],['Adventskranz',12,6],['Lose',1,75],['Kerzen',4,9],['Basteleien',5,null]]
+    .forEach((x,i)=>{const r=4+i;d['B'+r]=x[0];d['C'+r]=x[1];if(x[2]!=null)d['D'+r]={v:x[2],al:'center'};});
+  return{id:'probe',v:PROBE_VERSION,title:'Leistungsnachweis',file:'Klousterer_Dorfweihnacht.xlsx',sheets:[{name:'Dorfweihnacht',cols:10,rows:18,w:{A:40,B:110,C:80,D:115,E:95,F:100,G:16,H:250,I:100},data:d}]};
+}
+const isEur=(X,k)=>{const c=X.cell(k);return !!(c&&c.fmt==='currency')||String(X.disp(k)).includes('€');};
+function lnEuro(cells,label){return X=>{const bad=cells.filter(k=>!isEur(X,k));return bad.length?{p:0,msg:label+' nicht vollständig im Euro-Format (z. B. '+bad[0]+').'}:{p:1,msg:'Richtig als Währung formatiert.'};};}
+function lnWenn(X){return gradeFill(X,range('F',4,11),'=WENN(D4>=40;"Renner";"Ladenhüter")',{need:['WENN'],maxFirst:2,maxRest:1});}
+function lnTage(X){const c=X.cell('I14'),v=X.val('I14'),ev=X.val('I13')-todaySerial();
+  if(X.isEmpty('I14'))return{p:0,msg:'Nicht bearbeitet. Lösung: <code>=I13-I12</code>, Format <b>Standard</b>'};
+  if(!c.f||!eq(v,ev))return{p:0,msg:(eq(v,-ev)?'Andersherum gerechnet. ':'Falsch. ')+'Lösung: <code>=I13-I12</code> (oder <code>=I13-HEUTE()</code>), Format <b>Standard</b>'};
+  if(isDateF(c.fmt))return{p:1,msg:'Richtig gerechnet, aber als Datum angezeigt (−1 P.). Das Format muss <b>Standard</b> oder <b>Zahl</b> sein.'};
+  return{p:2,msg:'Richtig – '+ev+' Tage.'};}
+const PROBE_ITEMS=[
+  {id:'w1',topic:'auto',max:1,cell:'A6',text:'<b>A4–A11:</b> Nummeriere die Artikel von 1 bis 8. Verwende dafür das <b>Ausfüllkästchen</b>.',
+   grade:X=>qtVals(X,range('A',4,11),[1,2,3,4,5,6,7,8],1,'Markiere zuerst <b>A4 und A5</b> zusammen, dann ziehen.')},
+  {id:'w2',topic:'grund',max:1,cell:'C4',text:'<b>C4–C11:</b> Stelle die Preise im <b>Euro-Format</b> dar (z. B. 2,50 €).',grade:lnEuro(range('C',4,11),'Die Preise sind')},
+  {id:'w3',topic:'grund',max:2,cell:'E4',text:'<b>E4–E11:</b> Berechne mit einer <b>Formel</b> die Einnahmen jedes Artikels (Preis mal verkaufte Stück). Schreibe die Formel in E4 und übertrage sie bis E11.',
+   grade:X=>gradeFill(X,range('E',4,11),'=C4*D4',{need:[],maxFirst:1,maxRest:1})},
+  {id:'w4',topic:'wenn',max:3,cell:'F4',text:'<b>F4–F11:</b> Bewerte jeden Artikel mit der <b>WENN-Funktion</b>: Wurden <b>mindestens 40 Stück</b> verkauft, soll „Renner“ erscheinen, sonst „Ladenhüter“. Schreibe die Formel in F4 und übertrage sie bis F11.',grade:lnWenn},
+  {id:'w5',topic:'grund',max:1,cell:'I4',text:'<b>I4:</b> Berechne mit <b>SUMME</b>, wie viele Stück insgesamt verkauft wurden. Zähle dafür alle verkauften Stück aus Spalte D zusammen (Plätzchen, Punsch, Waffeln …).',grade:X=>gradeF(X,'I4','=SUMME(D4:D11)',{max:1,constPts:0})},
+  {id:'w6',topic:'anzahl',max:2,cell:'I5',text:'<b>I5:</b> Ermittle mit einer <b>Funktion</b>, wie viele verschiedene Artikel ihr angeboten habt (Spalte B).',grade:X=>gradeF(X,'I5','=ANZAHL2(B4:B11)',{need:['ANZAHL2'],constPts:0})},
+  {id:'w7',topic:'anzahl',max:2,cell:'I6',text:'<b>I6:</b> Ermittle mit einer <b>Funktion</b>, bei wie vielen Artikeln eine Verkaufszahl eingetragen ist (Spalte D).',grade:X=>gradeF(X,'I6','=ANZAHL(D4:D11)',{need:['ANZAHL','ANZAHL2'],constPts:0})},
+  {id:'w8',topic:'anzahl',max:2,cell:'I7',text:'<b>I7:</b> Ermittle mit einer <b>Funktion</b>, bei wie vielen Artikeln die Verkaufszahl fehlt (Spalte D).',grade:X=>gradeF(X,'I7','=ANZAHLLEEREZELLEN(D4:D11)',{need:['ANZAHLLEEREZELLEN'],constPts:0})},
+  {id:'w9',topic:'grund',max:1,cell:'I8',text:'<b>I8:</b> Berechne mit einer <b>Formel</b> die Einnahmen insgesamt (alle Einnahmen aus Spalte E).',grade:X=>gradeF(X,'I8','=SUMME(E4:E11)',{max:1,constPts:0})},
+  {id:'w10',topic:'grund',max:1,cell:'I10',text:'<b>I10:</b> Berechne mit einer <b>Formel</b> den Gewinn: Einnahmen insgesamt minus Kosten für den Einkauf.',grade:X=>gradeF(X,'I10','=I8-I9',{max:1,constPts:0})},
+  {id:'w11',topic:'grund',max:1,cell:'I8',text:'<b>I8–I10:</b> Stelle die Einnahmen insgesamt, die Kosten für den Einkauf und den Gewinn im <b>Euro-Format</b> dar.',grade:lnEuro(['I8','I9','I10'],'Die Beträge in I8–I10 sind')},
+  {id:'w12',topic:'datum',max:1,cell:'I12',text:'<b>I12:</b> Füge das heutige Datum mit einer <b>Funktion</b> ein, sodass es immer aktuell ist.',
+   grade:X=>{const c=X.cell('I12');if(c&&c.f&&fnUsed(c.f,'HEUTE'))return{p:1,msg:'Richtig: <code>=HEUTE()</code>'};return{p:0,msg:X.isEmpty('I12')?'Nicht bearbeitet. Lösung: <code>=HEUTE()</code>':'Ändert sich nicht von selbst. Lösung: <code>=HEUTE()</code>'};}},
+  {id:'w13',topic:'datum',max:2,cell:'I14',text:'<b>I14:</b> Berechne mit einer <b>Formel</b>, wie viele Tage es noch bis zum Beginn der Dorfweihnacht (I13) sind. Das Ergebnis soll als <b>Zahl</b> erscheinen, nicht als Datum.',grade:lnTage}
+];
+const PROBE_MAX=PROBE_ITEMS.reduce((a,b)=>a+b.max,0);
+function probeSig(o){const s=JSON.stringify([o.app,o.v,o.student,o.today,o.submitted,o.cells,o.saved])+'|wm9#ln1';let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h.toString(16);}
+if(typeof PROBES!=='undefined')PROBES[PROBE_APP]={app:PROBE_APP,short:'LN Dorfweihnacht',title:PROBE_TITLE+' ('+PROBE_SUBTITLE+')',buildDef:buildProbeDef,items:PROBE_ITEMS,max:PROBE_MAX,sig:probeSig,topics:PROBE_TOPICS};
+}
 {
 /* =====================================================================
    TESTPROBE „BÜCHERFLOHMARKT“ – 6 Aufgaben, 10 Punkte
@@ -1213,9 +1263,8 @@ const PROBE_ITEMS=[
 ];
 const PROBE_MAX=PROBE_ITEMS.reduce((a,b)=>a+b.max,0);
 function probeSig(o){const s=JSON.stringify([o.app,o.v,o.student,o.today,o.submitted,o.cells])+'|bfm9#t2';let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h.toString(16);}
-if(typeof PROBES!=='undefined')PROBES[PROBE_APP]={app:PROBE_APP,short:'Leistungsnachweis',title:PROBE_TITLE+' „'+PROBE_SUBTITLE+'“',buildDef:buildProbeDef,items:PROBE_ITEMS,max:PROBE_MAX,sig:probeSig,topics:PROBE_TOPICS};
+if(typeof PROBES!=='undefined')PROBES[PROBE_APP]={app:PROBE_APP,short:'Bücherflohmarkt (alt)',title:PROBE_TITLE+' „'+PROBE_SUBTITLE+'“',buildDef:buildProbeDef,items:PROBE_ITEMS,max:PROBE_MAX,sig:probeSig,topics:PROBE_TOPICS};
 }
-
 /* =====================================================================
    LEHRERTOOL v2 – automatische Korrektur, übersichtlich
    ===================================================================== */
@@ -1355,6 +1404,38 @@ const __renderPDF=render;
 render=function(){__renderPDF();const c=$('#csv');if(c&&!$('#pdf')){const b=document.createElement('button');b.id='pdf';b.textContent='📄 PDF';b.style.cssText='background:#217346;color:#fff;border-color:#217346;font-weight:600';c.before(b);const G=groups().find(x=>x.P.app===TAB);b.onclick=()=>askPDF(G);}};
 SUBS=SUBS.filter(s=>s&&s.o&&PROBES[s.o.app]);
 if(Object.keys(PROBES).length<2){const st=document.createElement('style');st.textContent='nav.tabs{display:none}';document.head.appendChild(st);}
+
+/* ===== PDF: ein Blatt pro Schüler/-in zum Unterschreiben ===== */
+function askPDF(G){modal('PDF erstellen','<p style="margin-top:0">Was soll in das PDF?</p>',[{t:'Abbrechen'},{t:'Nur Klassenübersicht',f:()=>savePDF(G,false)},{t:'Übersicht + Seite pro Schüler/-in',f:()=>savePDF(G,true)},{t:'🖨 Blätter zum Unterschreiben',p:1,f:()=>saveSignPDF(G)}]);}
+function saveSignPDF(G){
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const P=G.P,R=sortRows(G.R);const W=210,M=18,de=v=>String(v).replace('.',',');
+  const short=t=>{let x=pdfTxt(t);const m=x.match(/^([A-Z]+\d+(?:[–-][A-Z]+\d+)?(?: und [A-Z]+\d+[–-][A-Z]+\d+)?):\s*(.*)$/);let ref=m?m[1]:'',rest=m?m[2]:x;rest=rest.replace(/\s*\([^)]*\)/g,'').replace(/\s+\./g,'.');return [ref,rest];};
+  const minPts=th=>{for(let p=0;p<=P.max;p++){if(p/P.max*100>=th)return p;}return P.max;};
+  const thr=KEY.map(minPts);
+  R.forEach((r,ix)=>{if(ix)doc.addPage();const o=r.s.o;let y=16;
+    doc.setDrawColor(0);doc.setLineWidth(.4);doc.rect(M,y,W-2*M,22);doc.line(M,y+11,W-M,y+11);doc.line(W-M-55,y,W-M-55,y+22);
+    doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(pdfTxt(P.title),M+3,y+7.5);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Fach: Informatik · Klasse 9',W-M-52,y+5);doc.text('Thema: Excel Grundlagen',W-M-52,y+9.3);
+    doc.setFontSize(10);doc.text('Name: ',M+3,y+18);doc.setFont('helvetica','bold');doc.text(pdfTxt(o.student.vor+' '+o.student.nach),M+16,y+18);doc.setFont('helvetica','normal');
+    doc.text('Datum: '+new Date(o.saved||o.submitted).toLocaleDateString('de-DE'),W-M-52,y+18);
+    y+=30;
+    doc.autoTable({startY:y,margin:{left:M,right:M},theme:'grid',head:[['Nr.','Aufgabe','Zelle','erreicht','möglich']],
+      body:r.g.items.map(i=>{const [ref,t]=short(i.text);return [String(i.nr),t,ref,de(i.p),String(i.max)];}).concat([[{content:'Gesamt',colSpan:3,styles:{fontStyle:'bold',halign:'right'}},{content:de(r.g.pts),styles:{fontStyle:'bold'}},{content:String(P.max),styles:{fontStyle:'bold'}}]]),
+      styles:{fontSize:9.5,cellPadding:2,lineColor:[0,0,0],lineWidth:.2,textColor:[0,0,0],valign:'middle'},headStyles:{fillColor:[230,230,230],textColor:[0,0,0],fontStyle:'bold'},
+      columnStyles:{0:{cellWidth:11,halign:'center'},2:{cellWidth:30,fontSize:8.5},3:{cellWidth:19,halign:'center'},4:{cellWidth:19,halign:'center'}}});
+    y=doc.lastAutoTable.finalY+8;
+    y+=4;
+    // Punkte + Note (handschriftlich)
+    doc.setFontSize(11);doc.text('Punkte:',M,y+8);doc.setFont('helvetica','bold');doc.text(de(r.g.pts)+' / '+P.max,M+17,y+8);doc.setFont('helvetica','normal');
+    doc.text('Note:',W-M-62,y+8);doc.setLineWidth(.5);doc.rect(W-M-48,y,30,13);
+    
+    y+=34;doc.setLineWidth(.3);doc.setFontSize(10);
+    doc.line(M,y,M+70,y);doc.line(W-M-80,y,W-M,y);doc.setFontSize(8.5);doc.text('Unterschrift Lehrkraft',M,y+4.5);doc.text('Unterschrift eines Erziehungsberechtigten',W-M-80,y+4.5);
+    if(!r.g.ok){doc.setFontSize(8);doc.setTextColor(180,35,24);doc.text('Hinweis: Die Abgabe-Datei wurde nach dem Abgeben verändert.',M,y+14);doc.setTextColor(0);}
+  });
+  const fn='Unterschrift_'+(P.short||'LN').replace(/[^A-Za-z0-9ÄÖÜäöü]/g,'')+'.pdf';
+  try{const url=URL.createObjectURL(doc.output('blob'));const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('📄 PDF gespeichert');}catch(e){toast('PDF konnte nicht gespeichert werden');}
+}
 
 /* ===== Lehrer-Code (einfache Sperre, kein echter Schutz) ===== */
 const LOCK_HASH='313e12d2';
