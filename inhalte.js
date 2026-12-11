@@ -23,7 +23,7 @@ const KLASSEN = {
       { name: "Mathematik", ordner: "mathe", bild: "bilder/mathe5.jpg", farbe: "#9CC3F5", themen: [
         { titel: "Große Zahlen", uebungen: [] },
         { titel: "Geometrie 1", uebungen: [] },
-        { titel: "Längen", uebungen: [ ["Längen schätzen und messen", "laengen-schaetzen-und-messen.html"], ] },
+        { titel: "Längen", uebungen: [ ["Längen schätzen und messen", "laengen-schaetzen-und-messen.html"], ["Knobelecke Längen (schwer)", "laengen-knobelecke-schwer.html", "🏆", "Extra"], ] },
       ] },
       { name: "Deutsch", ordner: "deutsch", bild: "bilder/deutsch5.jpg", farbe: "#E8D3A2", themen: [
       ] },
