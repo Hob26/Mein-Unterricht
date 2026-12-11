@@ -2072,7 +2072,7 @@ renderHome();
 </script>
 <script>
 /* ===== Lehrer-Code (einfache Sperre, kein echter Schutz) ===== */
-const LOCK_HASH='913cd221';
+const LOCK_HASH='53e9ffba';
 function lockHash(s){let h=2166136261>>>0;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}return h.toString(16);}
 function lockOpen(){try{return sessionStorage.getItem('inf9_ln_dorfweihnacht')==='1'||localStorage.getItem('inf9_ln_dorfweihnacht')==='1';}catch(e){return false;}}
 function lockAsk(onOk,onCancel){
