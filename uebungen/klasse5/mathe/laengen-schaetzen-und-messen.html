@@ -204,6 +204,10 @@ function stationen() {
     b.onclick = () => { aktiv = i; oeffne(); };
     nav.append(b);
   });
+  const kn = el("button", "kachel offen", `<span class="ic">🏆</span><span class="n">Extra</span><span class="t">Knobelecke (schwer)</span><span class="pk"><small>20 Aufgaben zu allen Themen</small></span>`);
+  kn.type = "button"; kn.style.background = "#b2540a"; kn.setAttribute("aria-label", "Extra: Knobelecke schwer, 20 Aufgaben zu allen Themen");
+  kn.onclick = () => { location.href = "laengen-knobelecke-schwer.html"; };
+  nav.append(kn);
 }
 function oeffne() {
   $("uebersicht").hidden = true; $("arbeit").hidden = false; knobelOffen = false;
