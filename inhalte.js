@@ -24,6 +24,7 @@ const KLASSEN = {
         { titel: "Große Zahlen", uebungen: [] },
         { titel: "Geometrie 1", uebungen: [] },
         { titel: "Längen", uebungen: [ ["Längen schätzen und messen", "laengen-schaetzen-und-messen.html"], ] },
+        { titel: "Rechenbegriffe", uebungen: [ ["Die Rechenbegriffe", "rechenbegriffe.html"], ] },
       ] },
       { name: "Deutsch", ordner: "deutsch", bild: "bilder/deutsch5.jpg", farbe: "#E8D3A2", themen: [
       ] },
