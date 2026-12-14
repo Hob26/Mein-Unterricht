@@ -189,7 +189,7 @@ const hat = (nr, k) => !!(haken[nr] && haken[nr][k]);
 const station = (nr) => DATEN.find((x) => x.nr === nr);
 const alleHaken = (nr) => station(nr).schritte.every((k) => hat(nr, k));
 /* Freigegebene Stationen. Weitere hier eintragen, z. B. ["4.1", "4.2"]. */
-const FREI = ["4.1", "4.2", "4.3", "4.4"];
+const FREI = ["4.1"];
 let aktiv = 0; let schritt = 0, knobelOffen = false;
 const stand = DATEN.map(() => ({ stufe: null }));
 const $ = (id) => document.getElementById(id);
