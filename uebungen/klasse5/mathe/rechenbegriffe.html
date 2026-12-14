@@ -206,8 +206,9 @@ function stationen() {
     b.onclick = () => { aktiv = i; oeffne(); };
     nav.append(b);
   });
-  const kn = el("button", "kachel offen", `<span class="ic">🏆</span><span class="n">Extra</span><span class="t">Knobelecke (schwer)</span><span class="pk"><small>20 Aufgaben zu allen Themen</small></span>`);
-  kn.type = "button"; kn.style.background = "#b2540a"; kn.setAttribute("aria-label", "Extra: Knobelecke schwer, 20 Aufgaben zu allen Themen");
+  const knOffen = FREI.includes("4.4");
+  const kn = el("button", "kachel" + (knOffen ? " offen" : ""), `<span class="ic">🏆</span><span class="n">Extra</span><span class="t">Knobelecke (schwer)</span><span class="pk"><small>${knOffen ? "20 Aufgaben zu allen Themen" : "🔒 kommt später"}</small></span>`);
+  kn.type = "button"; kn.disabled = !knOffen; if (knOffen) kn.style.background = "#b2540a"; kn.setAttribute("aria-label", "Extra: Knobelecke schwer, 20 Aufgaben zu allen Themen");
   kn.onclick = () => { location.href = "rechenbegriffe-knobelecke-schwer.html"; };
   nav.append(kn);
 }
