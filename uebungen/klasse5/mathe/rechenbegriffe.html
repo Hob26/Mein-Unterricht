@@ -211,7 +211,7 @@ function stationen() {
   kn.type = "button"; kn.disabled = !knOffen; if (knOffen) kn.style.background = "#b2540a"; kn.setAttribute("aria-label", "Extra: Knobelecke schwer, 20 Aufgaben zu allen Themen");
   kn.onclick = () => { location.href = "rechenbegriffe-knobelecke-schwer.html"; };
   nav.append(kn);
-  const tr = el("button", "kachel offen", `<span class="ic">🏁</span><span class="n">Zusatz</span><span class="t">Tafel-Rallye Plus und Minus</span><span class="pk"><small>2 Teams · 25 Sekunden je Aufgabe</small></span>`);
+  const tr = el("button", "kachel offen", `<span class="ic">🏁</span><span class="n">Zusatz</span><span class="t">Tafel-Rallye Plus und Minus</span><span class="pk"><small>2 Teams · 15 Sekunden je Aufgabe</small></span>`);
   tr.type = "button"; tr.style.background = "#14803c"; tr.setAttribute("aria-label", "Zusatz: Tafel-Rallye Plus und Minus, Spiel für zwei Teams");
   tr.onclick = () => { location.href = "rechenbegriffe-tafel-rallye.html"; };
   nav.append(tr);

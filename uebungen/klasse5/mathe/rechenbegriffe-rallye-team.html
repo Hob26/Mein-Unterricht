@@ -176,7 +176,7 @@ function aufl(d) {
 }
 function startUhr() {
   stopUhr();
-  const male = () => { $("balken").style.transform = `scaleX(${Math.max(rest, 0) / 25})`; $("balken").style.background = rest > 10 ? "var(--gr)" : rest > 5 ? "var(--or)" : "#c0392b"; };
+  const male = () => { $("balken").style.transform = `scaleX(${Math.max(rest, 0) / 15})`; $("balken").style.background = rest > 10 ? "var(--gr)" : rest > 5 ? "var(--or)" : "#c0392b"; };
   male(); uhr = setInterval(() => { rest--; male(); if (rest <= 0) { stopUhr(); sperren(); } }, 1000);
 }
 function stopUhr() { clearInterval(uhr); uhr = null; }

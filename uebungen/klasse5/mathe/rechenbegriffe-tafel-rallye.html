@@ -92,7 +92,7 @@ main{max-width:1280px;margin:0 auto;padding:12px clamp(12px,3vw,28px) 24px}
 
 <div class="over" id="start"><div class="box">
   <h2>Tafel-Rallye: Plus und Minus</h2>
-  <p>2 Teams · 16 Aufgaben · je <b>25 Sekunden</b>. Jedes Team scannt seinen QR-Code mit <b>einem</b> iPad – egal in welchem WLAN.</p>
+  <p>2 Teams · 16 Aufgaben · je <b>15 Sekunden</b>. Jedes Team scannt seinen QR-Code mit <b>einem</b> iPad – egal in welchem WLAN.</p>
   <div id="qrs">
     <div class="qr a"><input id="ia" value="Team Fenster" aria-label="Name Team 1"><div class="bild" id="qa"></div><span class="st" id="sa">wartet auf iPad …</span></div>
     <div class="qr b"><input id="ib" value="Team Tür" aria-label="Name Team 2"><div class="bild" id="qb"></div><span class="st" id="sb">wartet auf iPad …</span></div>
@@ -2406,7 +2406,7 @@ var qrcode = function() {
 <script>
 {
 const $ = (id) => document.getElementById(id);
-const ZEIT = 25, PRAEFIX = "mu-rallye-pm-";
+const ZEIT = 15, PRAEFIX = "mu-rallye-pm-";
 const WORT = ["Summand", "Summe", "Minuend", "Subtrahend", "Differenz"];
 const RF = ["👍 richtig", "👎 falsch"];
 // Auswahl: opts + ok. Zahl: ans (wird auf dem iPad eingetippt), l = Lösung zum Anzeigen.
