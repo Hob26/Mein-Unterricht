@@ -50,6 +50,9 @@ button:focus-visible,canvas:focus-visible{outline:3px solid var(--rust);outline-
 .pq .out{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .pq .code{font:900 2.2rem var(--body);font-variant-numeric:tabular-nums;color:var(--blue);background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:2px 18px;min-width:3.2em;text-align:center}
 .ruler{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums}
+.typetitel{text-align:center;margin:4px auto 8px;padding:8px 16px;background:var(--card);border:2px solid var(--line);border-radius:12px;max-width:92%}
+.typetitel span{display:block;font:800 .8rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.typetitel b{display:block;font:700 clamp(1.2rem,2.6vw,1.7rem) var(--display);color:var(--ink)}
 .typeimg{display:block;max-width:100%;max-height:52vh;margin:6px auto;border-radius:10px;border:1px solid var(--line)}
 /* ---------- Schritt 1: Hefteintrag abschreiben (vor dem Explorer) ---------- */
 .heft{position:fixed;inset:0;z-index:5000;background:var(--paper);overflow:auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 110px max(16px,env(safe-area-inset-left,0px))}
@@ -106,7 +109,7 @@ button:focus-visible,canvas:focus-visible{outline:3px solid var(--rust);outline-
   </header>
   <div class="grid2">
     <div class="stage" id="stageMap"><canvas id="map" width="1500" height="1494" aria-label="Karte von Bayern mit Planquadraten"></canvas></div>
-    <div class="stage" id="stageType" hidden><img id="typeImg" class="typeimg" alt=""></div>
+    <div class="stage" id="stageType" hidden><div class="typetitel"><span>Titel der Karte</span><b id="typeTitle"></b></div><img id="typeImg" class="typeimg" alt=""></div>
     <div class="side">
       <section id="t-grid" class="side">
         <div class="box">
@@ -258,7 +261,7 @@ function step2(it){var km=it.cm*20,m=document.getElementById("sMsg");
     document.getElementById("sScore").textContent="⭐ "+SQ.score;nextBtn("sNext",SQ.i+1>=SQ.list.length);});}
 document.getElementById("sNext").onclick=function(){SQ.i++;if(SQ.i<SQ.list.length)showS();else{st.marks=[];st.pts=[];draw();document.getElementById("sStep").textContent="";finish("s",SQ.score,SQ.list.length*2,"startScale");}};
 /* ---------- Kartenarten ---------- */
-var TYPES=[{img:MAP,a:"Physische Karte",e:"Sie zeigt Berge, Flüsse und Höhen."},{img:POL,a:"Politische Karte",e:"Sie zeigt Grenzen und Gebiete – hier die Regierungsbezirke Bayerns."},{img:DEN,a:"Thematische Karte",e:"Sie zeigt ein Thema – hier, wie viele Menschen wo wohnen (Bevölkerungsdichte)."}];
+var TYPES=[{img:MAP,ti:"Bayern – Gebirge, Flüsse und Höhen",a:"Physische Karte",e:"Sie zeigt Berge, Flüsse und Höhen."},{img:POL,ti:"Bayern – Grenzen der Regierungsbezirke",a:"Politische Karte",e:"Sie zeigt Grenzen und Gebiete – hier die Regierungsbezirke Bayerns."},{img:DEN,ti:"Bayern – Wie viele Menschen wohnen wo? (Bevölkerungsdichte)",a:"Thematische Karte",e:"Sie zeigt ein Thema – hier, wie viele Menschen wo wohnen (Bevölkerungsdichte)."}];
 var KQ=[{q:"Wo findest du, was die Farben und Zeichen einer Karte bedeuten?",a:["In der Legende","Im Maßstab","Im Nordpfeil"],r:0,e:"Die Legende erklärt Farben und Zeichen."},
  {q:"Was zeigt dir der Maßstab?",a:["Wie weit es in echt ist","Wo Norden ist","Wie die Karte heißt"],r:0,e:"Mit dem Maßstab kannst du Entfernungen messen."},
  {q:"Wo ist auf den meisten Karten Norden?",a:["Oben","Unten","Links"],r:0,e:"Norden ist fast immer oben – der Nordpfeil zeigt es."},
@@ -268,7 +271,7 @@ function startTypes(){var l=shuffle(TYPES.slice()).map(function(t){return {type:
 function showT(){var it=TQ.list[TQ.i],im=document.getElementById("typeImg");
   document.getElementById("tNum").textContent="Frage "+(TQ.i+1)+" von "+TQ.list.length;document.getElementById("tScore").textContent="⭐ "+TQ.score;document.getElementById("tProg").style.width=(TQ.i/TQ.list.length*100)+"%";
   var m=document.getElementById("tMsg");m.textContent="";m.className="msg";document.getElementById("tNext").hidden=true;
-  if(it.type==="img"){im.src=it.t.img;im.alt="Kartenbeispiel";document.getElementById("tText").textContent="Welche Kartenart ist das?";var opts=["Physische Karte","Politische Karte","Thematische Karte"];
+  if(it.type==="img"){document.getElementById("typeTitle").textContent=it.t.ti;im.src=it.t.img;im.alt="Karte: "+it.t.ti;document.getElementById("tText").textContent="Lies den Titel und schau dir die Karte an. Welche Kartenart ist das?";var opts=["Physische Karte","Politische Karte","Thematische Karte"];
     answer("tAns",opts,opts.indexOf(it.t.a),function(ok){if(ok)TQ.score++;m.className="msg "+(ok?"ok":"bad");m.textContent=(ok?"Richtig! ":"Nicht ganz. ")+"Das ist eine "+it.t.a+". "+it.t.e;document.getElementById("tScore").textContent="⭐ "+TQ.score;nextBtn("tNext",TQ.i+1>=TQ.list.length);});}
   else{var order=shuffle([0,1,2]);document.getElementById("tText").textContent=it.k.q;
     answer("tAns",order.map(function(j){return it.k.a[j];}),order.indexOf(it.k.r),function(ok){if(ok)TQ.score++;m.className="msg "+(ok?"ok":"bad");m.textContent=(ok?"Richtig! ":"Nicht ganz. ")+it.k.e;document.getElementById("tScore").textContent="⭐ "+TQ.score;nextBtn("tNext",TQ.i+1>=TQ.list.length);});}}
