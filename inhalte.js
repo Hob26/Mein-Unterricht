@@ -54,6 +54,7 @@ const KLASSEN = {
           ["Film: Breiten- und Längenkreise", "2-5-breiten-laengenkreise.html", "🎬", "2.5 Film"],
           ["Hefteintrag + Atlas-Detektiv", "2-6-atlas-detektiv.html", "📖", "2.6"],
           ["Atlas-Quiz – alle gegeneinander", "2-6-atlas-quiz.html", "🧭", "2.6 Quiz"],
+          ["Erde-Champion – Live-Quiz 2.1 bis 2.6", "2-erde-champion.html", "🏆", "2.1–2.6"],
           ["Expedition Klimazonen", "2-7-expedition-klimazonen.html", "🌡️", "2.7", "gesperrt"],
           ["Reise durch die Klimazonen", "2-7-reise-durch-die-klimazonen.html", "✈️", "2.7 Zusatz", "gesperrt"],
           ["In 20 Fragen um die Welt", "2-8-in-20-fragen-um-die-welt.html", "🏆", "Teste dich", "gesperrt"],
