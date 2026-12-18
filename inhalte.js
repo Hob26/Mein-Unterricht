@@ -51,7 +51,7 @@ const KLASSEN = {
           ["Kompass-Kapitän", "2-4-kompass-kapitaen.html", "🧭", "2.4", "gesperrt"],
           ["Hefteintrag + Gradnetz-Explorer", "2-5-gradnetz-explorer.html", "🛰️", "2.5", "gesperrt"],
           ["Koordinaten-Rettungseinsatz", "2-5-koordinaten-rettungseinsatz.html", "🌐", "2.5 Zusatz", "gesperrt"],
-          ["Film: Breiten- und Längenkreise", "2-5-breiten-laengenkreise.html", "🎬", "2.5 Film", "gesperrt"],
+          ["Film: Breiten- und Längenkreise", "2-5-breiten-laengenkreise.html", "🎬", "2.5 Film"],
           ["Hefteintrag + Atlas-Detektiv", "2-6-atlas-detektiv.html", "📖", "2.6"],
           ["Atlas-Quiz – alle gegeneinander", "2-6-atlas-quiz.html", "🧭", "2.6 Quiz"],
           ["Expedition Klimazonen", "2-7-expedition-klimazonen.html", "🌡️", "2.7", "gesperrt"],
