@@ -73,7 +73,6 @@ input.la{accent-color:var(--lat)}input.lo{accent-color:var(--lon)}
   <h1>Breiten- und Längenkreise</h1>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-p="pFilm">🎬 Film</button>
-    <button role="tab" aria-selected="false" data-p="pTry">🖐️ Ausprobieren</button>
     <button role="tab" aria-selected="false" data-p="pQuiz">✅ Check</button>
   </div>
 </header>
@@ -98,22 +97,7 @@ input.la{accent-color:var(--lat)}input.lo{accent-color:var(--lon)}
     </div>
   </div>
 </section>
-<section class="panel" id="pTry" hidden>
-  <div class="try">
-    <div class="stage"><canvas id="cTry" aria-label="Globus zum Drehen"></canvas></div>
-    <div class="box">
-      <h2>Stell einen Ort ein</h2>
-      <div class="read" id="read"></div>
-      <label class="sl" for="sLat">🟡 Breite (Nord – Süd)</label>
-      <input type="range" class="la" id="sLat" min="-90" max="90" step="1" value="49">
-      <label class="sl" for="sLon">🔵 Länge (West – Ost)</label>
-      <input type="range" class="lo" id="sLon" min="-180" max="180" step="1" value="13">
-      <div class="places" id="places"></div>
-      <p class="hint">Tipp: Du kannst den Globus mit dem Finger drehen.</p>
-      <div class="mission" id="mission"></div>
-    </div>
-  </div>
-</section>
+
 <section class="panel" id="pQuiz" hidden>
   <div class="quiz"><div class="score" id="score"></div><div id="qs"></div>
   <div style="text-align:center"><button class="btn" id="qAgain">↻ Nochmal</button></div></div>
@@ -257,42 +241,14 @@ function loop(ts){const dt=Math.min(.1,(ts-(F.lastT||ts))/1000);F.lastT=ts;
     $('bar').style.width=((F.i+t)/SC.length*100)+'%';
     if(F.play&&t>=1&&!F.speaking){if(F.i<SC.length-1){go(F.i+1)}else pause()}
   }
-  if(!$('pTry').hidden)tryDraw();
   requestAnimationFrame(loop)}
-
-/* ---------- Ausprobieren ---------- */
-const T={g:null,drag:null,auto:null};
-const PLACES=[['Rinchnach',49,13],['Nullpunkt (0° | 0°)',0,0],['New York',41,-74],['Rio de Janeiro',-23,-43],['Kapstadt',-34,18],['Tokio',36,140],['Sydney',-34,151],['Nordpol',90,0]];
-const MIS=[['Stell den Äquator ein!',(a,o)=>a===0],['Stell den Nullmeridian ein!',(a,o)=>o===0],['Finde einen Ort auf der Südhalbkugel!',(a,o)=>a<0],['Stell 60° N und 30° O ein!',(a,o)=>a===60&&o===30],['Geh zum Südpol!',(a,o)=>a===-90],['Finde einen Ort westlich vom Nullmeridian und nördlich vom Äquator!',(a,o)=>a>0&&o<0]];
-let mi=0;
-function tryInit(){T.g=Globe($('cTry'));T.g.fit();T.g.clon=13;T.g.clat=35;
-  $('places').innerHTML=PLACES.map((p,i)=>`<button data-i="${i}">📍 ${p[0]}</button>`).join('');
-  $('places').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=PLACES[+b.dataset.i];$('sLat').value=p[1];$('sLon').value=p[2];T.auto={lon:p[2],lat:clamp(p[1],-60,60)};upd()};
-  ['sLat','sLon'].forEach(id=>$(id).oninput=()=>{T.auto={lon:+$('sLon').value,lat:clamp(+$('sLat').value,-60,60)};upd()});
-  const cv=$('cTry');cv.onpointerdown=e=>{T.drag=[e.clientX,e.clientY,T.g.clon,T.g.clat];T.auto=null;cv.setPointerCapture(e.pointerId)};
-  cv.onpointermove=e=>{if(!T.drag)return;const k=180/cv.getBoundingClientRect().width;T.g.clon=T.drag[2]-(e.clientX-T.drag[0])*k;T.g.clat=clamp(T.drag[3]+(e.clientY-T.drag[1])*k,-80,80)};
-  cv.onpointerup=()=>T.drag=null;upd()}
-function upd(){const a=+$('sLat').value,o=+$('sLon').value;$('read').innerHTML=`<span class="a">${fmtLat(a)}</span> · <span class="o">${fmtLon(o)}</span>`;
-  const m=MIS[mi];if(m[1](a,o)){$('mission').innerHTML=`✅ <b>Super!</b> ${m[0].replace('!','')} – geschafft. <button class="btn" id="mNext" style="margin-left:6px;padding:6px 10px">Nächste Mission</button>`;$('mNext').onclick=()=>{mi=(mi+1)%MIS.length;showMis()}}}
-function showMis(){$('mission').innerHTML=`🎯 <b>Mission ${mi+1}/${MIS.length}:</b> ${MIS[mi][0]}`}
-function tryDraw(){const g=T.g,dt=1/60;if(T.auto){g.clon+=(T.auto.lon-g.clon)*.08;g.clat+=(T.auto.lat-g.clat)*.08}
-  const a=+$('sLat').value,o=+$('sLon').value,L={par:[],mer:[],labels:[],pins:[],axis:1};
-  gridLat(15,COL.faintLat,1.6).forEach(q=>L.par.push(q));gridLon(15,COL.faintLon,1.6).forEach(q=>L.mer.push(q));
-  L.par.push({lat:0,col:'rgba(255,211,106,.8)',w:3});L.mer.push({lon:0,col:'rgba(156,240,255,.8)',w:3});
-  if(Math.abs(a)<90)L.par.push({lat:a,col:'#ffd36a',w:5});L.mer.push({lon:o,col:'#9cf0ff',w:5});
-  L.pins.push({lon:o,lat:a,r:10,col:'#fff',pulse:(performance.now()/1200)%1});
-  L.labels.push({lon:o,lat:a,t:fmtLat(a)+' · '+fmtLon(o),align:'left',dx:18,dy:-16,size:21,border:'#fff'});
-  g.zoom=1;g.render(L)}
 
 /* ---------- Check ---------- */
 const QZ=[
  ['Wie heißt der größte Breitenkreis?',['der Äquator','der Nullmeridian','der Nordpol'],0,'Der Äquator liegt genau in der Mitte und ist der längste Breitenkreis (0°).'],
  ['Wie verlaufen die Längenkreise?',['parallel zum Äquator','von Pol zu Pol','nur auf der Nordhalbkugel'],1,'Längenkreise laufen vom Nordpol zum Südpol.'],
  ['Welche Kreise werden zu den Polen hin immer kleiner?',['die Längenkreise','die Breitenkreise','beide gleich'],1,'Breitenkreise werden kleiner, am Pol sind sie nur noch ein Punkt.'],
- ['Wo treffen sich alle Längenkreise?',['am Äquator','in Greenwich','an den Polen'],2,'Alle Längenkreise treffen sich am Nordpol und am Südpol.'],
  ['Durch welche Stadt geht der Nullmeridian?',['London (Greenwich)','Berlin','Paris'],0,'Der Nullmeridian (0°) geht durch Greenwich in London.'],
- ['Bis wie viel Grad zählt man die Breite?',['bis 180°','bis 90° Nord oder Süd','bis 360°'],1,'Vom Äquator (0°) bis zum Pol (90°).'],
- ['Bis wie viel Grad zählt man die Länge?',['bis 90°','bis 180° Ost oder West','bis 360°'],1,'Vom Nullmeridian 180° nach Osten und 180° nach Westen.'],
  ['Rinchnach liegt bei …',['49° N und 13° O','13° N und 49° O','49° S und 13° W'],0,'Rinchnach: 49° Nord, 13° Ost.']
 ];
 let QS={done:0,ok:0};
@@ -305,9 +261,9 @@ $('qAgain').onclick=quizInit;
 /* ---------- Tabs ---------- */
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
   document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.dataset.p);if(b.dataset.p!=='pFilm')pause();
-  if(b.dataset.p==='pTry'){T.g.fit();showMis();upd()}if(b.dataset.p==='pFilm')F.g.fit()};
-addEventListener('resize',()=>{F.g&&F.g.fit();T.g&&T.g.fit()});
-filmInit();tryInit();quizInit();showMis();
+  if(b.dataset.p==='pFilm')F.g.fit()};
+addEventListener('resize',()=>{F.g&&F.g.fit()});
+filmInit();quizInit();
 </script>
 <script src="../../zurueck.js"></script>
 </body>
