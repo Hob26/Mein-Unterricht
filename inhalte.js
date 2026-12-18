@@ -52,7 +52,7 @@ const KLASSEN = {
           ["Hefteintrag + Gradnetz-Explorer", "2-5-gradnetz-explorer.html", "🛰️", "2.5", "gesperrt"],
           ["Koordinaten-Rettungseinsatz", "2-5-koordinaten-rettungseinsatz.html", "🌐", "2.5 Zusatz"],
           ["Film: Breiten- und Längenkreise", "2-5-breiten-laengenkreise.html", "🎬", "2.5 Film"],
-          ["Hefteintrag + Atlas-Detektiv", "2-6-atlas-detektiv.html", "📖", "2.6"],
+          ["Atlas-Detektiv", "2-6-atlas-detektiv.html", "📖", "2.6"],
           ["Atlas-Quiz – alle gegeneinander", "2-6-atlas-quiz.html", "🧭", "2.6 Quiz", "gesperrt"],
           ["Erde-Champion – Live-Quiz 2.1 bis 2.6", "2-erde-champion.html", "🏆", "2.1–2.6", "gesperrt"],
           ["Expedition Klimazonen", "2-7-expedition-klimazonen.html", "🌡️", "2.7", "gesperrt"],
