@@ -53,6 +53,8 @@ input.la{accent-color:var(--lat)}input.lo{accent-color:var(--lon)}
 .quiz{max-width:760px;margin:0 auto}
 .q{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
 .q h3{margin:0 0 12px;font:800 1.2rem Nunito,sans-serif}
+.qimg{width:min(320px,80%);aspect-ratio:1/1;margin:0 auto 14px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#23406e 0%,var(--night) 60%)}
+.qimg canvas{width:100%;height:100%;display:block}
 .q .opts{display:grid;gap:8px}
 .q .opts button{font:700 1.05rem Nunito,sans-serif;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
 .q .opts button.right{background:#e7f3ea;border-color:#7fbf95}
@@ -252,16 +254,25 @@ const QZ=[
  ['Rinchnach liegt bei …',['49° N und 13° O','13° N und 49° O','49° S und 13° W'],0,'Rinchnach: 49° Nord, 13° Ost.']
 ];
 let QS={done:0,ok:0};
-function quizInit(){QS={done:0,ok:0};$('qs').innerHTML=QZ.map((q,i)=>`<div class="q"><h3>${i+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,k)=>`<button data-q="${i}" data-k="${k}">${o}</button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`).join('');score()}
+function quizInit(){QS={done:0,ok:0};$('qs').innerHTML=QZ.map((q,i)=>`<div class="q"><h3>${i+1}. ${q[0]}</h3><div class="qimg"><canvas id="qc${i}" aria-hidden="true"></canvas></div><div class="opts">${q[1].map((o,k)=>`<button data-q="${i}" data-k="${k}">${o}</button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`).join('');score()}
 function score(){$('score').textContent=QS.done<QZ.length?`${QS.ok} von ${QZ.length} richtig`:(QS.ok===QZ.length?`🏆 Alle ${QZ.length} richtig – stark!`:`⭐ ${QS.ok} von ${QZ.length} richtig. Schau dir den Film nochmal an!`)}
 $('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,k=+b.dataset.k,q=QZ[i],box=b.parentElement;if(box.dataset.done)return;box.dataset.done=1;QS.done++;
   [...box.children].forEach((x,j)=>{if(j===q[2])x.classList.add('right')});if(k===q[2]){QS.ok++;$('fb'+i).innerHTML='✅ Richtig! '+q[3]}else{b.classList.add('wrong');$('fb'+i).innerHTML='💡 '+q[3]}score()};
-$('qAgain').onclick=quizInit;
+$('qAgain').onclick=()=>{quizInit();quizPics()};
+/* Bilder zu den Fragen (Globus) */
+const QPIC=[
+ {lon:20,lat:15,L:()=>({axis:1,par:[{lat:0,col:COL.eq,w:7}],mer:[],labels:[{lon:20,lat:0,t:'?',col:'#2b2620',bg:'#ffd36a',size:34}],pins:[]})},
+ {lon:30,lat:22,L:()=>({axis:1,par:[],mer:gridLon(30,COL.lon,4),labels:[],pins:[{lon:0,lat:90,r:9,col:'#9cf0ff'}]})},
+ {lon:-20,lat:28,L:()=>({axis:1,par:[0,20,40,60,80].map((l,i)=>({lat:l,col:i?COL.lat:COL.eq,w:i?4:6})),mer:[],labels:[{lon:-20,lat:84,t:'?',col:'#2b2620',bg:'#ffd36a',size:26,dx:60}],pins:[]})},
+ {lon:0,lat:35,L:()=>({axis:1,par:[],mer:[{lon:0,col:COL.pm,w:7}],labels:[{lon:0,lat:51.5,t:'0°',col:'#10303a',bg:'#9cf0ff',size:24,align:'left',dx:16,dy:-12},{lon:0,lat:20,t:'Welche Stadt?',size:20,align:'left',dx:14}],pins:[{lon:0,lat:51.5,r:10,col:'#fff'}]})},
+ {lon:13,lat:49,zoom:2.4,L:()=>({axis:0,par:[...gridLat(10,COL.faintLat,1.6),{lat:49,col:'#ffd36a',w:5}],mer:[...gridLon(10,COL.faintLon,1.6),{lon:13,col:'#9cf0ff',w:5}],labels:[{lon:13.2,lat:48.95,t:'Rinchnach',align:'left',dx:16,dy:-16,size:24,border:'#fff'}],pins:[{lon:13.2,lat:48.95,r:11,col:'#fff'}]})}
+];
+function quizPics(){QPIC.forEach((p,i)=>{const cv=$('qc'+i);if(!cv)return;const g=Globe(cv);g.fit();g.clon=p.lon;g.clat=p.lat;g.zoom=p.zoom||1;const L=p.L();L.labels.forEach(l=>{l.size=(l.size||22)*1.9;if(l.dx)l.dx*=1.8;if(l.dy)l.dy*=1.8});L.pins.forEach(q=>q.r=(q.r||9)*1.6);g.render(L)})}
 
 /* ---------- Tabs ---------- */
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
   document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.dataset.p);if(b.dataset.p!=='pFilm')pause();
-  if(b.dataset.p==='pFilm')F.g.fit()};
+  if(b.dataset.p==='pFilm')F.g.fit();if(b.dataset.p==='pQuiz')requestAnimationFrame(quizPics)};
 addEventListener('resize',()=>{F.g&&F.g.fit()});
 filmInit();quizInit();
 </script>
