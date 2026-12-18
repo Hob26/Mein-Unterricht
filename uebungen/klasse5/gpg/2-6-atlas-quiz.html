@@ -141,6 +141,16 @@ body.playing #back{display:none}
 .sill svg,.sill .mapsvg{max-height:46vh;width:auto;max-width:100%;border-radius:12px}
 .sill .kart img{max-height:34vh;max-width:100%;border-radius:8px}
 .swait{font-weight:900;color:var(--gold);font-size:1.2rem}
+
+/* Lehrerbildschirm: Frage, Bild und Antworten passen immer ganz auf den Schirm */
+#hQ{height:calc(100dvh - 60px);min-height:0;justify-content:flex-start;padding-top:8px;padding-bottom:12px}
+#hQ .qmid{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr);overflow:hidden}
+#hQ .grid4,#hQ .ex,#hQ .foot,#hQ .qtext,#hQ .qhead{flex:none}
+#hQ .ill{height:100%;max-height:none;min-height:0;overflow:hidden}
+#hQ .ill>svg,#hQ .ill>img{height:100%;max-height:100%;width:auto;max-width:100%}
+#hQ .ill .kart{height:100%;max-height:100%}#hQ .ill .kart img{flex:1;min-height:0;max-height:none;height:auto;object-fit:contain}
+#hQ .opt{min-height:64px;padding:12px 18px}
+#hQ .qtext{padding:12px 24px}
 </style>
 </head>
 <body>
