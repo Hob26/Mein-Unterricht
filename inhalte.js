@@ -62,6 +62,7 @@ const KLASSEN = {
       ] },
       { name: "Informatik", ordner: "informatik", bild: "bilder/info5.jpg", farbe: "#C7A8F2", themen: [
         { titel: "Wiederholung", uebungen: [ ["Info-Quiz-Show", "info-quiz-show.html", "🏆", "Teste dich"], ] },
+        { titel: "Sichere Passwörter", uebungen: [ ["Passwort-Stunde", "passwort-stunde.html", "🔐", "Lernen"], ["Passwort-Quiz-Show", "passwort-quiz-show.html", "🏆", "Live-Quiz"], ] },
       ] },
     ]
   },
