@@ -36,6 +36,25 @@
   const liste = document.getElementById("liste");
   const ueb = thema.uebungen || [];
   if (!ueb.length) liste.append(el("p", "leer", "Die Übungen zu diesem Thema folgen bald."));
+  /* Optional: ablauf: ["Text zu Übung 1", ...] – große Schritt-Karten statt kleiner Kacheln. */
+  const ablauf = Array.isArray(thema.ablauf) ? thema.ablauf : null;
+  if (ablauf) {
+    liste.className = "ablauf";
+    document.querySelector(".sub").textContent = "So geht's – Schritt für Schritt:";
+    ueb.forEach(([name, datei, symbol, kennung, status], i) => {
+      const zu = status === "gesperrt";
+      const a = el(zu ? "div" : "a", "schritt" + (zu ? " gesperrt" : ""));
+      if (zu) a.setAttribute("aria-disabled", "true"); else a.href = "uebungen/klasse" + nummer + "/" + fach.ordner + "/" + datei;
+      const kopf = el("div", "skopf"); kopf.append(el("span", "snr", String(i + 1)), el("span", "slbl", "Schritt " + (i + 1) + (kennung ? " · " + kennung : "")));
+      const sym = el("div", "ssym", symbol || "📝"); sym.setAttribute("aria-hidden", "true");
+      a.append(kopf, sym, el("div", "stitel", name));
+      if (ablauf[i]) a.append(el("p", "stext", ablauf[i]));
+      a.append(el("span", "sgo", zu ? "🔒 kommt später" : "Starten →"));
+      liste.append(a);
+      if (i < ueb.length - 1) { const p = el("div", "spfeil", "➜"); p.setAttribute("aria-hidden", "true"); liste.append(p); }
+    });
+    return;
+  }
   ueb.forEach(([name, datei, symbol, kennung, status]) => {
     const zu = status === "gesperrt"; /* 5. Eintrag "gesperrt": Kachel sichtbar, aber nicht anklickbar */
     const a = el(zu ? "div" : "a", "card" + (/teste/i.test(kennung || "") ? " test" : "") + (zu ? " gesperrt" : ""));

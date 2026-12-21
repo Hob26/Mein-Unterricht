@@ -10,6 +10,7 @@
         ["Kompass-Kapitän", "2-4-kompass-kapitaen.html", "🧭", "2.4"]
         Kennung "Teste dich" hebt die Kachel hervor.
      Optional Bild für die Themenseite:  { titel: "...", bild: "bilder/....jpg", uebungen: [...] }
+     Optional große Schritt-Karten:      { titel: "...", ablauf: ["Text zu Übung 1", "Text zu Übung 2"], uebungen: [...] }
    Dateinamen: nur Kleinbuchstaben, Ziffern und Bindestriche, keine Umlaute oder Leerzeichen.
 
    NEUE KLASSE: einen ganzen Klassen-Block kopieren und anpassen
@@ -62,7 +63,7 @@ const KLASSEN = {
       ] },
       { name: "Informatik", ordner: "informatik", bild: "bilder/info5.jpg", farbe: "#C7A8F2", themen: [
         { titel: "Wiederholung", uebungen: [ ["Info-Quiz-Show", "info-quiz-show.html", "🏆", "Teste dich"], ] },
-        { titel: "Sichere Passwörter", uebungen: [ ["Passwort-Stunde", "passwort-stunde.html", "🔐", "Lernen"], ["Passwort-Quiz-Show", "passwort-quiz-show.html", "🏆", "Live-Quiz"], ] },
+        { titel: "Sichere Passwörter", bild: "bilder/thema-sichere-passwoerter.jpg", ablauf: ["Am PC: Lückentexte, Merksatz-Methode, Passwort-Detektiv-Spiel und Tipps. Sammle alle Sterne!", "Alle gegeneinander: Spiel-PIN eingeben oder QR-Code scannen und mitspielen."], uebungen: [ ["Passwort-Stunde", "passwort-stunde.html", "🔐", "Lernen"], ["Passwort-Quiz-Show", "passwort-quiz-show.html", "🏆", "Live-Quiz"], ] },
       ] },
     ]
   },

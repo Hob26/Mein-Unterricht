@@ -30,5 +30,20 @@ a.card.test .num{background:#fff4e2;border-color:#f0cfa0}
 .card.gesperrt{opacity:.55;cursor:not-allowed;background:var(--paper);border-style:dashed}
 .card.gesperrt .num{filter:grayscale(1)}
 .leer{grid-column:1/-1;padding:28px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+/* Schritt-Layout (Feld ablauf in inhalte.js) */
+main.ablauf{display:flex;align-items:stretch;gap:18px;flex-wrap:wrap}
+.schritt{flex:1 1 300px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-radius:24px;padding:22px 24px 24px;transition:transform .12s,box-shadow .12s,border-color .12s;position:relative}
+a.schritt:hover,a.schritt:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 28px rgba(63,58,52,.14);outline:none}
+.skopf{display:flex;align-items:center;gap:10px;align-self:flex-start}
+.snr{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:700 1.1rem var(--display)}
+.slbl{font-size:.85rem;font-weight:900;letter-spacing:.06em;color:var(--rust);text-transform:uppercase}
+.ssym{width:110px;height:110px;border-radius:28px;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);font-size:60px;line-height:1;margin-top:4px}
+.stitel{font-family:var(--display);font-size:1.5rem;letter-spacing:.02em;line-height:1.2}
+.stext{margin:0;color:var(--muted);font-size:1rem;line-height:1.45;max-width:34ch;flex:1}
+.sgo{margin-top:6px;background:var(--gold);color:#fff;border-radius:12px;padding:10px 22px;font-weight:900;box-shadow:0 4px 0 #b97c22}
+.schritt.gesperrt{opacity:.55;cursor:not-allowed;border-style:dashed}
+.spfeil{align-self:center;font-size:2.2rem;color:var(--gold)}
+@media (max-width:700px){.spfeil{width:100%;text-align:center;transform:rotate(90deg)}}
 @media (max-width:560px){header{grid-template-columns:1fr}.globe{width:170px;justify-self:center;grid-row:1}}
 @media (prefers-reduced-motion:reduce){a.card{transition:none}}
