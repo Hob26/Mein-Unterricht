@@ -43,7 +43,59 @@ a.schritt:hover,a.schritt:focus-visible{transform:translateY(-4px);border-color:
 .stext{margin:0;color:var(--muted);font-size:1rem;line-height:1.45;max-width:34ch;flex:1}
 .sgo{margin-top:6px;background:var(--gold);color:#fff;border-radius:12px;padding:10px 22px;font-weight:900;box-shadow:0 4px 0 #b97c22}
 .schritt.gesperrt{opacity:.55;cursor:not-allowed;border-style:dashed}
-.spfeil{align-self:center;font-size:2.2rem;color:var(--gold)}
-@media (max-width:700px){.spfeil{width:100%;text-align:center;transform:rotate(90deg)}}
+.spfeil{align-self:center;display:flex;gap:6px}
+.spfeil i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.fleiste{display:none}
+@media (max-width:700px){.spfeil{width:100%;justify-content:center;flex-direction:column;align-items:center}}
 @media (max-width:560px){header{grid-template-columns:1fr}.globe{width:170px;justify-self:center;grid-row:1}}
 @media (prefers-reduced-motion:reduce){a.card{transition:none}}
+
+/* ===== Informatik-Look (body.info): freundlicher Computer-Bildschirm ===== */
+body.info{--ibg:#0d1b3e;--ibg2:#13275a;--iwin:#f7fbff;--iink:#10203f;--icyan:#3fd0ff;--igreen:#3ee08f;--iyel:#ffd23f;--ipink:#ff6fae;--mono:"Consolas","Menlo","Courier New",monospace;
+  background:radial-gradient(circle at 15% 10%,#1d3a80 0,transparent 45%),radial-gradient(circle at 90% 90%,#2b1a5e 0,transparent 45%),var(--ibg);color:#eaf2ff;min-height:100vh;font-family:"Nunito",system-ui,sans-serif}
+body.info:before{content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(63,208,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(63,208,255,.07) 1px,transparent 1px);background-size:32px 32px}
+body.info .wrap{position:relative}
+body.info .oben a{background:rgba(255,255,255,.08);border:2px solid rgba(63,208,255,.35);color:#eaf2ff;border-radius:10px;font-family:var(--mono)}
+body.info .oben a:hover,body.info .oben a:focus-visible{border-color:var(--icyan);background:rgba(63,208,255,.15)}
+body.info .books{display:none}
+body.info header{background:rgba(5,12,32,.6);border:2px solid rgba(63,208,255,.35);border-radius:18px;padding:22px 26px;box-shadow:0 0 0 6px rgba(63,208,255,.06),0 18px 40px rgba(0,0,0,.35)}
+body.info h1{font-family:var(--mono);text-transform:none;letter-spacing:0;color:#fff;font-size:clamp(1.9rem,5.5vw,3.2rem)}
+body.info h1 .prompt{color:var(--igreen)}
+body.info h1 .cursor{color:var(--icyan);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+body.info .bar{background:linear-gradient(90deg,var(--igreen),var(--icyan),var(--ipink));width:120px;height:6px}
+body.info .kicker{font-family:var(--mono);color:var(--icyan);font-weight:700}
+body.info .sub{color:#b9c8ea;font-size:1.1rem}
+body.info .globe{mix-blend-mode:normal;width:clamp(120px,22vw,200px);image-rendering:pixelated;filter:drop-shadow(0 0 22px rgba(255,210,63,.35));animation:hover 3s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-8px)}}
+body.info main{margin-top:6px}
+/* Kacheln als Programmfenster */
+body.info a.card,body.info .card{background:var(--iwin);color:var(--iink);border:3px solid var(--iink);border-radius:14px;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+body.info a.card:hover,body.info a.card:focus-visible{border-color:var(--icyan);box-shadow:6px 6px 0 var(--icyan)}
+body.info .num{background:#e3f4ff;border:2px solid var(--iink);border-radius:12px}
+body.info .nr{color:#2563eb;font-family:var(--mono)}
+body.info .go{color:#4a5a7a}
+/* Schritt-Karten als Fenster */
+body.info .schritt{background:var(--iwin);color:var(--iink);border:3px solid var(--iink);border-radius:16px;padding:0 0 24px;overflow:hidden;box-shadow:8px 8px 0 rgba(0,0,0,.4);gap:12px}
+body.info a.schritt:hover,body.info a.schritt:focus-visible{border-color:var(--icyan);box-shadow:8px 8px 0 var(--icyan);transform:translate(-2px,-4px)}
+body.info .fleiste{display:flex;align-items:center;gap:7px;align-self:stretch;background:var(--iink);padding:10px 14px}
+body.info .fleiste i{width:13px;height:13px;border-radius:50%;background:var(--ipink)}
+body.info .fleiste i:nth-child(2){background:var(--iyel)}body.info .fleiste i:nth-child(3){background:var(--igreen)}
+body.info .fleiste span{margin-left:8px;font:700 .9rem var(--mono);color:#b9e8ff}
+body.info .skopf{align-self:center;padding-top:6px}
+body.info .snr{background:#2563eb;font-family:var(--mono);border-radius:8px}
+body.info .slbl{color:#2563eb;font-family:var(--mono);letter-spacing:.04em}
+body.info .ssym{background:linear-gradient(145deg,#e3f4ff,#c9e7ff);border:3px solid var(--iink);border-radius:22px;box-shadow:4px 4px 0 var(--iink)}
+body.info .stitel{font-family:"Fredoka","Nunito",sans-serif;font-weight:700;font-size:1.7rem;letter-spacing:0;padding:0 18px}
+body.info .stext{color:#3d4d6e;padding:0 22px}
+body.info .sgo{background:var(--igreen);color:var(--iink);border:3px solid var(--iink);box-shadow:4px 4px 0 var(--iink);border-radius:10px;font-family:var(--mono);font-size:1.05rem}
+body.info a.schritt:hover .sgo{background:var(--icyan)}
+body.info .schritt.gesperrt{opacity:.5}
+/* Datenkabel zwischen den Schritten */
+body.info .spfeil{gap:8px}
+body.info .spfeil i{width:12px;height:12px;border-radius:3px;background:var(--icyan);animation:daten 1.2s infinite}
+body.info .spfeil i:nth-child(2){animation-delay:.2s}body.info .spfeil i:nth-child(3){animation-delay:.4s}
+@keyframes daten{0%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.15);background:var(--igreen)}}
+body.info .leer{background:rgba(255,255,255,.08);border-color:rgba(63,208,255,.35);color:#b9c8ea}
+@media (prefers-reduced-motion:reduce){body.info h1 .cursor,body.info .globe,body.info .spfeil i{animation:none}}

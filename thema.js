@@ -33,6 +33,13 @@
   document.getElementById("ueberschrift").textContent = thema.titel;
   document.getElementById("kicker").textContent = fach.name + " · Klasse " + nummer + " · Thema " + (t + 1);
   if (thema.bild) { const b = document.getElementById("themabild"); b.src = thema.bild; b.hidden = false; }
+  /* Informatik: eigener „Computer-Look“ (thema.css, body.info). */
+  if (fach.ordner === "informatik") {
+    document.body.classList.add("info");
+    const h = document.getElementById("ueberschrift");
+    h.textContent = ""; h.append(el("span", "prompt", ">"), el("span", "", " " + thema.titel), el("span", "cursor", "_"));
+    document.getElementById("kicker").textContent = "C:\\Klasse" + nummer + "\\" + fach.name + "\\Thema" + (t + 1);
+  }
   const liste = document.getElementById("liste");
   const ueb = thema.uebungen || [];
   if (!ueb.length) liste.append(el("p", "leer", "Die Übungen zu diesem Thema folgen bald."));
@@ -45,13 +52,15 @@
       const zu = status === "gesperrt";
       const a = el(zu ? "div" : "a", "schritt" + (zu ? " gesperrt" : ""));
       if (zu) a.setAttribute("aria-disabled", "true"); else a.href = "uebungen/klasse" + nummer + "/" + fach.ordner + "/" + datei;
+      const leiste = el("div", "fleiste"); leiste.append(el("i"), el("i"), el("i"), el("span", "", (datei || "").replace(/\.html$/, "") + ".exe"));
+      a.append(leiste);
       const kopf = el("div", "skopf"); kopf.append(el("span", "snr", String(i + 1)), el("span", "slbl", "Schritt " + (i + 1) + (kennung ? " · " + kennung : "")));
       const sym = el("div", "ssym", symbol || "📝"); sym.setAttribute("aria-hidden", "true");
       a.append(kopf, sym, el("div", "stitel", name));
       if (ablauf[i]) a.append(el("p", "stext", ablauf[i]));
-      a.append(el("span", "sgo", zu ? "🔒 kommt später" : "Starten →"));
+      a.append(el("span", "sgo", zu ? "🔒 kommt später" : "▶ Starten"));
       liste.append(a);
-      if (i < ueb.length - 1) { const p = el("div", "spfeil", "➜"); p.setAttribute("aria-hidden", "true"); liste.append(p); }
+      if (i < ueb.length - 1) { const p = el("div", "spfeil"); p.append(el("i"), el("i"), el("i")); p.setAttribute("aria-hidden", "true"); liste.append(p); }
     });
     return;
   }

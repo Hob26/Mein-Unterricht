@@ -63,7 +63,7 @@ const KLASSEN = {
       ] },
       { name: "Informatik", ordner: "informatik", bild: "bilder/info5.jpg", farbe: "#C7A8F2", themen: [
         { titel: "Wiederholung", uebungen: [ ["Info-Quiz-Show", "info-quiz-show.html", "🏆", "Teste dich"], ] },
-        { titel: "Sichere Passwörter", bild: "bilder/thema-sichere-passwoerter.jpg", ablauf: ["Am PC: Lückentexte, Merksatz-Methode, Passwort-Detektiv-Spiel und Tipps. Sammle alle Sterne!", "Alle gegeneinander: Spiel-PIN eingeben oder QR-Code scannen und mitspielen."], uebungen: [ ["Passwort-Stunde", "passwort-stunde.html", "🔐", "Lernen"], ["Passwort-Quiz-Show", "passwort-quiz-show.html", "🏆", "Live-Quiz"], ] },
+        { titel: "Sichere Passwörter", bild: "bilder/thema-sichere-passwoerter.svg", ablauf: ["Am PC: Lückentexte, Merksatz-Methode, Passwort-Detektiv-Spiel und Tipps. Sammle alle Sterne!", "Alle gegeneinander: Spiel-PIN eingeben oder QR-Code scannen und mitspielen."], uebungen: [ ["Passwort-Stunde", "passwort-stunde.html", "🔐", "Lernen"], ["Passwort-Quiz-Show", "passwort-quiz-show.html", "🏆", "Live-Quiz"], ] },
       ] },
     ]
   },
