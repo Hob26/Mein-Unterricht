@@ -60,6 +60,16 @@ const KLASSEN = {
           ["Reise durch die Klimazonen", "2-7-reise-durch-die-klimazonen.html", "✈️", "2.7 Zusatz", "gesperrt"],
           ["In 20 Fragen um die Welt", "2-8-in-20-fragen-um-die-welt.html", "🏆", "Teste dich", "gesperrt"],
         ] },
+        { titel: "Steinzeit", bild: "bilder/thema-steinzeit.jpg", uebungen: [
+          ["Spurensuche Mensch", "3-1-spurensuche-mensch.html", "👣", "3.1"],
+          ["Überleben in der Altsteinzeit", "3-2-ueberleben-in-der-altsteinzeit.html", "🏕️", "3.2"],
+          ["Faustkeil und Farben", "3-3-faustkeil-und-farben.html", "🎨", "3.3"],
+          ["Vom Jäger zum Bauern", "3-4-vom-jaeger-zum-bauern.html", "🌾", "3.4"],
+          ["Ein Tag im Steinzeit-Dorf", "3-5-ein-tag-im-steinzeit-dorf.html", "🏺", "3.5"],
+          ["Das Ausgrabungs-Team", "3-6-das-ausgrabungs-team.html", "🔍", "3.6"],
+          ["Die Bronze-Werkstatt", "3-7-die-bronze-werkstatt.html", "🔨", "3.7"],
+          ["Steinzeit-Champion", "3-8-steinzeit-champion.html", "🏆", "Teste dich"],
+        ] },
       ] },
       { name: "Informatik", ordner: "informatik", bild: "bilder/info5.jpg", farbe: "#C7A8F2", themen: [
         { titel: "Wiederholung", uebungen: [ ["Info-Quiz-Show", "info-quiz-show.html", "🏆", "Teste dich"], ] },
