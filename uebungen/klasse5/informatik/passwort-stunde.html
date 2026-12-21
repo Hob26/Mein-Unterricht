@@ -85,6 +85,25 @@ input.txt.no{border-color:var(--no);background:var(--nob)}
 .end .big{font-size:4rem}
 .cert{border:4px double var(--yel);border-radius:24px;padding:24px;background:#fffdf3;max-width:620px;margin:16px auto}
 @media print{.top,.nav,.noprint{display:none!important}.sec{display:none!important}.sec.on{display:block!important}body{background:#fff}}
+
+/* Einheitlicher Informatik-Look (wie Themenseite) */
+body{background:radial-gradient(circle at 15% 10%,#1d3a80 0,transparent 45%),radial-gradient(circle at 90% 90%,#2b1a5e 0,transparent 45%),#0d1b3e;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(63,208,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(63,208,255,.07) 1px,transparent 1px);background-size:32px 32px}
+main{position:relative;z-index:1}
+.top{background:rgba(5,12,32,.85);border-bottom:2px solid rgba(63,208,255,.35);color:#eaf2ff}
+.top b{font-family:"Consolas","Menlo","Courier New",monospace}
+.stars{color:#ffd23f}
+.steps button{background:rgba(255,255,255,.08);border-color:rgba(63,208,255,.4);color:#b9c8ea}
+.steps button.on{background:#3fd0ff;border-color:#3fd0ff;color:#0d1b3e}
+.steps button.done{background:#3ee08f;border-color:#3ee08f;color:#0d1b3e}
+.card{background:#f7fbff;border:3px solid #10203f;border-radius:16px;box-shadow:8px 8px 0 rgba(0,0,0,.4)}
+.pill{background:#10203f;color:#b9e8ff;font-family:"Consolas","Menlo","Courier New",monospace;border-radius:8px}
+h2{color:#2563eb}
+button.btn.blue{background:#3ee08f;color:#10203f;box-shadow:4px 4px 0 #10203f;border:3px solid #10203f}
+button.btn{border:3px solid #10203f;box-shadow:4px 4px 0 #10203f}
+button.btn.ghost{background:#f7fbff;border:3px solid #10203f;box-shadow:4px 4px 0 #10203f}
+button.btn:active,button.btn.blue:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #10203f}
+@media print{body:before{display:none}.card{box-shadow:none}}
 </style>
 </head>
 <body>
