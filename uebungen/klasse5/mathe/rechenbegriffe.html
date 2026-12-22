@@ -215,6 +215,10 @@ function stationen() {
   tr.type = "button"; tr.style.background = "#14803c"; tr.setAttribute("aria-label", "Zusatz: Tafel-Rallye mit allen vier Rechenarten, Spiel für vier Teams");
   tr.onclick = () => { location.href = "rechenbegriffe-tafel-rallye.html"; };
   nav.append(tr);
+  const dh = el("button", "kachel offen", `<span class="ic">🏠</span><span class="n">Zusatz</span><span class="t">Üben daheim</span><span class="pk"><small>immer neue Aufgaben</small></span>`);
+  dh.type = "button"; dh.style.background = "#0e7c86"; dh.setAttribute("aria-label", "Zusatz: Üben daheim, immer neue Aufgaben");
+  dh.onclick = () => { location.href = "rechenbegriffe-ueben-daheim.html"; };
+  nav.append(dh);
 }
 function oeffne() {
   $("uebersicht").hidden = true; $("arbeit").hidden = false; knobelOffen = false;
