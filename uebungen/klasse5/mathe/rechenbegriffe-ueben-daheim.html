@@ -21,7 +21,30 @@ h2{font:400 30px PH,cursive;margin:0 0 8px;color:var(--blau)}
 .reihe{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
 .chip{font:400 40px/1 PH,cursive;min-width:76px;min-height:68px;border-radius:18px}
 .chip small{display:block;font:700 13px NU,sans-serif}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip{position:relative;min-width:120px;background:#fff;border:3px dashed #9fb3c4;color:#9fb3c4}
+.chip small{font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border:3px solid var(--ink)}
+.chip[aria-pressed=true]::after{content:"✓";position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;background:var(--gr);color:#fff;font:800 17px/28px NU,sans-serif}
+.chip[aria-pressed=false]::after{content:"aus";position:absolute;top:-10px;right:-10px;padding:0 6px;border-radius:10px;background:#c9d6e2;color:#fff;font:800 12px/22px NU,sans-serif}
+.ophinweis{margin:-2px 0 8px;font-weight:700;color:var(--leise)}
+#alleOps{min-height:68px;border-radius:18px;font-size:15px}
+#warm h2{text-align:center}
+#warm .schritt{text-align:center;font-weight:800;color:var(--leise);margin:0 0 10px}
+#paare{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+#paare .spalte{display:flex;flex-direction:column;gap:10px}
+#paare button{font:400 30px/1.1 PH,cursive;min-height:64px}
+#paare .mp,table.merk .mp{width:.24em;height:.24em}
+#paare button.sel{background:#fff4e0;border-color:var(--or);box-shadow:0 0 0 3px #ffd9a8}
+#paare button.ok{background:var(--gr);border-color:var(--gr);color:#fff;opacity:1}
+#paare button.falsch{animation:w .35s;border-color:var(--or)}
+@keyframes w{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#warmMeld{text-align:center;font:400 28px PH,cursive;min-height:1.3em;margin:12px 0 0;color:var(--gr)}
+table.merk{width:100%;border-collapse:collapse;margin:10px 0;font:400 28px PH,cursive}
+table.merk th{font:800 15px NU,sans-serif;color:var(--leise);text-align:left;padding:4px 8px}
+table.merk td{padding:6px 8px;border-top:2px solid #e3ecf4}
+table.merk td:first-child{font-size:36px;text-align:center;width:70px}
+table.merk td.e{color:var(--gr)}
+#warmLos{background:var(--gr);border-color:var(--gr);color:#fff;width:100%;min-height:60px;font-size:21px;margin-top:8px}
 .stufe{flex:1 1 160px;text-align:left;border-radius:18px;padding:10px 16px}
 .stufe b{display:block;color:var(--or);font-size:24px}
 .stufe span{font-weight:600;font-size:15px}
@@ -93,12 +116,28 @@ h2{font:400 30px PH,cursive;margin:0 0 8px;color:var(--blau)}
 <section class="karte" id="start">
   <h2>1. Wie willst du üben?</h2>
   <div class="reihe" id="modi"></div>
-  <h2>2. Rechenarten</h2>
+  <h2>2. Welche Rechenarten willst du üben?</h2>
+  <p class="ophinweis">👆 Tippe auf eine Rechenart, um sie an- ✓ oder auszuschalten. Du kannst eine, mehrere oder alle wählen.</p>
   <div class="reihe" id="ops"></div>
   <h2>3. Stufe</h2>
   <div class="reihe" id="stufen"></div>
   <button id="los">Los geht's</button>
   <p class="hinweis">Kommst du nicht weiter? Nimm den 💡 Tipp. Erst kommt ein kleiner Tipp, dann ein großer.</p>
+</section>
+
+<section class="karte" id="warm" hidden>
+  <h2>🧠 Kurz aufwärmen</h2>
+  <p class="schritt" id="warmSchritt"></p>
+  <div id="paare"></div>
+  <p id="warmMeld" aria-live="polite"></p>
+  <div id="merkBox" hidden>
+    <table class="merk"><tr><th>Zeichen</th><th>Rechenart</th><th>Ergebnis</th></tr>
+      <tr><td>+</td><td>Addition</td><td class="e">Summe</td></tr>
+      <tr><td>−</td><td>Subtraktion</td><td class="e">Differenz</td></tr>
+      <tr><td><span class="mp"></span></td><td>Multiplikation</td><td class="e">Produkt</td></tr>
+      <tr><td>:</td><td>Division</td><td class="e">Quotient</td></tr></table>
+    <button id="warmLos" type="button">Jetzt geht's los →</button>
+  </div>
 </section>
 
 <section class="karte" id="spiel" hidden>
@@ -306,7 +345,9 @@ function baueStart() {
   $("ops").innerHTML = Object.entries(OP).map(([k, o]) => `<button type="button" class="chip" data-op="${k}" aria-pressed="${wahl.ops.includes(k)}">${o.z === "·" ? "<span class=mp></span>" : o.z}<small>${o.name}</small></button>`).join("");
   $("stufen").innerHTML = [[1, "★", "Start", "Fachwörter erkennen, einfache Aufgaben"], [2, "★★", "Weiter", "fehlende Zahlen, richtig oder falsch"], [3, "★★★", "Profi", "zwei Schritte und Zahlenrätsel"]]
     .map(([n, s, t, u]) => `<button type="button" class="stufe" data-lv="${n}" aria-pressed="${wahl.lv === n}"><b>${s}</b>${t}<br><span>${u}</span></button>`).join("");
-  for (const b of $("ops").children) b.onclick = () => {
+  $("ops").insertAdjacentHTML("beforeend", `<button type="button" id="alleOps">Alle<br>anschalten</button>`);
+  $("alleOps").onclick = () => { wahl.ops = Object.keys(OP); merken(); baueStart(); };
+  for (const b of $("ops").querySelectorAll(".chip")) b.onclick = () => {
     const k = b.dataset.op, an = wahl.ops.includes(k);
     if (an && wahl.ops.length === 1) return;
     wahl.ops = an ? wahl.ops.filter((x) => x !== k) : wahl.ops.concat(k); merken(); baueStart();
@@ -433,10 +474,57 @@ $("fertigH").onclick = () => {
   $("fertigH").hidden = true; zaehle();
   $("liste").firstElementChild.scrollIntoView({ behavior: "smooth" });
 };
-$("nochmalH").onclick = neuesHeft;
+$("nochmalH").onclick = () => aufwaermen(neuesHeft);
 $("einstH").onclick = () => { $("heft").hidden = true; $("start").hidden = false; baueStart(); };
-$("los").onclick = () => (wahl.modus === "heft" ? neuesHeft() : neueRunde());
-$("nochmal").onclick = neueRunde;
+/* ---------- Aufwärmen: Begriffe zuordnen (vor jedem Start) ---------- */
+const ZEICHEN_HTML = { add: "+", sub: "−", mul: "<span class=mp></span>", div: ":" };
+const WARM = [
+  { titel: "Schritt 1 von 2: Welches Zeichen gehört zu welcher Rechenart?", links: (k) => ZEICHEN_HTML[k], rechts: (k) => OP[k].name },
+  { titel: "Schritt 2 von 2: Wie heißt das Ergebnis?", links: (k) => OP[k].name, rechts: (k) => OP[k].erg },
+];
+let warmNach = null, warmStufe = 0, warmSel = null, warmFehler = 0;
+function aufwaermen(danach) {
+  warmNach = danach; warmStufe = 0; warmFehler = 0;
+  $("start").hidden = $("ende").hidden = $("spiel").hidden = $("heft").hidden = true; $("warm").hidden = false;
+  warmRunde(); scrollTo(0, 0);
+}
+function warmRunde() {
+  const W = WARM[warmStufe], keys = Object.keys(OP), rechts = mischen(keys);
+  warmSel = null; $("merkBox").hidden = true; $("warmMeld").textContent = "Tippe links an, dann rechts den passenden Begriff.";
+  $("warmMeld").style.color = "var(--leise)";
+  $("warmSchritt").textContent = W.titel;
+  $("paare").innerHTML = `<div class="spalte">${keys.map((k) => `<button type="button" data-k="${k}" data-s="l">${W.links(k)}</button>`).join("")}</div>`
+    + `<div class="spalte">${rechts.map((k) => `<button type="button" data-k="${k}" data-s="r">${W.rechts(k)}</button>`).join("")}</div>`;
+  for (const b of $("paare").querySelectorAll("button")) b.onclick = () => warmTipp(b);
+}
+function warmTipp(b) {
+  if (b.classList.contains("ok")) return;
+  if (!warmSel || warmSel.dataset.s === b.dataset.s) {
+    if (warmSel) warmSel.classList.remove("sel");
+    warmSel = b; b.classList.add("sel"); return;
+  }
+  if (warmSel.dataset.k === b.dataset.k) {
+    for (const x of [warmSel, b]) { x.classList.remove("sel"); x.classList.add("ok"); x.disabled = true; }
+    warmSel = null;
+    $("warmMeld").style.color = "var(--gr)"; $("warmMeld").textContent = pick(["Richtig!", "Super!", "Genau!"]);
+    if ($("paare").querySelectorAll("button:not(.ok)").length === 0) setTimeout(warmWeiter, 450);
+  } else {
+    warmFehler++;
+    for (const x of [warmSel, b]) { x.classList.remove("falsch"); void x.offsetWidth; x.classList.add("falsch"); x.classList.remove("sel"); }
+    warmSel = null;
+    $("warmMeld").style.color = "var(--or)"; $("warmMeld").textContent = "Passt nicht – probier es nochmal!";
+  }
+}
+function warmWeiter() {
+  if (warmStufe < WARM.length - 1) { warmStufe++; warmRunde(); return; }
+  $("warmSchritt").textContent = "Geschafft! Präge dir die Merkkarte ein:";
+  $("paare").innerHTML = ""; $("merkBox").hidden = false;
+  $("warmMeld").style.color = "var(--gr)";
+  $("warmMeld").textContent = warmFehler === 0 ? "⭐ Alles ohne Fehler!" : `Fertig – mit ${warmFehler} ${warmFehler === 1 ? "Fehler" : "Fehlern"}.`;
+}
+$("warmLos").onclick = () => { $("warm").hidden = true; warmNach(); };
+$("los").onclick = () => aufwaermen(wahl.modus === "heft" ? neuesHeft : neueRunde);
+$("nochmal").onclick = () => aufwaermen(neueRunde);
 $("einst").onclick = () => { $("ende").hidden = true; $("start").hidden = false; baueStart(); };
 baueStart();
 if (location.search.includes("selbsttest")) window.__T = { TYP, MIX, OP, HEFT };
