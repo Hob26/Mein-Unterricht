@@ -74,4 +74,5 @@
     text.append(el("div", "title", name), el("div", "go", zu ? "🔒 kommt später" : "Übung starten →"));
     a.append(num, text); liste.append(a);
   });
+  document.documentElement.classList.remove("lade");
 })();
