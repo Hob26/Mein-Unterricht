@@ -586,7 +586,7 @@ function loesungenZeigen() {
   k.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); loesungenZeigen(); } });
   k.addEventListener("contextmenu", (e) => e.preventDefault());
 }
-$("nochmalH").onclick = () => aufwaermen(neuesHeft);
+$("nochmalH").onclick = neuesHeft;
 $("einstH").onclick = () => { $("heft").hidden = true; $("start").hidden = false; baueStart(); };
 /* ---------- Aufwärmen: Begriffe zuordnen (vor jedem Start) ---------- */
 const ZEICHEN_HTML = { add: "+", sub: "−", mul: "<span class=mp></span>", div: ":" };
@@ -644,7 +644,7 @@ $("los").onclick = () => {
   los.querySelector(".txt").textContent = "Aufgaben werden gemischt …";
   los.classList.add("lade"); setTimeout(weiter, 600);
 };
-$("nochmal").onclick = () => aufwaermen(neueRunde);
+$("nochmal").onclick = neueRunde;
 $("einst").onclick = () => { $("ende").hidden = true; $("start").hidden = false; baueStart(); };
 baueStart();
 if (location.search.includes("selbsttest")) window.__T = { TYP, MIX, OP, HEFT };
