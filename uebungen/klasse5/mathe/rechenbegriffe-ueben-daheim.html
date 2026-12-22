@@ -60,6 +60,26 @@ h2{font:400 30px PH,cursive;margin:0 0 8px;color:var(--blau)}
 #loesung{background:#e6f4ea;border:2px solid var(--gr);border-radius:16px;padding:10px 16px;margin-top:10px;font-weight:700;text-align:center}
 #weiter{display:block;margin:16px auto 0;background:var(--ink);color:#fff;min-width:220px;min-height:56px;font-size:20px}
 #ende h2{text-align:center;font-size:44px}
+.modus{flex:1 1 240px;text-align:left;border-radius:18px;padding:12px 16px}
+.modus b{display:block;font:400 28px PH,cursive;color:var(--blau)}
+.modus span{font-weight:600;font-size:15px}
+.modus[aria-pressed=true]{background:#e6f4ea;border-color:var(--gr);box-shadow:0 0 0 3px #b7e1c3}
+#heft .info{background:var(--hell);border-radius:16px;padding:12px 16px;font-weight:700;margin-bottom:14px}
+#heft .info b{font:400 26px PH,cursive;color:var(--blau)}
+.ha{border-top:2px dashed #c9deee;padding:14px 0}
+.ha .kopf{display:flex;gap:10px;align-items:flex-start}
+.ha .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blau);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ha .q{font-size:19px;font-weight:600;padding-top:3px}
+.ha .q .gr2{font:400 26px PH,cursive}
+.ha .tb{margin:8px 0 0 44px;border-color:#c79a00;background:#fff8dc;font-size:15px;min-height:40px;padding:4px 12px}
+.ha .tipp,.ha .los,.ha .bew{margin-left:44px}
+.ha .los{background:#e6f4ea;border:2px solid var(--gr);border-radius:14px;padding:8px 14px;margin-top:8px;font-weight:700}
+.ha .bew{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ha .bew button{min-height:42px;font-size:15px}
+.ha .bew button.an.ja{background:var(--gr);border-color:var(--gr);color:#fff}
+.ha .bew button.an.nein{background:var(--or);border-color:var(--or);color:#fff}
+#fertigH{background:var(--gr);border-color:var(--gr);color:#fff;width:100%;min-height:60px;font-size:20px;margin-top:12px}
+#heftStand{font:400 34px PH,cursive;text-align:center;color:var(--gr);margin:14px 0 0}
 .gross{font:400 64px/1 PH,cursive;text-align:center;margin:10px 0;color:var(--gr)}
 .knoepfe{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .knoepfe button:first-child{background:var(--gr);border-color:var(--gr);color:#fff}
@@ -71,11 +91,13 @@ h2{font:400 30px PH,cursive;margin:0 0 8px;color:var(--blau)}
 <p class="unter">Jedes Mal neue Aufgaben. Wähle Rechenarten und Stufe.</p>
 
 <section class="karte" id="start">
-  <h2>1. Rechenarten</h2>
+  <h2>1. Wie willst du üben?</h2>
+  <div class="reihe" id="modi"></div>
+  <h2>2. Rechenarten</h2>
   <div class="reihe" id="ops"></div>
-  <h2>2. Stufe</h2>
+  <h2>3. Stufe</h2>
   <div class="reihe" id="stufen"></div>
-  <button id="los">Los geht's – 10 Aufgaben</button>
+  <button id="los">Los geht's</button>
   <p class="hinweis">Kommst du nicht weiter? Nimm den 💡 Tipp. Erst kommt ein kleiner Tipp, dann ein großer.</p>
 </section>
 
@@ -91,6 +113,14 @@ h2{font:400 30px PH,cursive;margin:0 0 8px;color:var(--blau)}
   <p id="rueck" aria-live="polite"></p>
   <div id="loesung" hidden></div>
   <button id="weiter" type="button" hidden>Weiter →</button>
+</section>
+
+<section class="karte" id="heft" hidden>
+  <div class="info">📒 Schreibe in dein Übungsheft die Überschrift <b id="ueber"></b><br>Rechne alle Aufgaben im Heft. Dann tippe unten auf „Fertig“ und kontrolliere.</div>
+  <div id="liste"></div>
+  <button id="fertigH" type="button">✅ Fertig – Lösungen zeigen</button>
+  <p id="heftStand" aria-live="polite"></p>
+  <div class="knoepfe"><button id="nochmalH" type="button">🔄 Neue Aufgaben</button><button id="einstH" type="button">⚙️ Einstellungen ändern</button></div>
 </section>
 
 <section class="karte" id="ende" hidden>
@@ -212,13 +242,67 @@ const TYP = {
       t2: `Rechne: ${e} ${inv} ${b} = ?`, l: `Die Zahl ist ${zahl}, denn ${rech(op, a, b, e)}.` };
   },
 };
+/* ---------- Aufgaben fürs Heft (ausführlicher, zum Selbstkorrigieren) ---------- */
+const NAMEN = ["Lea", "Tim", "Mia", "Ben", "Ela", "Noah", "Lina", "Emil", "Ayla", "Finn"];
+const HEFT = {
+  beschrifte(op, lv) {
+    const [a, b, e] = zahlen(op, lv), L = OP[op].lab;
+    return { q: `Schreibe ab und rechne. Schreibe unter jede Zahl das Fachwort.<br><span class=gr2>${a} ${OP[op].z} ${b} = ?</span>`,
+      t1: `Das Zeichen ${OP[op].z} gehört zur ${OP[op].name}.`, t2: `${L[0]} ${OP[op].z} ${L[1]} = ${L[2]}`,
+      l: `${rech(op, a, b, e)} &nbsp;→&nbsp; ${a}: ${L[0]}, ${b}: ${L[1]}, ${e}: ${L[2]}` };
+  },
+  satz(op, lv) {
+    const [a, b, e] = zahlen(op, lv);
+    return { q: `Schreibe die Aufgabe und rechne: ${satz(op, a, b)}.`, t1: `${gross(OP[op].erg)} heißt: ${OP[op].tun} rechnen.`, t2: `Schreibe: ${a} ${OP[op].z} ${b} = ?`, l: rech(op, a, b, e) };
+  },
+  probe(op, lv) {
+    const [a, b, e] = zahlen(op, lv);
+    const inv = { add: ["sub", e, b, a], sub: ["add", e, b, a], mul: ["div", e, b, a], div: ["mul", e, b, a] }[op];
+    return { q: `Rechne. Mache die Probe mit der Umkehraufgabe.<br><span class=gr2>${a} ${OP[op].z} ${b} = ?</span>`,
+      t1: `Die Umkehraufgabe von ${OP[op].z} ist ${OP[inv[0]].z}.`, t2: `Probe: Ergebnis ${OP[inv[0]].z} ${b} muss wieder ${a} ergeben.`,
+      l: `${rech(op, a, b, e)} &nbsp; Probe: ${rech(inv[0], e, b, a)}` };
+  },
+  fehlt(op, lv) { const t = TYP.fehlt(op, lv); return { q: `Finde die fehlende Zahl. Schreibe die ganze Aufgabe.<br>${t.q}`, t1: t.t1, t2: t.t2, l: t.l }; },
+  zwei(op, lv, ops) { const t = TYP.zwei(op, lv, ops); return { q: `Rechne in zwei Schritten. Schreibe beide Rechnungen.<br>${t.q}`, t1: t.t1, t2: t.t2, l: t.l }; },
+  raetsel(op, lv) { const t = TYP.raetsel(op, lv); return { q: `Zahlenrätsel: ${t.q.replace("<br>", " ")} Schreibe die Rechnung.`, t1: t.t1, t2: t.t2, l: t.l }; },
+  text(op, lv) {
+    const n = pick(NAMEN);
+    if (lv === 3) {
+      if (Math.random() < .5) {
+        const c = R(2, 6), b = R(3, 9), a = b * c + R(5, 60);
+        return { q: `Textaufgabe: ${n} hat ${a} €. ${n} kauft ${b} Hefte zu je ${c} €. Wie viel Geld bleibt übrig? Schreibe Rechnungen und Antwortsatz.`,
+          t1: "Rechne zuerst, was die Hefte zusammen kosten.", t2: `1. ${b} · ${c} = ?  2. ${a} − Ergebnis = ?`,
+          l: `${b} · ${c} = ${b * c} &nbsp; ${a} − ${b * c} = ${a - b * c}. Antwort: Es bleiben ${a - b * c} € übrig.` };
+      }
+      const c = R(3, 8), q = R(6, 15), s = c * q, b = R(5, s - 5), a = s - b;
+      return { q: `Textaufgabe: ${n} hat ${a} Murmeln und bekommt ${b} dazu. Dann verteilt ${n} alle gerecht an ${c} Kinder. Wie viele bekommt jedes Kind? Schreibe Rechnungen und Antwortsatz.`,
+        t1: "Rechne zuerst, wie viele Murmeln es insgesamt sind.", t2: `1. ${a} + ${b} = ?  2. Ergebnis : ${c} = ?`,
+        l: `${a} + ${b} = ${s} &nbsp; ${s} : ${c} = ${q}. Antwort: Jedes Kind bekommt ${q} Murmeln.` };
+    }
+    const [a, b, e] = zahlen(op, lv);
+    const T = {
+      add: [`${n} hat ${a} Sticker und bekommt ${b} dazu. Wie viele Sticker hat ${n} jetzt?`, `${n} hat jetzt ${e} Sticker.`],
+      sub: [`Im Zug sitzen ${a} Fahrgäste. ${b} steigen aus. Wie viele sitzen noch im Zug?`, `Es sitzen noch ${e} Fahrgäste im Zug.`],
+      mul: [`${n} kauft ${a} Packungen mit je ${b} Stiften. Wie viele Stifte sind es?`, `Es sind ${e} Stifte.`],
+      div: [`${a} Bonbons werden gerecht an ${b} Kinder verteilt. Wie viele bekommt jedes Kind?`, `Jedes Kind bekommt ${e} Bonbons.`],
+    }[op];
+    return { q: `Textaufgabe: ${T[0]} Schreibe Rechnung und Antwortsatz.`, t1: `Welche Rechenart passt? Hier rechnest du ${OP[op].tun}.`, t2: `Rechne: ${a} ${OP[op].z} ${b} = ?`,
+      l: `${rech(op, a, b, e)}. Antwort: ${T[1]}` };
+  },
+};
+const HEFT_MIX = { 1: ["beschrifte", "satz", "probe", "text", "satz", "fehlt"], 2: ["satz", "fehlt", "probe", "text", "beschrifte", "zwei"], 3: ["zwei", "raetsel", "text", "fehlt", "probe", "satz"] };
+const HEFT_ANZAHL = 12;
 const MIX = { 1: ["wort", "satz", "wort", "satz", "rf"], 2: ["satz", "fehlt", "rf", "wort", "fehlt"], 3: ["fehlt", "zwei", "raetsel", "rf", "zwei"] };
 
 /* ---------- Einstellungen ---------- */
-const wahl = { ops: ["add", "sub", "mul", "div"], lv: 1 };
+const wahl = { ops: ["add", "sub", "mul", "div"], lv: 1, modus: "schnell" };
 try { const g = JSON.parse(localStorage.getItem("mu-rb-daheim") || "null"); if (g && g.ops && g.ops.length) Object.assign(wahl, g); } catch (e) { /* ohne Speicher */ }
 const merken = () => { try { localStorage.setItem("mu-rb-daheim", JSON.stringify(wahl)); } catch (e) { /* egal */ } };
 function baueStart() {
+  $("modi").innerHTML = [["schnell", "⚡ Schnelle Runde", "10 Aufgaben direkt am Bildschirm"], ["heft", "📒 Richtig üben", `${HEFT_ANZAHL} ausführliche Aufgaben im Übungsheft, danach selbst kontrollieren`]]
+    .map(([k, t, u]) => `<button type="button" class="modus" data-m="${k}" aria-pressed="${wahl.modus === k}"><b>${t}</b><span>${u}</span></button>`).join("");
+  for (const b of $("modi").children) b.onclick = () => { wahl.modus = b.dataset.m; merken(); baueStart(); };
+  $("los").textContent = wahl.modus === "heft" ? `Los geht's – ${HEFT_ANZAHL} Aufgaben fürs Heft` : "Los geht's – 10 Aufgaben";
   $("ops").innerHTML = Object.entries(OP).map(([k, o]) => `<button type="button" class="chip" data-op="${k}" aria-pressed="${wahl.ops.includes(k)}">${o.z === "·" ? "<span class=mp></span>" : o.z}<small>${o.name}</small></button>`).join("");
   $("stufen").innerHTML = [[1, "★", "Start", "Fachwörter erkennen, einfache Aufgaben"], [2, "★★", "Weiter", "fehlende Zahlen, richtig oder falsch"], [3, "★★★", "Profi", "zwei Schritte und Zahlenrätsel"]]
     .map(([n, s, t, u]) => `<button type="button" class="stufe" data-lv="${n}" aria-pressed="${wahl.lv === n}"><b>${s}</b>${t}<br><span>${u}</span></button>`).join("");
@@ -310,11 +394,52 @@ $("eingabe").addEventListener("submit", (e) => { e.preventDefault(); const v = $
 $("t1").onclick = () => zeigeTipp(1);
 $("t2").onclick = () => zeigeTipp(2);
 $("weiter").onclick = () => { if (nr < ANZAHL - 1) { nr++; zeige(); } else ende(); };
-$("los").onclick = neueRunde;
+let heftListe = [], heftBew = [];
+function neuesHeft() {
+  const typen = HEFT_MIX[wahl.lv], ops = mischen(wahl.ops);
+  heftListe = []; heftBew = [];
+  for (let k = 0; k < HEFT_ANZAHL; k++) heftListe.push(HEFT[typen[k % typen.length]](ops[k % ops.length], wahl.lv, wahl.ops));
+  heftListe = mischen(heftListe);
+  const d = new Date();
+  $("ueber").textContent = `Üben daheim ${"★".repeat(wahl.lv)} – ${d.getDate()}.${d.getMonth() + 1}.`;
+  $("liste").innerHTML = heftListe.map((a, k) => `<div class="ha" data-k="${k}"><div class="kopf"><span class="n">${k + 1}</span><div class="q">${a.q}</div></div>
+    <button type="button" class="tb">💡 Kleiner Tipp</button><div class="tippfeld"></div><div class="los" hidden>✔ ${a.l}</div>
+    <div class="bew" hidden><button type="button" class="ja">✓ Hab ich richtig</button><button type="button" class="nein">✗ Falsch – ich verbessere mit Grün</button></div></div>`).join("");
+  for (const h of $("liste").children) {
+    const k = Number(h.dataset.k), a = heftListe[k], tb = h.querySelector(".tb");
+    let stufe = 0;
+    tb.onclick = () => {
+      stufe++;
+      h.querySelector(".tippfeld").innerHTML = `<div class="tipp"><b>💡 Kleiner Tipp:</b> ${a.t1}</div>` + (stufe >= 2 ? `<div class="tipp"><b>💡 Großer Tipp:</b> ${a.t2}</div>` : "");
+      if (stufe === 1) tb.textContent = "💡 Großer Tipp"; else tb.hidden = true;
+    };
+    for (const b of h.querySelectorAll(".bew button")) b.onclick = () => {
+      heftBew[k] = b.classList.contains("ja");
+      for (const x of h.querySelectorAll(".bew button")) x.classList.toggle("an", x === b);
+      zaehle();
+    };
+  }
+  $("fertigH").hidden = false; $("heftStand").textContent = "";
+  $("start").hidden = $("ende").hidden = $("spiel").hidden = true; $("heft").hidden = false;
+  scrollTo(0, 0);
+}
+function zaehle() {
+  const n = heftBew.filter((x) => x === true).length, bewertet = heftBew.filter((x) => x !== undefined).length;
+  $("heftStand").textContent = bewertet < HEFT_ANZAHL ? `Kontrolliert: ${bewertet} von ${HEFT_ANZAHL}` :
+    `${n} von ${HEFT_ANZAHL} richtig! ${n >= 11 ? "🏆 Spitze!" : n >= 8 ? "👍 Gut gemacht!" : "💪 Verbessere mit Grün und übe weiter."}`;
+}
+$("fertigH").onclick = () => {
+  for (const h of $("liste").children) { h.querySelector(".los").hidden = false; h.querySelector(".bew").hidden = false; h.querySelector(".tb").hidden = true; }
+  $("fertigH").hidden = true; zaehle();
+  $("liste").firstElementChild.scrollIntoView({ behavior: "smooth" });
+};
+$("nochmalH").onclick = neuesHeft;
+$("einstH").onclick = () => { $("heft").hidden = true; $("start").hidden = false; baueStart(); };
+$("los").onclick = () => (wahl.modus === "heft" ? neuesHeft() : neueRunde());
 $("nochmal").onclick = neueRunde;
 $("einst").onclick = () => { $("ende").hidden = true; $("start").hidden = false; baueStart(); };
 baueStart();
-if (location.search.includes("selbsttest")) window.__T = { TYP, MIX, OP };
+if (location.search.includes("selbsttest")) window.__T = { TYP, MIX, OP, HEFT };
 }
 </script>
 <script src="../../zurueck.js"></script>
