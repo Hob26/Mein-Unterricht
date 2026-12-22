@@ -189,7 +189,7 @@ const hat = (nr, k) => !!(haken[nr] && haken[nr][k]);
 const station = (nr) => DATEN.find((x) => x.nr === nr);
 const alleHaken = (nr) => station(nr).schritte.every((k) => hat(nr, k));
 /* Freigegebene Stationen. Weitere hier eintragen, z. B. ["4.1", "4.2"]. */
-const FREI = ["4.1", "4.2", "4.3", "4.4"];
+const FREI = [];
 let aktiv = 0; let schritt = 0, knobelOffen = false;
 const stand = DATEN.map(() => ({ stufe: null }));
 const $ = (id) => document.getElementById(id);
@@ -211,8 +211,9 @@ function stationen() {
   kn.type = "button"; kn.disabled = !knOffen; if (knOffen) kn.style.background = "#b2540a"; kn.setAttribute("aria-label", "Extra: Knobelecke schwer, 20 Aufgaben zu allen Themen");
   kn.onclick = () => { location.href = "rechenbegriffe-knobelecke-schwer.html"; };
   nav.append(kn);
-  const tr = el("button", "kachel offen", `<span class="ic">🏁</span><span class="n">Zusatz</span><span class="t">Tafel-Rallye: alle Rechenarten</span><span class="pk"><small>4 Teams · 15 Sekunden je Aufgabe</small></span>`);
-  tr.type = "button"; tr.style.background = "#14803c"; tr.setAttribute("aria-label", "Zusatz: Tafel-Rallye mit allen vier Rechenarten, Spiel für vier Teams");
+  const trOffen = FREI.length > 0;
+  const tr = el("button", "kachel" + (trOffen ? " offen" : ""), `<span class="ic">🏁</span><span class="n">Zusatz</span><span class="t">Tafel-Rallye: alle Rechenarten</span><span class="pk"><small>${trOffen ? "4 Teams · 15 Sekunden je Aufgabe" : "🔒 gesperrt"}</small></span>`);
+  tr.type = "button"; tr.disabled = !trOffen; if (trOffen) tr.style.background = "#14803c"; tr.setAttribute("aria-label", "Zusatz: Tafel-Rallye mit allen vier Rechenarten, Spiel für vier Teams");
   tr.onclick = () => { location.href = "rechenbegriffe-tafel-rallye.html"; };
   nav.append(tr);
   const dh = el("button", "kachel offen", `<span class="ic">🏠</span><span class="n">Zusatz</span><span class="t">Üben daheim</span><span class="pk"><small>immer neue Aufgaben</small></span>`);
