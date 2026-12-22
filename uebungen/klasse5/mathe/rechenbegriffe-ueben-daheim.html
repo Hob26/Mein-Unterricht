@@ -83,6 +83,42 @@ table.merk td.e{color:var(--gr)}
 #loesung{background:#e6f4ea;border:2px solid var(--gr);border-radius:16px;padding:10px 16px;margin-top:10px;font-weight:700;text-align:center}
 #weiter{display:block;margin:16px auto 0;background:var(--ink);color:#fff;min-width:220px;min-height:56px;font-size:20px}
 #ende h2{text-align:center;font-size:44px}
+/* 1 Toggle squash */
+@keyframes squash{0%{transform:scale(1)}30%{transform:scale(1.14,.84)}60%{transform:scale(.94,1.07)}100%{transform:scale(1)}}
+.chip.squash{animation:squash .38s ease-out}
+/* 4 Tab pill glide */
+.gleit{position:relative;isolation:isolate}
+.gleit .pill{position:absolute;z-index:-1;border-radius:18px;transition:left .35s cubic-bezier(.3,1.4,.5,1),top .35s cubic-bezier(.3,1.4,.5,1),width .35s,height .35s;pointer-events:none}
+#stufen .pill{background:#fff4e0;box-shadow:0 0 0 3px #ffd9a8}
+#modi .pill{background:#e6f4ea;box-shadow:0 0 0 3px #b7e1c3}
+.gleit button{background:transparent}
+.stufe[aria-pressed=true]{background:transparent;box-shadow:none}
+.modus[aria-pressed=true]{background:transparent;box-shadow:none}
+/* 3 Magnetic + 6 Button to progress */
+#los{position:relative;overflow:hidden;transition:transform .2s ease-out}
+#los .balken{position:absolute;inset:0;width:0;background:#0e5a2b;transition:width .55s ease-in-out}
+#los.lade .balken{width:100%}
+#los .txt{position:relative}
+/* 2 Hold to confirm */
+#fertigH{position:relative;overflow:hidden}
+#fertigH .halt{position:absolute;inset:0;width:0;background:#0e5a2b}
+#fertigH .txt{position:relative}
+/* 5 Skeleton handoff */
+.skel{height:86px;border-radius:16px;margin:12px 0;background:linear-gradient(90deg,#e8eef4 25%,#f6f9fc 50%,#e8eef4 75%);background-size:200% 100%;animation:schimmer 1s linear infinite}
+@keyframes schimmer{from{background-position:200% 0}to{background-position:0 0}}
+@keyframes einblenden{from{opacity:0;transform:translateY(8px)}}
+.ha{animation:einblenden .35s ease-out both}
+/* 7 Origin-aware */
+@keyframes aufklappen{from{opacity:0;transform:scale(.8)}}
+.tipp{transform-origin:top left;animation:aufklappen .28s cubic-bezier(.3,1.3,.5,1)}
+/* 10 Liquid star */
+.stern{display:block;margin:6px auto 0}
+.stern .flut{animation:steigen 1.1s cubic-bezier(.4,1.2,.5,1) both}
+.stern .welle{animation:welle 1.4s linear infinite}
+@keyframes welle{to{transform:translateX(-40px)}}
+@keyframes steigen{from{transform:translateY(100px)}}
+@keyframes ploppen{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.stern.plopp{animation:ploppen .45s ease-out}
 .modus{flex:1 1 240px;text-align:left;border-radius:18px;padding:12px 16px}
 .modus b{display:block;font:400 28px PH,cursive;color:var(--blau)}
 .modus span{font-weight:600;font-size:15px}
@@ -115,13 +151,13 @@ table.merk td.e{color:var(--gr)}
 
 <section class="karte" id="start">
   <h2>1. Wie willst du üben?</h2>
-  <div class="reihe" id="modi"></div>
+  <div class="reihe gleit" id="modi"></div>
   <h2>2. Welche Rechenarten willst du üben?</h2>
   <p class="ophinweis">👆 Tippe auf eine Rechenart, um sie an- ✓ oder auszuschalten. Du kannst eine, mehrere oder alle wählen.</p>
   <div class="reihe" id="ops"></div>
   <h2>3. Stufe</h2>
-  <div class="reihe" id="stufen"></div>
-  <button id="los">Los geht's</button>
+  <div class="reihe gleit" id="stufen"></div>
+  <button id="los"><span class="balken"></span><span class="txt">Los geht's</span></button>
   <p class="hinweis">Kommst du nicht weiter? Nimm den 💡 Tipp. Erst kommt ein kleiner Tipp, dann ein großer.</p>
 </section>
 
@@ -157,13 +193,14 @@ table.merk td.e{color:var(--gr)}
 <section class="karte" id="heft" hidden>
   <div class="info">📒 Schreibe in dein Übungsheft die Überschrift <b id="ueber"></b><br>Rechne alle Aufgaben im Heft. Dann tippe unten auf „Fertig“ und kontrolliere.</div>
   <div id="liste"></div>
-  <button id="fertigH" type="button">✅ Fertig – Lösungen zeigen</button>
+  <button id="fertigH" type="button"><span class="halt"></span><span class="txt">✅ Gedrückt halten: Fertig – Lösungen zeigen</span></button>
   <p id="heftStand" aria-live="polite"></p>
   <div class="knoepfe"><button id="nochmalH" type="button">🔄 Neue Aufgaben</button><button id="einstH" type="button">⚙️ Einstellungen ändern</button></div>
 </section>
 
 <section class="karte" id="ende" hidden>
   <h2 id="lob"></h2>
+  <div id="endstern"></div>
   <p class="gross" id="ergebnis"></p>
   <p style="text-align:center;font-weight:700" id="erkl"></p>
   <div class="knoepfe"><button id="nochmal" type="button">🔄 Neue Aufgaben</button><button id="einst" type="button">⚙️ Einstellungen ändern</button></div>
@@ -337,22 +374,58 @@ const MIX = { 1: ["wort", "satz", "wort", "satz", "rf"], 2: ["satz", "fehlt", "r
 const wahl = { ops: ["add", "sub", "mul", "div"], lv: 1, modus: "schnell" };
 try { const g = JSON.parse(localStorage.getItem("mu-rb-daheim") || "null"); if (g && g.ops && g.ops.length) Object.assign(wahl, g); } catch (e) { /* ohne Speicher */ }
 const merken = () => { try { localStorage.setItem("mu-rb-daheim", JSON.stringify(wahl)); } catch (e) { /* egal */ } };
+const KEIN_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pille(box) {
+  const an = box.querySelector("[aria-pressed=true]"); if (!an) return;
+  let p = box.querySelector(".pill"); if (!p) { p = document.createElement("span"); p.className = "pill"; box.prepend(p); }
+  p.style.left = an.offsetLeft + "px"; p.style.top = an.offsetTop + "px"; p.style.width = an.offsetWidth + "px"; p.style.height = an.offsetHeight + "px";
+}
+function aktualisiere() {
+  for (const b of $("modi").querySelectorAll(".modus")) b.setAttribute("aria-pressed", wahl.modus === b.dataset.m);
+  for (const b of $("stufen").querySelectorAll(".stufe")) b.setAttribute("aria-pressed", wahl.lv === Number(b.dataset.lv));
+  for (const b of $("ops").querySelectorAll(".chip")) b.setAttribute("aria-pressed", wahl.ops.includes(b.dataset.op));
+  $("los").querySelector(".txt").textContent = wahl.modus === "heft" ? `Los geht's – ${HEFT_ANZAHL} Aufgaben fürs Heft` : "Los geht's – 10 Aufgaben";
+  pille($("modi")); pille($("stufen"));
+}
+let gebaut = false;
 function baueStart() {
+  if (gebaut) { aktualisiere(); return; }
+  gebaut = true;
   $("modi").innerHTML = [["schnell", "⚡ Schnelle Runde", "10 Aufgaben direkt am Bildschirm"], ["heft", "📒 Richtig üben", `${HEFT_ANZAHL} ausführliche Aufgaben im Übungsheft, danach selbst kontrollieren`]]
-    .map(([k, t, u]) => `<button type="button" class="modus" data-m="${k}" aria-pressed="${wahl.modus === k}"><b>${t}</b><span>${u}</span></button>`).join("");
-  for (const b of $("modi").children) b.onclick = () => { wahl.modus = b.dataset.m; merken(); baueStart(); };
-  $("los").textContent = wahl.modus === "heft" ? `Los geht's – ${HEFT_ANZAHL} Aufgaben fürs Heft` : "Los geht's – 10 Aufgaben";
-  $("ops").innerHTML = Object.entries(OP).map(([k, o]) => `<button type="button" class="chip" data-op="${k}" aria-pressed="${wahl.ops.includes(k)}">${o.z === "·" ? "<span class=mp></span>" : o.z}<small>${o.name}</small></button>`).join("");
+    .map(([k, t, u]) => `<button type="button" class="modus" data-m="${k}"><b>${t}</b><span>${u}</span></button>`).join("");
+  $("ops").innerHTML = Object.entries(OP).map(([k, o]) => `<button type="button" class="chip" data-op="${k}">${o.z === "·" ? "<span class=mp></span>" : o.z}<small>${o.name}</small></button>`).join("")
+    + `<button type="button" id="alleOps">Alle<br>anschalten</button>`;
   $("stufen").innerHTML = [[1, "★", "Start", "Fachwörter erkennen, einfache Aufgaben"], [2, "★★", "Weiter", "fehlende Zahlen, richtig oder falsch"], [3, "★★★", "Profi", "zwei Schritte und Zahlenrätsel"]]
-    .map(([n, s, t, u]) => `<button type="button" class="stufe" data-lv="${n}" aria-pressed="${wahl.lv === n}"><b>${s}</b>${t}<br><span>${u}</span></button>`).join("");
-  $("ops").insertAdjacentHTML("beforeend", `<button type="button" id="alleOps">Alle<br>anschalten</button>`);
-  $("alleOps").onclick = () => { wahl.ops = Object.keys(OP); merken(); baueStart(); };
+    .map(([n, s, t, u]) => `<button type="button" class="stufe" data-lv="${n}"><b>${s}</b>${t}<br><span>${u}</span></button>`).join("");
+  for (const b of $("modi").querySelectorAll(".modus")) b.onclick = () => { wahl.modus = b.dataset.m; merken(); aktualisiere(); };
+  for (const b of $("stufen").querySelectorAll(".stufe")) b.onclick = () => { wahl.lv = Number(b.dataset.lv); merken(); aktualisiere(); };
+  const quetsch = (b) => { b.classList.remove("squash"); void b.offsetWidth; b.classList.add("squash"); };
   for (const b of $("ops").querySelectorAll(".chip")) b.onclick = () => {
     const k = b.dataset.op, an = wahl.ops.includes(k);
+    quetsch(b);
     if (an && wahl.ops.length === 1) return;
-    wahl.ops = an ? wahl.ops.filter((x) => x !== k) : wahl.ops.concat(k); merken(); baueStart();
+    wahl.ops = an ? wahl.ops.filter((x) => x !== k) : wahl.ops.concat(k); merken(); aktualisiere();
   };
-  for (const b of $("stufen").children) b.onclick = () => { wahl.lv = Number(b.dataset.lv); merken(); baueStart(); };
+  $("alleOps").onclick = () => { wahl.ops = Object.keys(OP); merken(); for (const b of $("ops").querySelectorAll(".chip")) quetsch(b); aktualisiere(); };
+  addEventListener("resize", () => { pille($("modi")); pille($("stufen")); });
+  // 3 Magnetischer Knopf (nur mit Maus)
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !KEIN_MOTION) {
+    const los = $("los");
+    los.addEventListener("pointermove", (e) => { const r = los.getBoundingClientRect(); const dx = (e.clientX - r.left - r.width / 2) / r.width, dy = (e.clientY - r.top - r.height / 2) / r.height; los.style.transform = `translate(${dx * 14}px, ${dy * 8}px)`; });
+    los.addEventListener("pointerleave", () => { los.style.transform = ""; });
+  }
+  aktualisiere();
+}
+
+/* ---------- Flüssig-Stern (Belohnung) ---------- */
+let sternNr = 0;
+function stern(anteil, groesse) {
+  const id = "st" + (++sternNr), y = 100 - Math.round(anteil * 100);
+  return `<svg class="stern plopp" width="${groesse}" height="${groesse}" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><clipPath id="${id}"><path d="M50 4l13.5 28 30.5 4.3-22 21.5 5.2 30.4L50 73.8 22.8 88.2 28 57.8 6 36.3l30.5-4.3z"/></clipPath></defs>
+    <path d="M50 4l13.5 28 30.5 4.3-22 21.5 5.2 30.4L50 73.8 22.8 88.2 28 57.8 6 36.3l30.5-4.3z" fill="#fff4cc"/>
+    <g clip-path="url(#${id})"><g class="flut"><g class="welle"><path d="M0 ${y} q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H0z" fill="#f5b800"/></g></g></g>
+    <path d="M50 4l13.5 28 30.5 4.3-22 21.5 5.2 30.4L50 73.8 22.8 88.2 28 57.8 6 36.3l30.5-4.3z" fill="none" stroke="#c78f00" stroke-width="4" stroke-linejoin="round"/></svg>`;
 }
 
 /* ---------- Spiel ---------- */
@@ -391,7 +464,7 @@ function pruefe(w, knopf) {
   versuche++;
   if (ok) {
     ergebnisse[nr] = versuche === 1 && tipp === 0 ? 2 : 1;
-    $("rueck").textContent = pick(["Super!", "Richtig!", "Klasse!", "Genau!"]) + (versuche === 1 && tipp === 0 ? " ⭐" : "");
+    $("rueck").innerHTML = pick(["Super!", "Richtig!", "Klasse!", "Genau!"]) + (versuche === 1 && tipp === 0 ? stern(1, 56) : "");
     $("rueck").className = "gr";
     if (knopf) knopf.classList.add("ok"); else $("zahl").className = "ok";
     fertig();
@@ -428,6 +501,7 @@ function ende() {
   $("spiel").hidden = true; $("ende").hidden = false;
   $("lob").textContent = geschafft >= 9 ? "🏆 Spitze!" : geschafft >= 7 ? "👍 Gut gemacht!" : "💪 Weiter üben!";
   $("ergebnis").textContent = `${geschafft} von ${ANZAHL}`;
+  $("endstern").innerHTML = stern(sterne / ANZAHL, 130);
   $("erkl").textContent = `${sterne} ⭐ ohne Tipp beim ersten Versuch. ${geschafft >= 9 && wahl.lv < 3 ? "Probier doch die nächste Stufe!" : "Mit „Neue Aufgaben“ bekommst du neue Zahlen."}`;
 }
 
@@ -443,15 +517,22 @@ function neuesHeft() {
   heftListe = mischen(heftListe);
   const d = new Date();
   $("ueber").textContent = `Üben daheim ${"★".repeat(wahl.lv)} – ${d.getDate()}.${d.getMonth() + 1}.`;
-  $("liste").innerHTML = heftListe.map((a, k) => `<div class="ha" data-k="${k}"><div class="kopf"><span class="n">${k + 1}</span><div class="q">${a.q}</div></div>
+  const html = heftListe.map((a, k) => `<div class="ha" data-k="${k}" style="animation-delay:${k * 40}ms"><div class="kopf"><span class="n">${k + 1}</span><div class="q">${a.q}</div></div>
     <button type="button" class="tb">💡 Kleiner Tipp</button><div class="tippfeld"></div><div class="los" hidden>✔ ${a.l}</div>
     <div class="bew" hidden><button type="button" class="ja">✓ Hab ich richtig</button><button type="button" class="nein">✗ Falsch – ich verbessere mit Grün</button></div></div>`).join("");
+  $("liste").innerHTML = '<div class="skel"></div>'.repeat(4);
+  $("fertigH").hidden = true;
+  $("start").hidden = $("ende").hidden = $("spiel").hidden = true; $("heft").hidden = false;
+  scrollTo(0, 0);
+  setTimeout(() => { $("liste").innerHTML = html; heftVerdrahten(); $("fertigH").hidden = false; }, KEIN_MOTION ? 0 : 450);
+}
+function heftVerdrahten() {
   for (const h of $("liste").children) {
     const k = Number(h.dataset.k), a = heftListe[k], tb = h.querySelector(".tb");
     let stufe = 0;
     tb.onclick = () => {
       stufe++;
-      h.querySelector(".tippfeld").innerHTML = `<div class="tipp"><b>💡 Kleiner Tipp:</b> ${a.t1}</div>` + (stufe >= 2 ? `<div class="tipp"><b>💡 Großer Tipp:</b> ${a.t2}</div>` : "");
+      h.querySelector(".tippfeld").insertAdjacentHTML("beforeend", stufe === 1 ? `<div class="tipp"><b>💡 Kleiner Tipp:</b> ${a.t1}</div>` : `<div class="tipp"><b>💡 Großer Tipp:</b> ${a.t2}</div>`);
       if (stufe === 1) tb.textContent = "💡 Großer Tipp"; else tb.hidden = true;
     };
     for (const b of h.querySelectorAll(".bew button")) b.onclick = () => {
@@ -460,20 +541,32 @@ function neuesHeft() {
       zaehle();
     };
   }
-  $("fertigH").hidden = false; $("heftStand").textContent = "";
-  $("start").hidden = $("ende").hidden = $("spiel").hidden = true; $("heft").hidden = false;
-  scrollTo(0, 0);
+  $("heftStand").textContent = "";
 }
 function zaehle() {
   const n = heftBew.filter((x) => x === true).length, bewertet = heftBew.filter((x) => x !== undefined).length;
   $("heftStand").textContent = bewertet < HEFT_ANZAHL ? `Kontrolliert: ${bewertet} von ${HEFT_ANZAHL}` :
     `${n} von ${HEFT_ANZAHL} richtig! ${n >= 11 ? "🏆 Spitze!" : n >= 8 ? "👍 Gut gemacht!" : "💪 Verbessere mit Grün und übe weiter."}`;
 }
-$("fertigH").onclick = () => {
+function loesungenZeigen() {
   for (const h of $("liste").children) { h.querySelector(".los").hidden = false; h.querySelector(".bew").hidden = false; h.querySelector(".tb").hidden = true; }
   $("fertigH").hidden = true; zaehle();
   $("liste").firstElementChild.scrollIntoView({ behavior: "smooth" });
-};
+}
+{
+  const k = $("fertigH"), balken = k.querySelector(".halt"), DAUER = 900;
+  let start = 0, raf = 0;
+  const stopp = () => { cancelAnimationFrame(raf); start = 0; balken.style.transition = "width .25s"; balken.style.width = "0"; };
+  const schritt = (t) => {
+    const p = Math.min((t - start) / DAUER, 1); balken.style.width = p * 100 + "%";
+    if (p >= 1) { stopp(); loesungenZeigen(); return; }
+    raf = requestAnimationFrame(schritt);
+  };
+  k.addEventListener("pointerdown", (e) => { e.preventDefault(); balken.style.transition = "none"; start = performance.now(); raf = requestAnimationFrame(schritt); });
+  for (const ev of ["pointerup", "pointerleave", "pointercancel"]) k.addEventListener(ev, () => { if (start) stopp(); });
+  k.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); loesungenZeigen(); } });
+  k.addEventListener("contextmenu", (e) => e.preventDefault());
+}
 $("nochmalH").onclick = () => aufwaermen(neuesHeft);
 $("einstH").onclick = () => { $("heft").hidden = true; $("start").hidden = false; baueStart(); };
 /* ---------- Aufwärmen: Begriffe zuordnen (vor jedem Start) ---------- */
@@ -523,7 +616,15 @@ function warmWeiter() {
   $("warmMeld").textContent = warmFehler === 0 ? "⭐ Alles ohne Fehler!" : `Fertig – mit ${warmFehler} ${warmFehler === 1 ? "Fehler" : "Fehlern"}.`;
 }
 $("warmLos").onclick = () => { $("warm").hidden = true; warmNach(); };
-$("los").onclick = () => aufwaermen(wahl.modus === "heft" ? neuesHeft : neueRunde);
+$("los").onclick = () => {
+  const los = $("los");
+  if (los.classList.contains("lade")) return;
+  const weiter = () => { los.classList.remove("lade"); los.querySelector(".txt").textContent = los.dataset.alt; aufwaermen(wahl.modus === "heft" ? neuesHeft : neueRunde); };
+  if (KEIN_MOTION) { weiter(); return; }
+  los.dataset.alt = los.querySelector(".txt").textContent;
+  los.querySelector(".txt").textContent = "Aufgaben werden gemischt …";
+  los.classList.add("lade"); setTimeout(weiter, 600);
+};
 $("nochmal").onclick = () => aufwaermen(neueRunde);
 $("einst").onclick = () => { $("ende").hidden = true; $("start").hidden = false; baueStart(); };
 baueStart();
