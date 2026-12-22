@@ -83,6 +83,14 @@ table.merk td.e{color:var(--gr)}
 #loesung{background:#e6f4ea;border:2px solid var(--gr);border-radius:16px;padding:10px 16px;margin-top:10px;font-weight:700;text-align:center}
 #weiter{display:block;margin:16px auto 0;background:var(--ink);color:#fff;min-width:220px;min-height:56px;font-size:20px}
 #ende h2{text-align:center;font-size:44px}
+/* ruhiger Aufgabenwechsel */
+#spiel > *{transition:opacity .3s ease,transform .3s ease}
+#spiel.raus > *:not(#punkte){opacity:0;transform:translateY(-6px)}
+#spiel.rein > *:not(#punkte){opacity:0;transform:translateY(10px);transition:none}
+#punkte span{transition:background .5s ease,transform .5s ease}
+@keyframes sanft{from{opacity:0;transform:translateY(6px)}}
+#loesung:not([hidden]),#rueck:not(:empty){animation:sanft .45s ease-out both}
+#weiter:not([hidden]){animation:sanft .5s ease-out both}
 /* 1 Toggle squash */
 @keyframes squash{0%{transform:scale(1)}30%{transform:scale(1.14,.84)}60%{transform:scale(.94,1.07)}100%{transform:scale(1)}}
 .chip.squash{animation:squash .38s ease-out}
@@ -118,7 +126,7 @@ table.merk td.e{color:var(--gr)}
 @keyframes welle{to{transform:translateX(-40px)}}
 @keyframes steigen{from{transform:translateY(100px)}}
 @keyframes ploppen{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-.stern.plopp{animation:ploppen .45s ease-out}
+.stern.plopp{animation:ploppen .7s ease-out}
 .modus{flex:1 1 240px;text-align:left;border-radius:18px;padding:12px 16px}
 .modus b{display:block;font:400 28px PH,cursive;color:var(--blau)}
 .modus span{font-weight:600;font-size:15px}
@@ -487,8 +495,8 @@ function fertig() {
   $("zahl").disabled = $("pruefen").disabled = true;
   $("t1").hidden = $("t2").hidden = true;
   $("loesung").hidden = false; $("loesung").innerHTML = "✔ " + a.l;
-  $("weiter").hidden = false; $("weiter").textContent = nr === ANZAHL - 1 ? "Ergebnis ansehen →" : "Weiter →";
-  $("weiter").focus();
+  $("weiter").textContent = nr === ANZAHL - 1 ? "Ergebnis ansehen →" : "Weiter →";
+  setTimeout(() => { $("weiter").hidden = false; $("weiter").focus({ preventScroll: true }); }, KEIN_MOTION ? 0 : 900);
 }
 function zeigeTipp(n) {
   const a = liste[nr]; tipp = Math.max(tipp, n);
@@ -508,7 +516,16 @@ function ende() {
 $("eingabe").addEventListener("submit", (e) => { e.preventDefault(); const v = $("zahl").value.trim(); if (v) pruefe(v, null); });
 $("t1").onclick = () => zeigeTipp(1);
 $("t2").onclick = () => zeigeTipp(2);
-$("weiter").onclick = () => { if (nr < ANZAHL - 1) { nr++; zeige(); } else ende(); };
+function wechsel(fn) {
+  if (KEIN_MOTION) { fn(); return; }
+  const sp = $("spiel");
+  sp.classList.add("raus");
+  setTimeout(() => {
+    sp.classList.remove("raus"); sp.classList.add("rein"); fn();
+    requestAnimationFrame(() => requestAnimationFrame(() => sp.classList.remove("rein")));
+  }, 320);
+}
+$("weiter").onclick = () => { $("weiter").disabled = true; wechsel(() => { $("weiter").disabled = false; if (nr < ANZAHL - 1) { nr++; zeige(); } else ende(); }); };
 let heftListe = [], heftBew = [];
 function neuesHeft() {
   const typen = HEFT_MIX[wahl.lv], ops = mischen(wahl.ops);
