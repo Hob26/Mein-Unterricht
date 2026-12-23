@@ -53,7 +53,7 @@ table.merk td.e{color:var(--gr)}
 .hinweis{color:var(--leise);font-size:15px;text-align:center;margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-#punkte{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+#punkte{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;padding:0 70px;min-height:40px;align-items:center}
 #punkte span{width:16px;height:16px;border-radius:50%;background:#c9deee}
 #punkte span.jetzt{background:var(--blau);transform:scale(1.25)}
 #punkte span.ok{background:var(--gr)}#punkte span.halb{background:var(--or)}
@@ -152,6 +152,77 @@ table.merk td.e{color:var(--gr)}
 .gross{font:400 64px/1 PH,cursive;text-align:center;margin:10px 0;color:var(--gr)}
 .knoepfe{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .knoepfe button:first-child{background:var(--gr);border-color:var(--gr);color:#fff}
+/* ---------- Spielaufgaben ---------- */
+#typ.game{background:#ffe9c7}
+#opts.ballons{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:18px 10px;padding:10px 0 30px}
+#opts.ballons button{position:relative;justify-self:center;width:96px;height:112px;min-height:0;border:none;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;color:#fff;font:400 32px/1 PH,cursive;
+  box-shadow:inset -10px -12px 0 rgba(0,0,0,.12),inset 10px 10px 0 rgba(255,255,255,.25);animation:schweben 3.2s ease-in-out infinite alternate}
+#opts.ballons button::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:26px;background:#9fb3c4}
+#opts.ballons button:nth-child(5n+1){background:#e8505b}#opts.ballons button:nth-child(5n+2){background:#1356a8;animation-delay:-.8s}
+#opts.ballons button:nth-child(5n+3){background:#14803c;animation-delay:-1.6s}#opts.ballons button:nth-child(5n+4){background:#e8760c;animation-delay:-2.2s}
+#opts.ballons button:nth-child(5n){background:#8e44ad;animation-delay:-1.2s}
+#opts.ballons button.nein{background:#c9d6e2!important;color:#fff;animation:schlapp .6s ease-out forwards}
+#opts.ballons button.ok{animation:platzen .5s ease-out forwards}
+#opts.ballons button.zeigok{outline:5px solid var(--gr);outline-offset:3px}
+@keyframes schweben{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes schlapp{to{transform:scale(.75) translateY(14px);opacity:.6}}
+@keyframes platzen{50%{transform:scale(1.35);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+#feld{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0}
+#feld button{font:400 28px/1.1 PH,cursive;min-height:64px;transition:background .25s,border-color .25s,transform .25s}
+#feld.zahlen button{font-size:40px}
+#feld button.sel{background:#fff4e0;border-color:var(--or);box-shadow:0 0 0 3px #ffd9a8}
+#feld button.ok{background:var(--gr);border-color:var(--gr);color:#fff;opacity:1}
+#feld button.falsch{animation:w .35s;border-color:var(--or)}
+#feld button.zeig{background:#e6f4ea;border-color:var(--gr);color:var(--gr);opacity:1}
+#feld.paare{grid-template-columns:1.6fr 1fr}
+#feld.paare .spalte{display:flex;flex-direction:column;gap:10px}
+#feld.paare .spalte:first-child button{font-size:22px}
+/* ---------- Sammelkonto und Rechen-Tier ---------- */
+.konto{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#fff8dc,#ffe9c7);border:3px solid #c79a00;border-radius:22px;padding:12px 16px;margin:0 0 16px}
+.tier{flex:none;width:120px;height:120px;display:flex;align-items:flex-end;justify-content:center;line-height:1;transition:font-size .8s cubic-bezier(.32,.72,0,1)}
+.tier span{display:inline-block;transform-origin:50% 100%}
+.tier.waechst span{animation:wachsen .8s cubic-bezier(.32,.72,0,1)}
+@keyframes wachsen{40%{transform:scale(1.18,.9)}70%{transform:scale(.96,1.05)}}
+.konto .txt{flex:1}
+.konto .name{font:400 28px/1.1 PH,cursive;color:#8a5a00}
+.konto .zahl{font-weight:800}
+.konto .bahn{height:14px;background:#fff;border:2px solid #c79a00;border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.konto .bahn i{display:block;height:100%;background:#f5b800;transition:width .9s cubic-bezier(.32,.72,0,1)}
+.konto .naechst{font-size:14px;font-weight:700;color:#8a6a00}
+.abz{display:flex;gap:6px;margin-top:6px}
+.abz span{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:#fff;border:2px solid #e3c766}
+.abz span.zu{filter:grayscale(1);opacity:.35}
+#minitier{position:absolute;right:14px;top:6px;height:64px;display:flex;align-items:flex-end;pointer-events:none}
+#minitier .tier{width:auto;height:auto}
+#spiel{position:relative}
+.plus1{position:absolute;right:84px;top:18px;font:400 26px PH,cursive;color:#c78f00;animation:hoch 1.2s ease-out forwards;pointer-events:none}
+@keyframes hoch{from{opacity:0;transform:translateY(10px)}20%{opacity:1}to{opacity:0;transform:translateY(-34px)}}
+#urkundeKn{margin-top:8px;background:#c79a00;border-color:#c79a00;color:#fff;font-size:15px;min-height:40px}
+#themen{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#themen button{font-size:14px;min-height:38px;padding:2px 10px}
+#themen button[aria-pressed=true]{background:var(--ink);color:#fff}
+body.nacht{background:#12233f radial-gradient(#ffffff55 1px,transparent 1.5px) 0 0/34px 34px}
+body.nacht h1{color:#ffd36b}body.nacht .unter{color:#c9d6e2}
+body.dschungel{background:#e3f4dc radial-gradient(#14803c22 3px,transparent 4px) 0 0/40px 40px}
+/* Feier bei 10, 20, 50, 100 */
+#feier{position:fixed;inset:0;z-index:50;background:rgba(0,30,60,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#feier .box{background:#fff;border:4px solid #c79a00;border-radius:28px;max-width:460px;width:100%;padding:22px;text-align:center;animation:aufklappen .45s cubic-bezier(.32,.72,0,1)}
+#feier .gross2{font-size:110px;line-height:1.1;animation:ploppen .9s ease-out}
+#feier h3{font:400 34px/1.1 PH,cursive;color:var(--blau);margin:6px 0}
+#feier p{font-weight:700;margin:6px 0}
+#feier .geschenk{background:#fff8dc;border:2px dashed #c79a00;border-radius:16px;padding:8px 12px;margin:10px 0}
+#feier button{background:var(--gr);border-color:var(--gr);color:#fff;width:100%;min-height:56px;font-size:20px;margin-top:8px}
+.konfetti{position:fixed;top:-20px;width:10px;height:16px;z-index:51;pointer-events:none;animation:fallen 2.8s ease-in forwards}
+@keyframes fallen{to{transform:translateY(105vh) rotate(540deg)}}
+#urkunde{display:none}
+@media print{
+  body>*:not(#urkunde){display:none!important}
+  #urkunde{display:block!important;border:6px double #c79a00;border-radius:20px;padding:40px;margin:20px;text-align:center;font-family:NU,sans-serif;color:#003357}
+  #urkunde h2{font:400 64px PH,cursive;color:#1356a8;margin:0}
+  #urkunde .t{font-size:120px}
+  #urkunde .linie{border-bottom:2px solid #003357;width:70%;margin:40px auto 6px;height:30px}
+  #urkunde p{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -160,6 +231,7 @@ table.merk td.e{color:var(--gr)}
 <p class="unter">Jedes Mal neue Aufgaben. Wähle Rechenarten und Stufe.</p>
 
 <section class="karte" id="start">
+  <div class="konto" id="kontoStart"></div>
   <h2>1. Wie willst du üben?</h2>
   <div class="reihe gleit" id="modi"></div>
   <h2>2. Welche Rechenarten willst du üben?</h2>
@@ -187,11 +259,13 @@ table.merk td.e{color:var(--gr)}
 </section>
 
 <section class="karte" id="spiel" hidden>
+  <div id="minitier"></div>
   <div id="punkte"></div>
   <div id="kopfzeile"><span id="typ"></span><span id="stand"></span></div>
   <p id="frage"></p>
   <div id="term"></div>
   <div id="opts"></div>
+  <div id="feld" hidden></div>
   <form id="eingabe"><input id="zahl" inputmode="numeric" autocomplete="off" aria-label="Deine Antwort"><button id="pruefen" type="submit">Prüfen</button></form>
   <div id="tipps"><button id="t1" type="button">💡 Kleiner Tipp</button><button id="t2" type="button" hidden>💡 Großer Tipp</button></div>
   <div id="tippbox"></div>
@@ -213,9 +287,14 @@ table.merk td.e{color:var(--gr)}
   <div id="endstern"></div>
   <p class="gross" id="ergebnis"></p>
   <p style="text-align:center;font-weight:700" id="erkl"></p>
+  <div class="konto" id="kontoEnde"></div>
   <div class="knoepfe"><button id="nochmal" type="button">🔄 Neue Aufgaben</button><button id="einst" type="button">⚙️ Einstellungen ändern</button></div>
 </section>
 </main>
+<div id="feier" hidden><div class="box"><div class="gross2" id="feierTier"></div><h3 id="feierTitel"></h3><p id="feierText"></p><div class="geschenk" id="feierGeschenk"></div><button id="feierOk" type="button">Juhu, weiter! →</button></div></div>
+<div id="urkunde"><div class="t">🐉</div><h2>Urkunde</h2><div class="linie"></div><p>(Name)</p>
+<p>hat beim Üben der Rechenbegriffe <b>100 Sterne</b> gesammelt<br>und ist jetzt <b>Rechen-Meisterin</b> oder <b>Rechen-Meister</b>!</p>
+<p>Addition · Subtraktion · Multiplikation · Division</p><div class="linie" style="width:40%"></div><p>Datum</p></div>
 
 <script>
 {
@@ -328,6 +407,61 @@ const TYP = {
       t2: `Rechne: ${e} ${inv} ${b} = ?`, l: `Die Zahl ist ${zahl}, denn ${rech(op, a, b, e)}.` };
   },
 };
+/* ---------- Spielaufgaben ---------- */
+const DAT = { add: "der Summe", sub: "der Differenz", mul: "dem Produkt", div: "dem Quotienten" };
+const WOERTER_VON = (op) => [...new Set(OP[op].lab)];
+const SPIEL = {
+  ballon(op, lv) {
+    const [a, b, e] = zahlen(op, lv);
+    const kand = [e + 1, e - 1, e + 10, e - 10, e + 2, e - 2];
+    const falschOp = { add: a - b, sub: a + b, mul: a + b, div: a * b }[op];
+    if (falschOp > 0) kand.unshift(falschOp);
+    const opts = [];
+    for (const k of kand) if (k > 0 && k !== e && !opts.includes(k) && opts.length < 4) opts.push(k);
+    return { typ: "🎮 Ballon-Platzen", game: "ballon", q: `Lass den Ballon mit ${DAT[op]} von ${a} und ${b} platzen!`, opts: mischen([e, ...opts]).map(String), ok: String(e),
+      t1: `${gross(OP[op].erg)} heißt: ${OP[op].tun} rechnen.`, t2: `Rechne: ${a} ${OP[op].z} ${b} = ?`, l: rech(op, a, b, e) };
+  },
+  fangen(op, lv) {
+    const gut = WOERTER_VON(op), n = lv === 1 ? 6 : 8;
+    const rest = mischen(ALLE_WOERTER.filter((w) => !gut.includes(w))).slice(0, n - gut.length);
+    const L = OP[op].lab;
+    return { typ: "🎮 Wörter fangen", game: "fangen", q: `Fange alle Fachwörter der <b>${OP[op].name}</b>! Tippe sie an.`, woerter: mischen([...gut, ...rest]), gut,
+      t1: `Das Zeichen der ${OP[op].name} ist ${OP[op].z}. Es sind ${gut.length} Wörter.`, t2: `${L[0]} ${OP[op].z} ${L[1]} = ${L[2]}`,
+      l: `Zur ${OP[op].name} gehören: ${gut.join(", ")}.` };
+  },
+  ziel(op, lv) {
+    let [x, y, e] = zahlen(op, lv);
+    for (let v = 0; x === y && v < 30; v++) [x, y, e] = zahlen(op, lv);
+    const passt = (p, q) => { const [g, k] = p > q ? [p, q] : [q, p]; return op === "add" ? p + q === e : op === "mul" ? p * q === e : op === "sub" ? g - k === e : k > 0 && g / k === e && g !== k; };
+    let zahlenL;
+    for (let v = 0; v < 200; v++) {
+      const st = [x, y];
+      for (let t = 0; st.length < 6 && t < 300; t++) {
+        const basis = pick([x, y]), d = op === "mul" || op === "div" ? R(1, Math.max(6, Math.round(basis * .4))) : R(2, Math.max(9, Math.round(basis * .3)));
+        const z = Math.random() < .5 ? basis + d : basis - d;
+        if (z > 1 && !st.includes(z)) st.push(z);
+      }
+      if (st.length < 6) continue;
+      let paare = 0;
+      for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) if (passt(st[i], st[j])) paare++;
+      if (paare === 1) { zahlenL = st; break; }
+    }
+    if (!zahlenL) return SPIEL.ballon(op, lv);
+    const art = { add: "deren Summe", sub: "deren Differenz", mul: "deren Produkt", div: "deren Quotient" }[op];
+    return { typ: "🎮 Zahlenpaar finden", game: "ziel", q: `Tippe die zwei Zahlen an, ${art} <b>${e}</b> ist.`, zahlenL: mischen(zahlenL), paar: [x, y],
+      t1: `${gross(OP[op].erg)} heißt: ${OP[op].tun} rechnen. Probiere Paare aus.`, t2: `Eine der Zahlen ist ${x}.`, l: rech(op, x, y, e) };
+  },
+  paare(op, lv, ops) {
+    const reihe = mischen(ops.length > 1 ? ops : [op, op, op]).concat(mischen(ops)).slice(0, 3);
+    const items = [];
+    for (const o of reihe) {
+      for (let v = 0; v < 30; v++) { const [a, b, e] = zahlen(o, lv); if (!items.some((it) => it.e === e)) { items.push({ o, a, b, e }); break; } }
+    }
+    return { typ: "🎮 Paare finden", game: "paare", q: "Welches Ergebnis gehört zu welcher Aufgabe? Tippe links, dann rechts.", items,
+      t1: "Rechne jede Aufgabe links aus. Dann suche das Ergebnis rechts.", t2: `Zum Beispiel: ${rech(items[0].o, items[0].a, items[0].b, items[0].e)}`,
+      l: items.map((it) => rech(it.o, it.a, it.b, it.e)).join(" &nbsp;·&nbsp; ") };
+  },
+};
 /* ---------- Aufgaben fürs Heft (ausführlicher, zum Selbstkorrigieren) ---------- */
 const NAMEN = ["Lea", "Tim", "Mia", "Ben", "Ela", "Noah", "Lina", "Emil", "Ayla", "Finn"];
 const HEFT = {
@@ -394,14 +528,15 @@ function aktualisiere() {
   for (const b of $("modi").querySelectorAll(".modus")) b.setAttribute("aria-pressed", wahl.modus === b.dataset.m);
   for (const b of $("stufen").querySelectorAll(".stufe")) b.setAttribute("aria-pressed", wahl.lv === Number(b.dataset.lv));
   for (const b of $("ops").querySelectorAll(".chip")) b.setAttribute("aria-pressed", wahl.ops.includes(b.dataset.op));
-  $("los").querySelector(".txt").textContent = wahl.modus === "heft" ? `Los geht's – ${HEFT_ANZAHL} Aufgaben fürs Heft` : "Los geht's – 10 Aufgaben";
+  $("los").querySelector(".txt").textContent = wahl.modus === "heft" ? `Los geht's – ${HEFT_ANZAHL} Aufgaben fürs Heft` : "Los geht's – 10 Aufgaben mit 🎮 Spielen";
   pille($("modi")); pille($("stufen"));
 }
 let gebaut = false;
 function baueStart() {
+  zeigeKonto($("kontoStart")); themaAn();
   if (gebaut) { aktualisiere(); return; }
   gebaut = true;
-  $("modi").innerHTML = [["schnell", "⚡ Schnelle Runde", "10 Aufgaben direkt am Bildschirm"], ["heft", "📒 Richtig üben", `${HEFT_ANZAHL} ausführliche Aufgaben im Übungsheft, danach selbst kontrollieren`]]
+  $("modi").innerHTML = [["schnell", "⚡ Schnelle Runde", "10 Aufgaben direkt am Bildschirm, mit 3 kleinen Spielen"], ["heft", "📒 Richtig üben", `${HEFT_ANZAHL} ausführliche Aufgaben im Übungsheft, danach selbst kontrollieren`]]
     .map(([k, t, u]) => `<button type="button" class="modus" data-m="${k}"><b>${t}</b><span>${u}</span></button>`).join("");
   $("ops").innerHTML = Object.entries(OP).map(([k, o]) => `<button type="button" class="chip" data-op="${k}">${o.z === "·" ? "<span class=mp></span>" : o.z}<small>${o.name}</small></button>`).join("")
     + `<button type="button" id="alleOps">Alle<br>anschalten</button>`;
@@ -427,6 +562,63 @@ function baueStart() {
   aktualisiere();
 }
 
+/* ---------- Sammelkonto: das Rechen-Tier wächst mit jedem Stern ----------
+   Gespeichert wird nur die Zahl der Sterne auf diesem Gerät, keine Namen. */
+const ZIELE = [
+  { p: 10, tier: "🐣", name: "Rechen-Küken", abz: "🥉", titel: "Dein Ei ist geschlüpft!", text: "Aus dem Ei ist ein Rechen-Küken geworden.", geschenk: "🥉 Bronze-Abzeichen „Rechen-Starter“" },
+  { p: 20, tier: "🐥", name: "Rechen-Vogel", abz: "🥈", titel: "Dein Küken ist flügge!", text: "Es ist jetzt ein kleiner Rechen-Vogel.", geschenk: "🥈 Silber-Abzeichen „Begriffe-Kenner“ und ab jetzt Regenbogen-Sterne 🌈" },
+  { p: 50, tier: "🦉", name: "Rechen-Eule", abz: "🥇", titel: "Eine weise Rechen-Eule!", text: "Dein Vogel ist zur klugen Rechen-Eule geworden.", geschenk: "🥇 Gold-Abzeichen „Rechen-Profi“ und neue Hintergründe: 🌴 Dschungel und 🌌 Sternenhimmel" },
+  { p: 100, tier: "🐉", name: "Mathe-Drache", abz: "🏆", titel: "Der Mathe-Drache ist da!", text: "100 Sterne! Deine Eule hat sich in einen Mathe-Drachen verwandelt.", geschenk: "🏆 Pokal „Rechen-Meister“ und eine Urkunde zum Ausdrucken 🖨️ – zeig sie deiner Lehrkraft!" },
+];
+const konto = { p: 0, gefeiert: 0, thema: "" };
+try { Object.assign(konto, JSON.parse(localStorage.getItem("mu-rb-konto") || "{}")); } catch (e) { /* ohne Speicher */ }
+const kontoMerken = () => { try { localStorage.setItem("mu-rb-konto", JSON.stringify(konto)); } catch (e) { /* egal */ } };
+function stufeVon(p) {
+  let i = -1; ZIELE.forEach((z, k) => { if (p >= z.p) i = k; });
+  const von = i < 0 ? 0 : ZIELE[i].p, bis = i < ZIELE.length - 1 ? ZIELE[i + 1].p : 200;
+  return { tier: i < 0 ? "🥚" : ZIELE[i].tier, name: i < 0 ? "Rechen-Ei" : ZIELE[i].name, von, bis, i, anteil: Math.min(1, (p - von) / (bis - von)) };
+}
+/* Größe: wächst mit jedem Stern, springt bei jeder Verwandlung wieder etwas zurück */
+const tierGroesse = (p, max) => { const s = stufeVon(p); return Math.round(max * (0.6 + 0.4 * s.anteil)); };
+function tierHTML(p, max) { const s = stufeVon(p); return `<div class="tier" style="font-size:${tierGroesse(p, max)}px"><span>${s.tier}</span></div>`; }
+function zeigeKonto(box, extra) {
+  const s = stufeVon(konto.p), naechstes = ZIELE.find((z) => z.p > konto.p);
+  box.innerHTML = `${tierHTML(konto.p, 104)}<div class="txt"><div class="name">Dein ${s.name}</div>
+    <div class="zahl">⭐ ${konto.p} Sterne gesammelt${extra ? ` · <span style="color:var(--gr)">${extra}</span>` : ""}</div>
+    <div class="bahn"><i style="width:0"></i></div>
+    <div class="naechst">${naechstes ? `Noch ${naechstes.p - konto.p} ⭐ bis zur nächsten Überraschung` : "Dein Drache wächst mit jedem Stern weiter!"}</div>
+    <div class="abz">${ZIELE.map((z) => `<span class="${konto.p >= z.p ? "" : "zu"}" title="${z.p} Sterne">${konto.p >= z.p ? z.abz : "?"}</span>`).join("")}</div>
+    ${konto.p >= 50 ? `<div id="themen">${[["", "🌊 Himmel"], ["dschungel", "🌴 Dschungel"], ["nacht", "🌌 Sternenhimmel"]].map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="${konto.thema === k}">${t}</button>`).join("")}</div>` : ""}
+    ${konto.p >= 100 ? `<button type="button" id="urkundeKn">🖨️ Urkunde drucken</button>` : ""}</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { box.querySelector(".bahn i").style.width = s.anteil * 100 + "%"; }));
+  for (const b of box.querySelectorAll("#themen button")) b.onclick = () => { konto.thema = b.dataset.t; kontoMerken(); themaAn(); zeigeKonto(box, extra); };
+  if (box.querySelector("#urkundeKn")) box.querySelector("#urkundeKn").onclick = () => print();
+}
+const themaAn = () => { document.body.classList.remove("nacht", "dschungel"); if (konto.thema && konto.p >= 50) document.body.classList.add(konto.thema); };
+function zeigeMiniTier() { $("minitier").innerHTML = tierHTML(konto.p, 64); }
+function sternDazu(n) {
+  konto.p = Math.max(0, konto.p + n); kontoMerken();
+  const box = $("spiel").hidden ? null : $("minitier");
+  if (box) {
+    box.innerHTML = tierHTML(konto.p - n, 64);
+    requestAnimationFrame(() => { const t = box.querySelector(".tier"); t.style.fontSize = tierGroesse(konto.p, 64) + "px"; t.querySelector("span").textContent = stufeVon(konto.p).tier; t.classList.add("waechst"); });
+    if (n > 0) { const plus = document.createElement("div"); plus.className = "plus1"; plus.textContent = "+1 ⭐"; $("spiel").append(plus); setTimeout(() => plus.remove(), 1300); }
+  }
+  const neu = ZIELE.filter((z) => z.p <= konto.p && z.p > konto.gefeiert);
+  if (neu.length) { konto.gefeiert = neu[neu.length - 1].p; kontoMerken(); setTimeout(() => feiern(neu[neu.length - 1]), KEIN_MOTION ? 0 : 900); }
+}
+function feiern(z) {
+  $("feierTier").textContent = z.tier; $("feierTitel").textContent = z.titel;
+  $("feierText").textContent = `${z.p} Sterne gesammelt! ${z.text}`; $("feierGeschenk").textContent = "🎁 " + z.geschenk;
+  $("feier").hidden = false; $("feierOk").focus();
+  if (!KEIN_MOTION) for (let k = 0; k < 40; k++) {
+    const c = document.createElement("i"); c.className = "konfetti";
+    c.style.left = Math.random() * 100 + "vw"; c.style.background = pick(["#e8505b", "#f5b800", "#14803c", "#1356a8", "#8e44ad", "#e8760c"]);
+    c.style.animationDelay = Math.random() * .8 + "s"; c.style.animationDuration = 2.2 + Math.random() * 1.4 + "s";
+    document.body.append(c); setTimeout(() => c.remove(), 4500);
+  }
+}
+
 /* ---------- Flüssig-Stern (Belohnung) ---------- */
 let sternNr = 0;
 function stern(anteil, groesse) {
@@ -434,7 +626,8 @@ function stern(anteil, groesse) {
   return `<svg class="stern plopp" width="${groesse}" height="${groesse}" viewBox="0 0 100 100" aria-hidden="true">
     <defs><clipPath id="${id}"><path d="M50 4l13.5 28 30.5 4.3-22 21.5 5.2 30.4L50 73.8 22.8 88.2 28 57.8 6 36.3l30.5-4.3z"/></clipPath></defs>
     <path d="M50 4l13.5 28 30.5 4.3-22 21.5 5.2 30.4L50 73.8 22.8 88.2 28 57.8 6 36.3l30.5-4.3z" fill="#fff4cc"/>
-    <g clip-path="url(#${id})"><g class="flut"><g class="welle"><path d="M0 ${y} q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H0z" fill="#f5b800"/></g></g></g>
+    <linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8505b"/><stop offset=".3" stop-color="#f5b800"/><stop offset=".6" stop-color="#14a05a"/><stop offset="1" stop-color="#1356a8"/></linearGradient>
+    <g clip-path="url(#${id})"><g class="flut"><g class="welle"><path d="M0 ${y} q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H0z" fill="${konto.p >= 20 ? `url(#${id}r)` : "#f5b800"}"/></g></g></g>
     <path d="M50 4l13.5 28 30.5 4.3-22 21.5 5.2 30.4L50 73.8 22.8 88.2 28 57.8 6 36.3l30.5-4.3z" fill="none" stroke="#c78f00" stroke-width="4" stroke-linejoin="round"/></svg>`;
 }
 
@@ -443,9 +636,10 @@ let liste = [], nr = 0, versuche = 0, tipp = 0, ergebnisse = [];
 function neueRunde() {
   const typen = MIX[wahl.lv], ops = mischen(wahl.ops);
   liste = [];
+  const spiele = mischen(Object.keys(SPIEL)).slice(0, 3);
   for (let k = 0; k < ANZAHL; k++) {
-    const op = ops[k % ops.length], t = typen[k % typen.length];
-    liste.push(TYP[t](op, wahl.lv, wahl.ops));
+    const op = ops[k % ops.length];
+    liste.push(k < spiele.length ? SPIEL[spiele[k]](op, wahl.lv, wahl.ops) : TYP[typen[k % typen.length]](op, wahl.lv, wahl.ops));
   }
   liste = mischen(liste); nr = 0; ergebnisse = [];
   $("start").hidden = $("ende").hidden = true; $("spiel").hidden = false;
@@ -454,46 +648,106 @@ function neueRunde() {
 function zeige() {
   const a = liste[nr]; versuche = 0; tipp = 0;
   $("punkte").innerHTML = liste.map((_, k) => `<span class="${k === nr ? "jetzt" : ergebnisse[k] === 2 ? "ok" : ergebnisse[k] === 1 ? "halb" : ""}"></span>`).join("");
-  $("typ").textContent = a.typ;
+  $("typ").textContent = a.typ; $("typ").classList.toggle("game", !!a.game);
+  $("opts").classList.toggle("ballons", a.game === "ballon");
+  $("feld").hidden = !a.woerter && !a.zahlenL && !a.items; $("feld").innerHTML = ""; $("feld").className = "";
+  if (a.woerter || a.zahlenL || a.items) baueFeld(a);
   $("stand").textContent = `Aufgabe ${nr + 1} von ${ANZAHL} · ${"★".repeat(wahl.lv)}`;
   $("frage").innerHTML = a.q;
   $("term").hidden = !a.term; $("term").style.background = a.bg || "";
   $("term").innerHTML = (a.term || []).map((x, k) => `<span class="${typeof x === "number" ? "z" : ""}${k === a.hl ? " hl" : ""}">${x === "·" ? "<span class=mp></span>" : x}</span>`).join("");
-  $("opts").hidden = !a.opts; $("eingabe").hidden = !!a.opts;
+  $("opts").hidden = !a.opts; $("eingabe").hidden = !!a.opts || !!a.game;
   $("opts").innerHTML = (a.opts || []).map((o) => `<button type="button">${o}</button>`).join("");
   for (const b of $("opts").children) b.onclick = () => pruefe(b.textContent, b);
   $("zahl").value = ""; $("zahl").className = ""; $("zahl").disabled = $("pruefen").disabled = false;
   $("t1").hidden = false; $("t1").disabled = false; $("t2").hidden = true;
   $("tippbox").innerHTML = ""; $("rueck").textContent = ""; $("rueck").className = "";
   $("loesung").hidden = true; $("weiter").hidden = true;
-  if (!a.opts) setTimeout(() => $("zahl").focus(), 60);
+  if (!a.opts && !a.game) setTimeout(() => $("zahl").focus(), 60);
+  zeigeMiniTier();
 }
 function pruefe(w, knopf) {
   const a = liste[nr];
   const ok = a.opts ? w === a.ok : String(w).replace(/[\s.]/g, "") === String(a.ans);
   versuche++;
   if (ok) {
-    ergebnisse[nr] = versuche === 1 && tipp === 0 ? 2 : 1;
-    $("rueck").innerHTML = pick(["Super!", "Richtig!", "Klasse!", "Genau!"]) + (versuche === 1 && tipp === 0 ? stern(1, 56) : "");
-    $("rueck").className = "gr";
     if (knopf) knopf.classList.add("ok"); else $("zahl").className = "ok";
-    fertig();
+    geloest(versuche === 1 && tipp === 0 ? 2 : 1);
     return;
   }
   if (knopf) { knopf.classList.add("nein"); knopf.disabled = true; } else $("zahl").className = "nein";
   if (versuche >= 3) {
-    ergebnisse[nr] = 0;
-    $("rueck").textContent = "Schau dir die Lösung an."; $("rueck").className = "or";
-    if (a.opts) for (const b of $("opts").children) if (b.textContent === a.ok) b.classList.add("ok");
-    fertig();
+    if (a.opts) for (const b of $("opts").children) if (b.textContent === a.ok) b.classList.add(a.game === "ballon" ? "zeigok" : "ok");
+    aufloesen();
     return;
   }
   $("rueck").textContent = versuche === 1 ? "Noch nicht. Versuch es nochmal!" : "Leider falsch. Nimm einen 💡 Tipp!";
   $("rueck").className = "or";
 }
+function geloest(wert) {
+  ergebnisse[nr] = wert;
+  $("rueck").innerHTML = pick(["Super!", "Richtig!", "Klasse!", "Genau!"]) + (wert === 2 ? stern(1, 56) : "");
+  $("rueck").className = "gr";
+  fertig();
+  if (wert === 2) sternDazu(1);
+}
+function aufloesen() {
+  ergebnisse[nr] = 0;
+  $("rueck").textContent = "Schau dir die Lösung an."; $("rueck").className = "or";
+  fertig();
+}
+/* Spielfelder: Wörter fangen, Zahlenpaar, Paare finden */
+function baueFeld(a) {
+  const f = $("feld"); let fehler = 0, sel = null;
+  const fehlerDa = (knoepfe) => {
+    fehler++; versuche++;
+    for (const x of knoepfe) { x.classList.remove("falsch", "sel"); void x.offsetWidth; x.classList.add("falsch"); }
+    if (fehler >= 3) { zeigLoesung(); aufloesen(); return; }
+    $("rueck").textContent = fehler === 1 ? "Noch nicht. Versuch es nochmal!" : "Leider falsch. Nimm einen 💡 Tipp!"; $("rueck").className = "or";
+  };
+  const gut = () => geloest(fehler === 0 && tipp === 0 ? 2 : 1);
+  let zeigLoesung = () => {};
+  if (a.woerter) {
+    f.innerHTML = a.woerter.map((w) => `<button type="button">${w}</button>`).join("");
+    zeigLoesung = () => { for (const b of f.children) if (a.gut.includes(b.textContent) && !b.classList.contains("ok")) b.classList.add("zeig"); };
+    for (const b of f.children) b.onclick = () => {
+      if (b.classList.contains("ok")) return;
+      if (a.gut.includes(b.textContent)) {
+        b.classList.add("ok"); $("rueck").textContent = "";
+        if ([...f.children].filter((x) => x.classList.contains("ok")).length === a.gut.length) gut();
+      } else fehlerDa([b]);
+    };
+  } else if (a.zahlenL) {
+    f.className = "zahlen";
+    f.innerHTML = a.zahlenL.map((z) => `<button type="button">${z}</button>`).join("");
+    zeigLoesung = () => { for (const b of f.children) if (a.paar.includes(Number(b.textContent))) b.classList.add("zeig"); };
+    for (const b of f.children) b.onclick = () => {
+      if (!sel) { sel = b; b.classList.add("sel"); return; }
+      if (sel === b) { b.classList.remove("sel"); sel = null; return; }
+      const p = [Number(sel.textContent), Number(b.textContent)];
+      if (p.includes(a.paar[0]) && p.includes(a.paar[1])) { for (const x of [sel, b]) { x.classList.remove("sel"); x.classList.add("ok"); } sel = null; gut(); }
+      else { const s2 = sel; sel = null; fehlerDa([s2, b]); }
+    };
+  } else {
+    f.className = "paare";
+    const rechts = mischen(a.items.map((_, k) => k));
+    f.innerHTML = `<div class="spalte">${a.items.map((it, k) => `<button type="button" data-k="${k}" data-s="l">${gross(satz(it.o, it.a, it.b, false))}</button>`).join("")}</div>`
+      + `<div class="spalte">${rechts.map((k) => `<button type="button" data-k="${k}" data-s="r">${a.items[k].e}</button>`).join("")}</div>`;
+    zeigLoesung = () => { for (const b of f.querySelectorAll("button:not(.ok)")) b.classList.add("zeig"); };
+    for (const b of f.querySelectorAll("button")) b.onclick = () => {
+      if (b.classList.contains("ok")) return;
+      if (!sel || sel.dataset.s === b.dataset.s) { if (sel) sel.classList.remove("sel"); sel = b; b.classList.add("sel"); return; }
+      if (sel.dataset.k === b.dataset.k) {
+        for (const x of [sel, b]) { x.classList.remove("sel"); x.classList.add("ok"); } sel = null; $("rueck").textContent = "";
+        if (f.querySelectorAll("button:not(.ok)").length === 0) gut();
+      } else { const s2 = sel; sel = null; fehlerDa([s2, b]); }
+    };
+  }
+}
 function fertig() {
   const a = liste[nr];
   for (const b of $("opts").children) b.disabled = true;
+  for (const b of $("feld").querySelectorAll("button")) b.disabled = true;
   $("zahl").disabled = $("pruefen").disabled = true;
   $("t1").hidden = $("t2").hidden = true;
   $("loesung").hidden = false; $("loesung").innerHTML = "✔ " + a.l;
@@ -512,6 +766,7 @@ function ende() {
   $("lob").textContent = geschafft >= 9 ? "🏆 Spitze!" : geschafft >= 7 ? "👍 Gut gemacht!" : "💪 Weiter üben!";
   $("ergebnis").textContent = `${geschafft} von ${ANZAHL}`;
   $("endstern").innerHTML = stern(sterne / ANZAHL, 130);
+  zeigeKonto($("kontoEnde"), `+${sterne} ⭐ in dieser Runde`);
   $("erkl").textContent = `${sterne} ⭐ ohne Tipp beim ersten Versuch. ${geschafft >= 9 && wahl.lv < 3 ? "Probier doch die nächste Stufe!" : "Mit „Neue Aufgaben“ bekommst du neue Zahlen."}`;
 }
 
@@ -555,7 +810,9 @@ function heftVerdrahten() {
       if (stufe === 1) tb.textContent = "💡 Großer Tipp"; else tb.hidden = true;
     };
     for (const b of h.querySelectorAll(".bew button")) b.onclick = () => {
+      const vorher = heftBew[k] === true;
       heftBew[k] = b.classList.contains("ja");
+      if (heftBew[k] && !vorher) sternDazu(1); else if (!heftBew[k] && vorher) sternDazu(-1);
       for (const x of h.querySelectorAll(".bew button")) x.classList.toggle("an", x === b);
       zaehle();
     };
@@ -564,7 +821,7 @@ function heftVerdrahten() {
 }
 function zaehle() {
   const n = heftBew.filter((x) => x === true).length, bewertet = heftBew.filter((x) => x !== undefined).length;
-  $("heftStand").textContent = bewertet < HEFT_ANZAHL ? `Kontrolliert: ${bewertet} von ${HEFT_ANZAHL}` :
+  $("heftStand").textContent = bewertet < HEFT_ANZAHL ? `Kontrolliert: ${bewertet} von ${HEFT_ANZAHL} · jede richtige Aufgabe = 1 ⭐ für dein Tier` :
     `${n} von ${HEFT_ANZAHL} richtig! ${n >= 11 ? "🏆 Spitze!" : n >= 8 ? "👍 Gut gemacht!" : "💪 Verbessere mit Grün und übe weiter."}`;
 }
 function loesungenZeigen() {
@@ -634,6 +891,7 @@ function warmWeiter() {
   $("warmMeld").style.color = "var(--gr)";
   $("warmMeld").textContent = warmFehler === 0 ? "⭐ Alles ohne Fehler!" : `Fertig – mit ${warmFehler} ${warmFehler === 1 ? "Fehler" : "Fehlern"}.`;
 }
+$("feierOk").onclick = () => { $("feier").hidden = true; if (!$("ende").hidden) zeigeKonto($("kontoEnde")); };
 $("warmLos").onclick = () => { $("warm").hidden = true; warmNach(); };
 $("los").onclick = () => {
   const los = $("los");
@@ -647,7 +905,7 @@ $("los").onclick = () => {
 $("nochmal").onclick = neueRunde;
 $("einst").onclick = () => { $("ende").hidden = true; $("start").hidden = false; baueStart(); };
 baueStart();
-if (location.search.includes("selbsttest")) window.__T = { TYP, MIX, OP, HEFT };
+if (location.search.includes("selbsttest")) window.__T = { TYP, MIX, OP, HEFT, SPIEL, konto, stufeVon, sternDazu };
 }
 </script>
 <script src="../../zurueck.js"></script>
