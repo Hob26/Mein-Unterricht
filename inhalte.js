@@ -28,6 +28,9 @@ const KLASSEN = {
         { titel: "Rechenbegriffe", uebungen: [ ["Die Rechenbegriffe", "rechenbegriffe.html"], ] },
       ] },
       { name: "Deutsch", ordner: "deutsch", bild: "bilder/deutsch5.jpg", farbe: "#E8D3A2", themen: [
+        { titel: "Allgemeinwissen", uebungen: [
+          ["Allgemeinwissen-Quiz (4 Teams)", "allgemeinwissen-quiz.html", "🧠"],
+        ] },
       ] },
       { name: "Natur und Technik", ordner: "nt", bild: "bilder/nt5.jpg", farbe: "#8AD8BE", themen: [
         { titel: "Energiequelle Sonne", uebungen: [] },
