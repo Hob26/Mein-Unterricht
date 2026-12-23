@@ -180,7 +180,8 @@ table.merk td.e{color:var(--gr)}
 /* ---------- Sammelkonto und Rechen-Tier ---------- */
 .konto{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#fff8dc,#ffe9c7);border:3px solid #c79a00;border-radius:22px;padding:12px 16px;margin:0 0 16px}
 .tier{flex:none;width:120px;height:120px;display:flex;align-items:flex-end;justify-content:center;line-height:1;transition:font-size .8s cubic-bezier(.32,.72,0,1)}
-.tier span{display:inline-block;transform-origin:50% 100%}
+.tier span{display:inline-block;transform-origin:50% 100%;position:relative}
+.tier .krone{position:absolute;left:50%;top:-.38em;transform:translateX(-30%) rotate(-12deg);font-size:.45em;font-weight:400}
 .tier.waechst span{animation:wachsen .8s cubic-bezier(.32,.72,0,1)}
 @keyframes wachsen{40%{transform:scale(1.18,.9)}70%{transform:scale(.96,1.05)}}
 .konto .txt{flex:1}
@@ -292,7 +293,7 @@ body.dschungel{background:#e3f4dc radial-gradient(#14803c22 3px,transparent 4px)
 </section>
 </main>
 <div id="feier" hidden><div class="box"><div class="gross2" id="feierTier"></div><h3 id="feierTitel"></h3><p id="feierText"></p><div class="geschenk" id="feierGeschenk"></div><button id="feierOk" type="button">Juhu, weiter! →</button></div></div>
-<div id="urkunde"><div class="t">🐉</div><h2>Urkunde</h2><div class="linie"></div><p>(Name)</p>
+<div id="urkunde"><div class="t">👑🦖</div><h2>Urkunde</h2><div class="linie"></div><p>(Name)</p>
 <p>hat beim Üben der Rechenbegriffe <b>100 Sterne</b> gesammelt<br>und ist jetzt <b>Rechen-Meisterin</b> oder <b>Rechen-Meister</b>!</p>
 <p>Addition · Subtraktion · Multiplikation · Division</p><div class="linie" style="width:40%"></div><p>Datum</p></div>
 
@@ -565,10 +566,10 @@ function baueStart() {
 /* ---------- Sammelkonto: das Rechen-Tier wächst mit jedem Stern ----------
    Gespeichert wird nur die Zahl der Sterne auf diesem Gerät, keine Namen. */
 const ZIELE = [
-  { p: 10, tier: "🐣", name: "Rechen-Küken", abz: "🥉", titel: "Dein Ei ist geschlüpft!", text: "Aus dem Ei ist ein Rechen-Küken geworden.", geschenk: "🥉 Bronze-Abzeichen „Rechen-Starter“" },
-  { p: 20, tier: "🐥", name: "Rechen-Vogel", abz: "🥈", titel: "Dein Küken ist flügge!", text: "Es ist jetzt ein kleiner Rechen-Vogel.", geschenk: "🥈 Silber-Abzeichen „Begriffe-Kenner“ und ab jetzt Regenbogen-Sterne 🌈" },
-  { p: 50, tier: "🦉", name: "Rechen-Eule", abz: "🥇", titel: "Eine weise Rechen-Eule!", text: "Dein Vogel ist zur klugen Rechen-Eule geworden.", geschenk: "🥇 Gold-Abzeichen „Rechen-Profi“ und neue Hintergründe: 🌴 Dschungel und 🌌 Sternenhimmel" },
-  { p: 100, tier: "🐉", name: "Mathe-Drache", abz: "🏆", titel: "Der Mathe-Drache ist da!", text: "100 Sterne! Deine Eule hat sich in einen Mathe-Drachen verwandelt.", geschenk: "🏆 Pokal „Rechen-Meister“ und eine Urkunde zum Ausdrucken 🖨️ – zeig sie deiner Lehrkraft!" },
+  { p: 10, tier: "🦎", name: "Dino-Baby", abz: "🥉", titel: "Dein Ei ist geschlüpft!", text: "Ein kleines Dino-Baby ist herausgekrabbelt.", geschenk: "🥉 Bronze-Abzeichen „Rechen-Starter“" },
+  { p: 20, tier: "🦕", name: "Langhals-Dino", abz: "🥈", titel: "Dein Dino wird groß!", text: "Aus dem Dino-Baby ist ein Langhals-Dino geworden.", geschenk: "🥈 Silber-Abzeichen „Begriffe-Kenner“ und ab jetzt Regenbogen-Sterne 🌈" },
+  { p: 50, tier: "🦖", name: "T-Rex", abz: "🥇", titel: "Roaaar – ein T-Rex!", text: "Dein Dino ist jetzt ein starker T-Rex.", geschenk: "🥇 Gold-Abzeichen „Rechen-Profi“ und neue Hintergründe: 🌴 Dschungel und 🌌 Sternenhimmel" },
+  { p: 100, tier: "🦖", krone: true, name: "Dino-König", abz: "🏆", titel: "Der Dino-König ist da!", text: "Dein T-Rex trägt jetzt die Krone.", geschenk: "🏆 Pokal „Rechen-Meister“ und eine Urkunde zum Ausdrucken 🖨️ – zeig sie deiner Lehrkraft!" },
 ];
 const konto = { p: 0, gefeiert: 0, thema: "" };
 try { Object.assign(konto, JSON.parse(localStorage.getItem("mu-rb-konto") || "{}")); } catch (e) { /* ohne Speicher */ }
@@ -576,17 +577,17 @@ const kontoMerken = () => { try { localStorage.setItem("mu-rb-konto", JSON.strin
 function stufeVon(p) {
   let i = -1; ZIELE.forEach((z, k) => { if (p >= z.p) i = k; });
   const von = i < 0 ? 0 : ZIELE[i].p, bis = i < ZIELE.length - 1 ? ZIELE[i + 1].p : 200;
-  return { tier: i < 0 ? "🥚" : ZIELE[i].tier, name: i < 0 ? "Rechen-Ei" : ZIELE[i].name, von, bis, i, anteil: Math.min(1, (p - von) / (bis - von)) };
+  return { tier: i < 0 ? "🥚" : ZIELE[i].tier, krone: i >= 0 && !!ZIELE[i].krone, name: i < 0 ? "Dino-Ei" : ZIELE[i].name, von, bis, i, anteil: Math.min(1, (p - von) / (bis - von)) };
 }
 /* Größe: wächst mit jedem Stern, springt bei jeder Verwandlung wieder etwas zurück */
 const tierGroesse = (p, max) => { const s = stufeVon(p); return Math.round(max * (0.6 + 0.4 * s.anteil)); };
-function tierHTML(p, max) { const s = stufeVon(p); return `<div class="tier" style="font-size:${tierGroesse(p, max)}px"><span>${s.tier}</span></div>`; }
+function tierHTML(p, max) { const s = stufeVon(p); return `<div class="tier" style="font-size:${tierGroesse(p, max)}px"><span>${s.krone ? '<b class="krone">👑</b>' : ""}${s.tier}</span></div>`; }
 function zeigeKonto(box, extra) {
   const s = stufeVon(konto.p), naechstes = ZIELE.find((z) => z.p > konto.p);
   box.innerHTML = `${tierHTML(konto.p, 104)}<div class="txt"><div class="name">Dein ${s.name}</div>
     <div class="zahl">⭐ ${konto.p} Sterne gesammelt${extra ? ` · <span style="color:var(--gr)">${extra}</span>` : ""}</div>
     <div class="bahn"><i style="width:0"></i></div>
-    <div class="naechst">${naechstes ? `Noch ${naechstes.p - konto.p} ⭐ bis zur nächsten Überraschung` : "Dein Drache wächst mit jedem Stern weiter!"}</div>
+    <div class="naechst">${naechstes ? `Noch ${naechstes.p - konto.p} ⭐ bis zur nächsten Überraschung` : "Dein Dino-König wächst mit jedem Stern weiter!"}</div>
     <div class="abz">${ZIELE.map((z) => `<span class="${konto.p >= z.p ? "" : "zu"}" title="${z.p} Sterne">${konto.p >= z.p ? z.abz : "?"}</span>`).join("")}</div>
     ${konto.p >= 50 ? `<div id="themen">${[["", "🌊 Himmel"], ["dschungel", "🌴 Dschungel"], ["nacht", "🌌 Sternenhimmel"]].map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="${konto.thema === k}">${t}</button>`).join("")}</div>` : ""}
     ${konto.p >= 100 ? `<button type="button" id="urkundeKn">🖨️ Urkunde drucken</button>` : ""}</div>`;
@@ -601,14 +602,14 @@ function sternDazu(n) {
   const box = $("spiel").hidden ? null : $("minitier");
   if (box) {
     box.innerHTML = tierHTML(konto.p - n, 64);
-    requestAnimationFrame(() => { const t = box.querySelector(".tier"); t.style.fontSize = tierGroesse(konto.p, 64) + "px"; t.querySelector("span").textContent = stufeVon(konto.p).tier; t.classList.add("waechst"); });
+    requestAnimationFrame(() => { const t = box.querySelector(".tier"), st = stufeVon(konto.p); t.style.fontSize = tierGroesse(konto.p, 64) + "px"; t.querySelector("span").innerHTML = (st.krone ? '<b class="krone">👑</b>' : "") + st.tier; t.classList.add("waechst"); });
     if (n > 0) { const plus = document.createElement("div"); plus.className = "plus1"; plus.textContent = "+1 ⭐"; $("spiel").append(plus); setTimeout(() => plus.remove(), 1300); }
   }
   const neu = ZIELE.filter((z) => z.p <= konto.p && z.p > konto.gefeiert);
   if (neu.length) { konto.gefeiert = neu[neu.length - 1].p; kontoMerken(); setTimeout(() => feiern(neu[neu.length - 1]), KEIN_MOTION ? 0 : 900); }
 }
 function feiern(z) {
-  $("feierTier").textContent = z.tier; $("feierTitel").textContent = z.titel;
+  $("feierTier").textContent = (z.krone ? "👑" : "") + z.tier; $("feierTitel").textContent = z.titel;
   $("feierText").textContent = `${z.p} Sterne gesammelt! ${z.text}`; $("feierGeschenk").textContent = "🎁 " + z.geschenk;
   $("feier").hidden = false; $("feierOk").focus();
   if (!KEIN_MOTION) for (let k = 0; k < 40; k++) {
