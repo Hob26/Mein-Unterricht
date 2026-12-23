@@ -66,9 +66,12 @@ svg.lk path.an{fill:var(--farbe);stroke:#003357;stroke-width:2}
 <div id="leiste"><span id="name">Allgemeinwissen-Quiz</span><span>Punkte <b id="pk">0</b> &nbsp;·&nbsp; Platz <b id="pk2">–</b></span></div>
 <main>
   <div id="beitritt" hidden>
-    <p class="gross" style="margin:0">Spielcode eingeben</p>
+    <p class="gross" style="margin:0" id="codeTitel">Spielcode eingeben</p>
     <input id="codein" maxlength="6" autocomplete="off" autocapitalize="characters" aria-label="Spielcode">
-    <div class="wahlT"><button data-t="0" style="border-color:#1356a8;color:#1356a8">Blau</button><button data-t="1" style="border-color:#c0392b;color:#c0392b">Rot</button><button data-t="2" style="border-color:#b07d00;color:#b07d00">Gelb</button><button data-t="3" style="border-color:#1e8449;color:#1e8449">Grün</button></div>
+    <div id="nameBox" hidden><p class="gross" style="margin:0">Dein Spitzname</p>
+      <input id="namein" maxlength="14" autocomplete="off" autocapitalize="words" aria-label="Spitzname" style="width:8em;text-transform:none">
+      <p style="font-weight:700;color:var(--leise);margin:6px 0">Bitte nicht deinen echten Namen – z. B. „Blitzfuchs“.</p></div>
+    <div class="wahlT"><button data-t="0" style="border-color:#1356a8;color:#1356a8">Blau</button><button data-t="1" style="border-color:#c0392b;color:#c0392b">Rot</button><button data-t="2" style="border-color:#b07d00;color:#b07d00">Gelb</button><button data-t="3" style="border-color:#1e8449;color:#1e8449">Grün</button><button data-t="s">👤 Einzeln</button></div>
     <button id="beitreten" style="background:var(--gr);border-color:var(--gr);color:#fff">Verbinden</button>
   </div>
   <div id="lobby" hidden><div class="haken" id="lhaken">⏳</div><h2 id="lname">Verbinde …</h2><p id="ltext">Einen Moment …</p></div>
@@ -138,16 +141,30 @@ const PAARFARBE = ["#cfe8ff", "#ffe0b3", "#d7f5d0", "#f3d6f5"];
 let zeit = 20, code = (qp.get("code") || "").toUpperCase(), team = qp.get("team"), rest = 0, uhr = null, G = null, laeuft = false, wartTimer = null, nAkt = 0;
 
 function pub(d) {
-  const ok = senden(BASE + code + "/an-host", { ...d, von: "t" + team, g: G });
+  const ok = senden(BASE + code + "/an-host", { ...d, von: solo ? team : "t" + team, g: G });
   $("verb").textContent = ok ? "" : "Gerade keine Verbindung – nochmal versuchen!";
   return ok ? Promise.resolve() : Promise.reject(new Error("offline"));
 }
 function lobby(haken, titel, text) { $("lobby").hidden = false; $("spiel").hidden = true; $("lhaken").textContent = haken; $("lname").textContent = titel; $("ltext").textContent = text; }
 
+let solo = false, meinName = "";
+const SPEICHER = "wq5-einzeln";
 function start() {
-  if (!/^[A-Z2-9]{6}$/.test(code) || !/^[0-3]$/.test(String(team))) { $("beitritt").hidden = false; return; }
-  team = Number(team);
-  document.documentElement.style.setProperty("--farbe", FARBE[team]);
+  if (String(team) === "s" && /^[A-Z2-9]{6}$/.test(code)) {
+    // Einzelmodus: feste Spieler-Kennung für dieses Spiel (übersteht Neuladen), Spitzname
+    let gs = null; try { gs = JSON.parse(sessionStorage.getItem(SPEICHER) || "null"); } catch (e) { /* egal */ }
+    if (!gs || gs.code !== code || !gs.name) {
+      if (!meinName) { $("beitritt").hidden = false; $("nameBox").hidden = false; $("codein").value = code; $("codein").hidden = true; $("codeTitel").hidden = true; document.querySelector(".wahlT").hidden = true; return; }
+      gs = { code, id: Math.random().toString(36).slice(2, 10), name: meinName };
+      try { sessionStorage.setItem(SPEICHER, JSON.stringify(gs)); } catch (e) { /* egal */ }
+    }
+    solo = true; meinName = gs.name; team = "s" + gs.id;
+    $("name").textContent = meinName;
+  } else {
+    if (!/^[A-Z2-9]{6}$/.test(code) || !/^[0-3]$/.test(String(team))) { $("beitritt").hidden = false; return; }
+    team = Number(team);
+    document.documentElement.style.setProperty("--farbe", FARBE[team]);
+  }
   $("beitritt").hidden = true;
   lobby("⏳", "Verbinde …", "Einen Moment …");
   netz(BASE + code + "/an-team", (d) => {
@@ -158,23 +175,28 @@ function start() {
   }, () => { $("verb").textContent = ""; melden(); }, (msg) => lobby("⚠️", "Keine Verbindung", msg));
 }
 function melden() {
-  pub({ m: "da" }).catch(() => {});
+  pub({ m: "da", name: meinName }).catch(() => {});
   clearTimeout(wartTimer);
   wartTimer = setTimeout(() => { if (!G) lobby("❓", "Keine Antwort vom Board", "Ist das Quiz am Board geöffnet? Stimmt der Code " + code + "? Die Seite lädt sonst neu …"); setTimeout(() => { if (!G) location.reload(); }, 6000); }, 9000);
 }
 function empfang(d) {
   if (d.m === "hallo") {
     clearTimeout(wartTimer);
-    if (d.farbe) document.documentElement.style.setProperty("--farbe", d.farbe);
-    $("name").textContent = d.name; punkte(d.p);
+    if (d.farbe && !solo) document.documentElement.style.setProperty("--farbe", d.farbe);
+    $("name").textContent = d.name; if (solo) eigene(d.pSolo, d.platz); else punkte(d.p);
     laeuft = d.laeuft;
-    if (!laeuft) lobby("✅", d.name, "Ihr seid verbunden! Gleich geht's los – schaut zur Tafel.");
+    if (!laeuft) lobby("✅", d.name, solo ? "Du bist dabei! Gleich geht's los – schau zur Tafel." : "Ihr seid verbunden! Gleich geht's los – schaut zur Tafel.");
   }
   if (d.m === "frage") frage(d);
   if (d.m === "aufl") { if ($("spiel").hidden || nAkt !== d.n) frage(d); aufl(d); }
-  if (d.m === "ende") { stopUhr(); lobby("🏁", d.text, "Ihr habt " + d.p[team] + " Punkte – Platz " + platz(d.p) + "."); punkte(d.p); }
+  if (d.m === "ende") {
+    stopUhr();
+    if (solo) { const r = (d.solo || {})[team] || { p: 0, platz: "–" }; lobby("🏁", d.text, "Du hast " + r.p + " Punkte – Platz " + r.platz + "."); eigene(r.p, r.platz); }
+    else { lobby("🏁", d.text, "Ihr habt " + d.p[team] + " Punkte – Platz " + platz(d.p) + "."); punkte(d.p); }
+  }
 }
 function platz(p) { return 1 + p.filter((x) => x > p[team]).length; }
+function eigene(p, pl) { $("pk").textContent = p ?? 0; $("pk2").textContent = pl ?? "–"; }
 function punkte(p) { if (!p) return; $("pk").textContent = p[team]; $("pk2").textContent = platz(p); }
 
 /* ---------- Antwortfelder je Fragetyp ---------- */
@@ -183,7 +205,7 @@ function frage(d) {
   nAkt = d.n;
   $("lobby").hidden = true; $("spiel").hidden = false;
   $("typ").textContent = `${a.t} · ${d.n}/${d.von2}`;
-  $("frage").innerHTML = a.q;
+  $("frage").innerHTML = a.q + (a.typ === "schaetzen" ? `<br><small style="font:700 16px NU,sans-serif;color:var(--leise)">${solo ? "Am nächsten dran: 2 Punkte · höchstens 10 % daneben: 1 Punkt" : "Das Team, das am nächsten dran ist, bekommt den Punkt."}</small>` : "");
   const m = $("medien");
   if (a.typ === "zoom" || a.typ === "bild") m.innerHTML = `<p class="tafel">👀 Schaut auf die Tafel!</p>`;
   else if (a.typ === "flagge") m.innerHTML = `<div class="flagge">${FLAGGE[a.flagge]}</div>`;
@@ -257,10 +279,11 @@ function entsperren() { for (const x of $("antwort").querySelectorAll("button:no
 function zeige(text, cls) { $("antwort").hidden = true; $("msg").hidden = false; $("msg").className = "gross " + cls; $("msg").textContent = text; }
 function aufl(d) {
   stopUhr(); $("balken").style.transform = "scaleX(0)";
-  const r = d.r[team], a = A[d.n - 1] || {};
-  zeige(r.ok ? (a.typ === "schaetzen" ? "🎯 Am nächsten dran! +1 Punkt" : "✓ Richtig! +1 Punkt") : r.deine === null ? "Zeit um – keine Antwort" : (a.typ === "schaetzen" ? "Knapp daneben – kein Punkt" : "✗ Leider falsch"), r.ok ? "gr" : "or");
+  const r = d.r[team] || { ok: false, deine: null, plus: 0 }, a = A[d.n - 1] || {};
+  const plus = solo ? r.plus : r.ok ? 1 : 0, pt = plus === 1 ? "+1 Punkt" : `+${plus} Punkte`;
+  zeige(r.ok ? (a.typ === "schaetzen" ? (solo && plus === 1 ? "👍 Gut geschätzt! +1 Punkt" : "🎯 Am nächsten dran! " + pt) : "✓ Richtig! " + pt) : r.deine === null ? "Zeit um – keine Antwort" : (a.typ === "schaetzen" ? "Daneben – kein Punkt" : "✗ Leider falsch"), r.ok ? "gr" : "or");
   $("erkl").hidden = false; $("erkl").innerHTML = "Lösung: " + esc(d.loesung) + "<br>" + esc(d.e);
-  punkte(d.p);
+  if (solo) eigene(r.p, r.platz); else punkte(d.p);
 }
 function startUhr() {
   stopUhr();
@@ -269,8 +292,12 @@ function startUhr() {
 }
 function stopUhr() { clearInterval(uhr); uhr = null; }
 
-for (const b of document.querySelectorAll(".wahlT button")) b.onclick = () => { team = b.dataset.t; for (const x of document.querySelectorAll(".wahlT button")) x.classList.toggle("an", x === b); };
-$("beitreten").onclick = () => { code = $("codein").value.trim().toUpperCase(); start(); };
+for (const b of document.querySelectorAll(".wahlT button")) b.onclick = () => { team = b.dataset.t; $("nameBox").hidden = team !== "s"; for (const x of document.querySelectorAll(".wahlT button")) x.classList.toggle("an", x === b); };
+$("beitreten").onclick = () => {
+  code = $("codein").value.trim().toUpperCase();
+  if (String(team) === "s") { meinName = $("namein").value.replace(/[<>&"'\\]/g, "").trim().slice(0, 14); if (!meinName) { $("nameBox").hidden = false; $("namein").focus(); return; } }
+  start();
+};
 start();
 }
 </script>
