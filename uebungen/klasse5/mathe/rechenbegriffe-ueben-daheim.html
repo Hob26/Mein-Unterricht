@@ -141,12 +141,15 @@ table.merk td.e{color:var(--gr)}
 .ha .q{font-size:19px;font-weight:600;padding-top:3px}
 .ha .q .gr2{font:400 26px PH,cursive}
 .ha .tb{margin:8px 0 0 44px;border-color:#c79a00;background:#fff8dc;font-size:15px;min-height:40px;padding:4px 12px}
-.ha .tipp,.ha .los,.ha .bew{margin-left:44px}
+.ha .tipp,.ha .los{margin-left:44px}
 .ha .los{background:#e6f4ea;border:2px solid var(--gr);border-radius:14px;padding:8px 14px;margin-top:8px;font-weight:700}
-.ha .bew{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.ha .bew button{min-height:42px;font-size:15px}
-.ha .bew button.an.ja{background:var(--gr);border-color:var(--gr);color:#fff}
-.ha .bew button.an.nein{background:var(--or);border-color:var(--or);color:#fff}
+.ha .erg{margin:10px 0 0 44px;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.ha .erg label{font-weight:800}
+.ha .erg input{font:400 28px PH,cursive;width:4.6em;text-align:center;border:3px solid var(--ink);border-radius:12px;padding:1px 4px;color:var(--ink);background:#fff;opacity:1}
+.ha .erg input.ok{border-color:var(--gr);color:var(--gr)}.ha .erg input.nein{border-color:var(--or)}
+.ha .erg button{min-height:42px;font-size:15px}
+.ha .erg .pr{background:var(--ink);color:#fff}
+.ha .mel{margin:6px 0 0 44px;font-weight:800}.ha .mel.gr{color:var(--gr)}.ha .mel.or{color:#b85a00}
 #fertigH{background:var(--gr);border-color:var(--gr);color:#fff;width:100%;min-height:60px;font-size:20px;margin-top:12px}
 #heftStand{font:400 34px PH,cursive;text-align:center;color:var(--gr);margin:14px 0 0}
 .gross{font:400 64px/1 PH,cursive;text-align:center;margin:10px 0;color:var(--gr)}
@@ -291,9 +294,9 @@ body.dschungel{background:#e3f4dc radial-gradient(#14803c22 3px,transparent 4px)
 </section>
 
 <section class="karte" id="heft" hidden>
-  <div class="info">📒 Schreibe in dein Übungsheft die Überschrift <b id="ueber"></b><br>Rechne alle Aufgaben im Heft. Dann tippe unten auf „Fertig“ und kontrolliere.</div>
+  <div class="info">📒 Schreibe in dein Übungsheft die Überschrift <b id="ueber"></b><br>Rechne jede Aufgabe im Heft und tippe dein Ergebnis hier ein. Halte am Ende unten „Fertig“ gedrückt: Jede richtige Aufgabe gibt 1 ⭐.</div>
   <div id="liste"></div>
-  <button id="fertigH" type="button"><span class="halt"></span><span class="txt">✅ Gedrückt halten: Fertig – Lösungen zeigen</span></button>
+  <button id="fertigH" type="button"><span class="halt"></span><span class="txt">✅ Gedrückt halten: Fertig – Ergebnisse prüfen</span></button>
   <p id="heftStand" aria-live="polite"></p>
   <div class="knoepfe"><button id="nochmalH" type="button">🔄 Neue Aufgaben</button><button id="einstH" type="button">⚙️ Einstellungen ändern</button></div>
 </section>
@@ -483,35 +486,35 @@ const NAMEN = ["Lea", "Tim", "Mia", "Ben", "Ela", "Noah", "Lina", "Emil", "Ayla"
 const HEFT = {
   beschrifte(op, lv) {
     const [a, b, e] = zahlen(op, lv), L = OP[op].lab;
-    return { q: `Schreibe ab und rechne. Schreibe unter jede Zahl das Fachwort.<br><span class=gr2>${a} ${OP[op].z} ${b} = ?</span>`,
+    return { ans: e, q: `Schreibe ab und rechne. Schreibe unter jede Zahl das Fachwort.<br><span class=gr2>${a} ${OP[op].z} ${b} = ?</span>`,
       t1: `Das Zeichen ${OP[op].z} gehört zur ${OP[op].name}.`, t2: `${L[0]} ${OP[op].z} ${L[1]} = ${L[2]}`,
       l: `${rech(op, a, b, e)} &nbsp;→&nbsp; ${a}: ${L[0]}, ${b}: ${L[1]}, ${e}: ${L[2]}` };
   },
   satz(op, lv) {
     const [a, b, e] = zahlen(op, lv);
-    return { q: `Schreibe die Aufgabe und rechne: ${satz(op, a, b)}.`, t1: `${gross(OP[op].erg)} heißt: ${OP[op].tun} rechnen.`, t2: `Schreibe: ${a} ${OP[op].z} ${b} = ?`, l: rech(op, a, b, e) };
+    return { ans: e, q: `Schreibe die Aufgabe und rechne: ${satz(op, a, b)}.`, t1: `${gross(OP[op].erg)} heißt: ${OP[op].tun} rechnen.`, t2: `Schreibe: ${a} ${OP[op].z} ${b} = ?`, l: rech(op, a, b, e) };
   },
   probe(op, lv) {
     const [a, b, e] = zahlen(op, lv);
     const inv = { add: ["sub", e, b, a], sub: ["add", e, b, a], mul: ["div", e, b, a], div: ["mul", e, b, a] }[op];
-    return { q: `Rechne. Mache die Probe mit der Umkehraufgabe.<br><span class=gr2>${a} ${OP[op].z} ${b} = ?</span>`,
+    return { ans: e, q: `Rechne. Mache die Probe mit der Umkehraufgabe.<br><span class=gr2>${a} ${OP[op].z} ${b} = ?</span>`,
       t1: `Die Umkehraufgabe von ${OP[op].z} ist ${OP[inv[0]].z}.`, t2: `Probe: Ergebnis ${OP[inv[0]].z} ${b} muss wieder ${a} ergeben.`,
       l: `${rech(op, a, b, e)} &nbsp; Probe: ${rech(inv[0], e, b, a)}` };
   },
-  fehlt(op, lv) { const t = TYP.fehlt(op, lv); return { q: `Finde die fehlende Zahl. Schreibe die ganze Aufgabe.<br>${t.q}`, t1: t.t1, t2: t.t2, l: t.l }; },
-  zwei(op, lv, ops) { const t = TYP.zwei(op, lv, ops); return { q: `Rechne in zwei Schritten. Schreibe beide Rechnungen.<br>${t.q}`, t1: t.t1, t2: t.t2, l: t.l }; },
-  raetsel(op, lv) { const t = TYP.raetsel(op, lv); return { q: `Zahlenrätsel: ${t.q.replace("<br>", " ")} Schreibe die Rechnung.`, t1: t.t1, t2: t.t2, l: t.l }; },
+  fehlt(op, lv) { const t = TYP.fehlt(op, lv); return { ans: t.ans, frage: "Fehlende Zahl", q: `Finde die fehlende Zahl. Schreibe die ganze Aufgabe.<br>${t.q}`, t1: t.t1, t2: t.t2, l: t.l }; },
+  zwei(op, lv, ops) { const t = TYP.zwei(op, lv, ops); return { ans: t.ans, frage: "Letztes Ergebnis", q: `Rechne in zwei Schritten. Schreibe beide Rechnungen.<br>${t.q}`, t1: t.t1, t2: t.t2, l: t.l }; },
+  raetsel(op, lv) { const t = TYP.raetsel(op, lv); return { ans: t.ans, frage: "Gesuchte Zahl", q: `Zahlenrätsel: ${t.q.replace("<br>", " ")} Schreibe die Rechnung.`, t1: t.t1, t2: t.t2, l: t.l }; },
   text(op, lv) {
     const n = pick(NAMEN);
     if (lv === 3) {
       if (Math.random() < .5) {
         const c = R(2, 6), b = R(3, 9), a = b * c + R(5, 60);
-        return { q: `Textaufgabe: ${n} hat ${a} €. ${n} kauft ${b} Hefte zu je ${c} €. Wie viel Geld bleibt übrig? Schreibe Rechnungen und Antwortsatz.`,
+        return { ans: a - b * c, q: `Textaufgabe: ${n} hat ${a} €. ${n} kauft ${b} Hefte zu je ${c} €. Wie viel Geld bleibt übrig? Schreibe Rechnungen und Antwortsatz.`,
           t1: "Rechne zuerst, was die Hefte zusammen kosten.", t2: `1. ${b} · ${c} = ?  2. ${a} − Ergebnis = ?`,
           l: `${b} · ${c} = ${b * c} &nbsp; ${a} − ${b * c} = ${a - b * c}. Antwort: Es bleiben ${a - b * c} € übrig.` };
       }
       const c = R(3, 8), q = R(6, 15), s = c * q, b = R(5, s - 5), a = s - b;
-      return { q: `Textaufgabe: ${n} hat ${a} Murmeln und bekommt ${b} dazu. Dann verteilt ${n} alle gerecht an ${c} Kinder. Wie viele bekommt jedes Kind? Schreibe Rechnungen und Antwortsatz.`,
+      return { ans: q, q: `Textaufgabe: ${n} hat ${a} Murmeln und bekommt ${b} dazu. Dann verteilt ${n} alle gerecht an ${c} Kinder. Wie viele bekommt jedes Kind? Schreibe Rechnungen und Antwortsatz.`,
         t1: "Rechne zuerst, wie viele Murmeln es insgesamt sind.", t2: `1. ${a} + ${b} = ?  2. Ergebnis : ${c} = ?`,
         l: `${a} + ${b} = ${s} &nbsp; ${s} : ${c} = ${q}. Antwort: Jedes Kind bekommt ${q} Murmeln.` };
     }
@@ -522,7 +525,7 @@ const HEFT = {
       mul: [`${n} kauft ${a} Packungen mit je ${b} Stiften. Wie viele Stifte sind es?`, `Es sind ${e} Stifte.`],
       div: [`${a} Bonbons werden gerecht an ${b} Kinder verteilt. Wie viele bekommt jedes Kind?`, `Jedes Kind bekommt ${e} Bonbons.`],
     }[op];
-    return { q: `Textaufgabe: ${T[0]} Schreibe Rechnung und Antwortsatz.`, t1: `Welche Rechenart passt? Hier rechnest du ${OP[op].tun}.`, t2: `Rechne: ${a} ${OP[op].z} ${b} = ?`,
+    return { ans: e, q: `Textaufgabe: ${T[0]} Schreibe Rechnung und Antwortsatz.`, t1: `Welche Rechenart passt? Hier rechnest du ${OP[op].tun}.`, t2: `Rechne: ${a} ${OP[op].z} ${b} = ?`,
       l: `${rech(op, a, b, e)}. Antwort: ${T[1]}` };
   },
 };
@@ -552,7 +555,7 @@ function baueStart() {
   zeigeKonto($("kontoStart"), "", startSatz()); themaAn();
   if (gebaut) { aktualisiere(); return; }
   gebaut = true;
-  $("modi").innerHTML = [["schnell", "⚡ Schnelle Runde", "10 Aufgaben direkt am Bildschirm, mit 3 kleinen Spielen"], ["heft", "📒 Richtig üben", `${HEFT_ANZAHL} ausführliche Aufgaben im Übungsheft, danach selbst kontrollieren`]]
+  $("modi").innerHTML = [["schnell", "⚡ Schnelle Runde", "10 Aufgaben direkt am Bildschirm, mit 3 kleinen Spielen"], ["heft", "📒 Richtig üben", `${HEFT_ANZAHL} ausführliche Aufgaben im Übungsheft, dann Ergebnisse eintippen und prüfen lassen`]]
     .map(([k, t, u]) => `<button type="button" class="modus" data-m="${k}"><b>${t}</b><span>${u}</span></button>`).join("");
   $("ops").innerHTML = Object.entries(OP).map(([k, o]) => `<button type="button" class="chip" data-op="${k}">${o.z === "·" ? "<span class=mp></span>" : o.z}<small>${o.name}</small></button>`).join("")
     + `<button type="button" id="alleOps">Alle<br>anschalten</button>`;
@@ -838,18 +841,19 @@ function wechsel(fn) {
   }, 320);
 }
 $("weiter").onclick = () => { $("weiter").disabled = true; wechsel(() => { $("weiter").disabled = false; if (nr < ANZAHL - 1) { nr++; zeige(); } else ende(); }); };
-let heftListe = [], heftBew = [];
+let heftListe = [], heftBew = [], heftVers = [], heftFertig = false;
 function neuesHeft() {
   const typen = HEFT_MIX[wahl.lv], ops = mischen(wahl.ops);
-  heftListe = []; heftBew = [];
+  heftListe = []; heftBew = []; heftVers = []; heftFertig = false;
   $("nochmalH").textContent = "🔄 Neue Aufgaben";
   for (let k = 0; k < HEFT_ANZAHL; k++) heftListe.push(HEFT[typen[k % typen.length]](ops[k % ops.length], wahl.lv, wahl.ops));
   heftListe = mischen(heftListe);
   const d = new Date();
   $("ueber").textContent = `Üben daheim ${"★".repeat(wahl.lv)} – ${d.getDate()}.${d.getMonth() + 1}.`;
   const html = heftListe.map((a, k) => `<div class="ha" data-k="${k}" style="animation-delay:${k * 40}ms"><div class="kopf"><span class="n">${k + 1}</span><div class="q">${a.q}</div></div>
-    <button type="button" class="tb">💡 Kleiner Tipp</button><div class="tippfeld"></div><div class="los" hidden>✔ ${a.l}</div>
-    <div class="bew" hidden><button type="button" class="ja">✓ Hab ich richtig</button><button type="button" class="nein">✗ Falsch – ich verbessere mit Grün</button></div></div>`).join("");
+    <button type="button" class="tb">💡 Kleiner Tipp</button><div class="tippfeld"></div>
+    <form class="erg"><label>${a.frage || "Ergebnis"}: <input inputmode="numeric" autocomplete="off" maxlength="7" enterkeyhint="next"></label><button type="submit" class="pr" hidden>Prüfen</button><button type="button" class="zl" hidden>Lösung zeigen</button></form>
+    <p class="mel" aria-live="polite" hidden></p><div class="los" hidden>✔ ${a.l}</div></div>`).join("");
   $("liste").innerHTML = '<div class="skel"></div>'.repeat(4);
   $("fertigH").hidden = true;
   $("start").hidden = $("ende").hidden = $("spiel").hidden = true; $("heft").hidden = false;
@@ -865,26 +869,52 @@ function heftVerdrahten() {
       h.querySelector(".tippfeld").insertAdjacentHTML("beforeend", stufe === 1 ? `<div class="tipp"><b>💡 Kleiner Tipp:</b> ${a.t1}</div>` : `<div class="tipp"><b>💡 Großer Tipp:</b> ${a.t2}</div>`);
       if (stufe === 1) tb.textContent = "💡 Großer Tipp"; else tb.hidden = true;
     };
-    for (const b of h.querySelectorAll(".bew button")) b.onclick = () => {
-      const vorher = heftBew[k] === true;
-      heftBew[k] = b.classList.contains("ja");
-      if (heftBew[k] && !vorher) sternDazu(1); else if (!heftBew[k] && vorher) sternDazu(-1);
-      for (const x of h.querySelectorAll(".bew button")) x.classList.toggle("an", x === b);
+    h.querySelector(".erg").onsubmit = (e) => {
+      e.preventDefault();
+      if (!heftFertig) { const n = h.nextElementSibling; h.querySelector("input").blur(); if (n) n.querySelector("input").focus(); return; }
+      if (heftPruefen(h)) sternDazu(1);
       zaehle();
     };
+    h.querySelector(".zl").onclick = () => { heftBew[k] = false; heftZu(h, "or", "Verbessere im Heft mit Grün."); zaehle(); };
   }
   $("heftStand").textContent = "";
 }
-function zaehle() {
-  const n = heftBew.filter((x) => x === true).length, bewertet = heftBew.filter((x) => x !== undefined).length;
-  $("heftStand").textContent = bewertet < HEFT_ANZAHL ? `Kontrolliert: ${bewertet} von ${HEFT_ANZAHL} · jede richtige Aufgabe = 1 ⭐ für deinen Dino` :
-    `${n} von ${HEFT_ANZAHL} richtig! ${n >= 11 ? "🏆 Spitze!" : n >= 8 ? "👍 Gut gemacht!" : "💪 Verbessere mit Grün und übe weiter."} ${zielSatz()}`;
-  $("nochmalH").textContent = bewertet < HEFT_ANZAHL ? "🔄 Neue Aufgaben" : nochmalText();
+/* Ergebnis-Check: zwei Versuche je Aufgabe, jede richtige Aufgabe = 1 Stern */
+const heftZu = (h, cls, text) => {
+  h.querySelector("input").disabled = true; h.querySelector(".pr").hidden = h.querySelector(".zl").hidden = h.querySelector(".tb").hidden = true;
+  h.querySelector(".los").hidden = false; heftMeldung(h, cls, text);
+};
+const heftMeldung = (h, cls, text) => { const m = h.querySelector(".mel"); m.hidden = false; m.className = "mel " + cls; m.textContent = text; };
+function heftPruefen(h) {
+  const k = Number(h.dataset.k), feld = h.querySelector("input"), w = feld.value.replace(/[\s.€]/g, "");
+  if (heftBew[k] !== undefined) return false;
+  h.querySelector(".pr").hidden = h.querySelector(".zl").hidden = false;
+  if (!w) { heftMeldung(h, "or", "Hier fehlt noch dein Ergebnis."); return false; }
+  heftVers[k] = (heftVers[k] || 0) + 1;
+  if (w === String(heftListe[k].ans)) {
+    heftBew[k] = true; feld.className = "ok";
+    heftZu(h, "gr", (heftVers[k] === 1 ? "✓ Richtig! +1 ⭐" : "✓ Gut verbessert! +1 ⭐") + " Vergleiche auch Rechnung und Fachwörter mit deinem Heft.");
+    return true;
+  }
+  feld.className = "nein";
+  if (heftVers[k] >= 2) { heftBew[k] = false; heftZu(h, "or", "Leider falsch. Verbessere im Heft mit Grün."); }
+  else heftMeldung(h, "or", "Noch nicht richtig. Rechne im Heft nochmal nach, du hast noch einen Versuch!");
+  return false;
 }
-function loesungenZeigen() {
-  for (const h of $("liste").children) { h.querySelector(".los").hidden = false; h.querySelector(".bew").hidden = false; h.querySelector(".tb").hidden = true; }
-  $("fertigH").hidden = true; zaehle();
-  $("liste").firstElementChild.scrollIntoView({ behavior: "smooth" });
+function zaehle() {
+  const n = heftBew.filter((x) => x === true).length, fertig = heftBew.filter((x) => x !== undefined).length, offen = HEFT_ANZAHL - fertig;
+  $("heftStand").textContent = offen ? `${n} richtig ⭐ · noch ${offen} ${offen === 1 ? "Aufgabe" : "Aufgaben"} offen` :
+    `${n} von ${HEFT_ANZAHL} richtig! ${n >= 11 ? "🏆 Spitze!" : n >= 8 ? "👍 Gut gemacht!" : "💪 Verbessere mit Grün und übe weiter."} ${zielSatz()}`;
+  $("nochmalH").textContent = offen ? "🔄 Neue Aufgaben" : nochmalText();
+}
+function heftAbgeben() {
+  if (heftFertig) return;
+  heftFertig = true; $("fertigH").hidden = true;
+  let neu = 0;
+  for (const h of $("liste").children) if (heftPruefen(h)) neu++;
+  if (neu) sternDazu(neu);
+  zaehle();
+  $("liste").firstElementChild.scrollIntoView({ behavior: KEIN_MOTION ? "auto" : "smooth" });
 }
 {
   const k = $("fertigH"), balken = k.querySelector(".halt"), DAUER = 900;
@@ -892,12 +922,12 @@ function loesungenZeigen() {
   const stopp = () => { cancelAnimationFrame(raf); start = 0; balken.style.transition = "width .25s"; balken.style.width = "0"; };
   const schritt = (t) => {
     const p = Math.min((t - start) / DAUER, 1); balken.style.width = p * 100 + "%";
-    if (p >= 1) { stopp(); loesungenZeigen(); return; }
+    if (p >= 1) { stopp(); heftAbgeben(); return; }
     raf = requestAnimationFrame(schritt);
   };
   k.addEventListener("pointerdown", (e) => { e.preventDefault(); balken.style.transition = "none"; start = performance.now(); raf = requestAnimationFrame(schritt); });
   for (const ev of ["pointerup", "pointerleave", "pointercancel"]) k.addEventListener(ev, () => { if (start) stopp(); });
-  k.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); loesungenZeigen(); } });
+  k.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); heftAbgeben(); } });
   k.addEventListener("contextmenu", (e) => e.preventDefault());
 }
 $("nochmalH").onclick = neuesHeft;
@@ -962,7 +992,7 @@ $("los").onclick = () => {
 $("nochmal").onclick = neueRunde;
 $("einst").onclick = () => { $("ende").hidden = true; $("start").hidden = false; baueStart(); };
 baueStart();
-if (location.search.includes("selbsttest")) window.__T = { TYP, MIX, OP, HEFT, SPIEL, konto, stufeVon, sternDazu };
+if (location.search.includes("selbsttest")) window.__T = { get heftListe() { return heftListe; }, TYP, MIX, OP, HEFT, SPIEL, konto, stufeVon, sternDazu };
 }
 </script>
 <script src="../../zurueck.js"></script>
