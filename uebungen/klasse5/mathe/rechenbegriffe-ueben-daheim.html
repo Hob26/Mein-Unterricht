@@ -934,13 +934,15 @@ $("nochmalH").onclick = neuesHeft;
 $("einstH").onclick = () => { $("heft").hidden = true; $("start").hidden = false; baueStart(); };
 /* ---------- Aufwärmen: Begriffe zuordnen (vor jedem Start) ---------- */
 const ZEICHEN_HTML = { add: "+", sub: "−", mul: "<span class=mp></span>", div: ":" };
+/* Immer nur 4 Paare: abwechselnd Zeichen/Rechenart und Rechenart/Ergebnis */
 const WARM = [
-  { titel: "Schritt 1 von 2: Welches Zeichen gehört zu welcher Rechenart?", links: (k) => ZEICHEN_HTML[k], rechts: (k) => OP[k].name },
-  { titel: "Schritt 2 von 2: Wie heißt das Ergebnis?", links: (k) => OP[k].name, rechts: (k) => OP[k].erg },
+  { titel: "Welches Zeichen gehört zu welcher Rechenart?", links: (k) => ZEICHEN_HTML[k], rechts: (k) => OP[k].name },
+  { titel: "Wie heißt das Ergebnis?", links: (k) => OP[k].name, rechts: (k) => OP[k].erg },
 ];
 let warmNach = null, warmStufe = 0, warmSel = null, warmFehler = 0;
 function aufwaermen(danach) {
-  warmNach = danach; warmStufe = 0; warmFehler = 0;
+  warmNach = danach; warmFehler = 0;
+  warmStufe = konto.warm === undefined ? R(0, 1) : 1 - konto.warm; konto.warm = warmStufe; kontoMerken();
   $("start").hidden = $("ende").hidden = $("spiel").hidden = $("heft").hidden = true; $("warm").hidden = false;
   warmRunde(); scrollTo(0, 0);
 }
@@ -972,7 +974,6 @@ function warmTipp(b) {
   }
 }
 function warmWeiter() {
-  if (warmStufe < WARM.length - 1) { warmStufe++; warmRunde(); return; }
   $("warmSchritt").textContent = "Geschafft! Präge dir die Merkkarte ein:";
   $("paare").innerHTML = ""; $("merkBox").hidden = false;
   $("warmMeld").style.color = "var(--gr)";
